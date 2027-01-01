@@ -12,48 +12,63 @@ goal: tell a clause from a phrase, and fix fragments and run-ons
 goal: choose strong verbs and vary sentence length
 
 == Every sentence has two parts | 3
-A sentence is a complete thought. Underneath any decoration, it has two parts.
-- The **subject** is who or what the sentence is about.
-- The **predicate** tells what the subject does or is. It always contains a verb.
-*The old lighthouse keeper | climbed the stairs.* The line marks where the subject ends and the predicate begins.
-Long sentences hide these parts, but they are always there. Try this one: *After the storm, the fishing boats in the harbour rocked gently.* What rocked? The boats. So the subject is *the fishing boats in the harbour*. "After the storm" only tells us when.
-Here is a tip: find the verb first. Then ask "who or what?" in front of it.
+@viz parts The old lighthouse keeper = **subject**: who or what | climbed the stairs. = **predicate**: does or is
+A sentence is a complete thought. The predicate always contains a verb.
+-- Hidden in the harbour
+@viz parts After the storm, = when | the fishing boats in the harbour = subject | rocked gently. = predicate
+Long sentences hide these parts, but they are always there. Find the verb first. Then ask "who or what?" What rocked? The boats.
+-- Quick check
+@viz scene sky | 🐐 200,300,80 | 🐐 290,300,80 | 🐐 380,300,80 | "munch!" 420,170,34,shake
 ?check What is the simple subject of "Behind the barn, three hungry goats chewed the fence"? | barn | *goats | fence | hungry | Find the verb, *chewed*. Who chewed? The goats.
-
 == Phrases and clauses | 3
-A **phrase** is a group of words without both a subject and a verb: *under the bridge*, *running quickly*, *a cold morning*.
-A **clause** has a subject and a verb. An **independent clause** can stand alone as a sentence: *The dog barked.* A **dependent clause** can't, because a word such as *because*, *when*, *although* or *if* makes it lean on something else: *When the dog barked...* What happened then? We are left waiting.
-Join a dependent clause to an independent one and the thought is complete: *When the dog barked, the burglar ran.* If the dependent clause comes first, put a comma after it.
+@viz versus 🧩 Phrase: under the bridge; a cold morning | 🏠 Clause: the dog barked; has a subject and a verb
+A **phrase** lacks a subject and verb pair. A **clause** has both.
+-- Can it stand alone?
+@viz versus 🧍 Independent: The dog barked. | 🤕 Dependent: When the dog barked...
+An **independent clause** can stand alone. A **dependent clause** leans on something else, because of a word such as *because*, *when*, *although* or *if*.
+-- Join them
+@viz parts When the dog barked, = dependent, then a comma | the burglar ran. = independent
+Now the thought is complete. If the dependent clause comes first, put a comma after it.
+-- Quick check
 ?check Which one is an independent clause? | Because it was raining | On the top shelf | *The kettle whistled | Although she was tired | It has a subject and a verb, and it makes sense on its own.
-
 == Two common breakdowns | 4
-A **fragment** is a piece of a sentence pretending to be a whole one. *Because the bridge was closed.* Something is missing. Fix it by joining it to a complete thought: *We were late because the bridge was closed.*
-A **run-on** is two complete sentences pushed together without the right joint. *The sun set we kept walking.* Putting in only a comma does not fix it. That mistake has its own name, the **comma splice**: *The sun set, we kept walking.*
-You have three good repairs:
-- Use a period. *The sun set. We kept walking.*
-- Use a comma and a joining word such as *and*, *but* or *so*. *The sun set, but we kept walking.*
-- Make one part dependent. *Although the sun set, we kept walking.*
-Each repair gives a slightly different feeling. The period is blunt. *But* points out a contrast. *Although* makes the walking the main event.
+@viz big 💔 *Because the bridge was closed.*
+This is a **fragment**, a piece pretending to be a whole sentence. Fix it by joining it to a complete thought: *We were late because the bridge was closed.*
+-- The crash
+@viz scene road | 🚗 200,305,90,slidein | 💥 360,290,110 | 🚙 520,305,90,fromright
+A **run-on** is two sentences pushed together: *The sun set we kept walking.* A comma alone doesn't fix it. That is a **comma splice**: *The sun set, we kept walking.*
+-- Three good repairs
+@viz build The sun set**.** We kept walking. | The sun set**, but** we kept walking. | **Although** the sun set, we kept walking.
+Each feels different. The period is blunt. *But* points out a contrast. *Although* makes the walking the main event.
+-- You fix it
+@viz scene ice | ⛸️ 360,240,110,shake | "crack!" 540,150,44,shake
 !try Fix this in two different ways: *The ice cracked the skaters froze.* Which version would make a reader more nervous? Why?
-
 == Strong verbs do the work | 3
-Compare these two sentences.
-*The man went quickly across the road in an angry way.*
-*The man stormed across the road.*
-The second is shorter and you can see it. *Stormed* carries the speed and the anger, so *quickly* and *in an angry way* aren't needed.
-Weak verbs such as *went*, *got*, *was* and *did* aren't wrong, but they are tired. Before you add an adverb, look for a better verb. *Spoke softly* becomes *whispered*. *Ate quickly* becomes *gobbled*.
+@viz versus 😴 Weak: The man went quickly across the road in an angry way. | 💪 Strong: The man stormed across the road.
+*Stormed* carries both the speed and the anger, in one word.
+-- Upgrade these
+@viz flip spoke softly = whispered | ate quickly = gobbled | looked quickly = glanced | walked slowly = trudged, or strolled | threw hard = hurled | cried loudly = wailed
+Guess a strong verb before you turn each card.
+-- Quick check
 ?check Which verb best replaces "looked quickly" in "She looked quickly at the clock"? | stared | *glanced | gazed | studied | To glance is to look quickly. The other three all mean a longer look.
-
 == Listen to the rhythm | 2
-Read this aloud. *The dog ran. The cat hid. The bird flew. The boy laughed.* It sounds like a dripping tap. Now read this: *The dog ran, the cat hid, and the bird flew off in a panic. The boy laughed.* A longer sentence sets the scene. Then a short one lands.
-Good writers mix lengths on purpose. When something matters, try making it short.
+@viz bars Drip = 3 words | Drip = 3 words | Drip = 3 words | Drip = 3 words
+*The dog ran. The cat hid. The bird flew. The boy laughed.* Read it aloud. It sounds like a dripping tap.
+-- Mix the lengths
+@viz bars Long sentence sets the scene = 16 words | Short one lands = 3 words
+*The dog ran, the cat hid, and the bird flew off to hide in a panic. The boy laughed.* When something matters, try making it short.
+-- Write a storm
+@viz scene night | ⛈️ 360,190,170,float
 !try Write three sentences about a storm: one long, one medium, and one with four words or fewer. Read them aloud.
-
 ==+ Active, passive and when to choose | 4
-In the **active voice**, the subject does the action: *The goalie stopped the puck.* In the **passive voice**, the subject receives it: *The puck was stopped by the goalie.*
-Active is usually better. It is shorter, and we see who did what. People sometimes use the passive to dodge blame. *The window was broken* leaves out something rather interesting.
-But the passive isn't a mistake. Use it when you don't know who did it (*My bike was stolen*), when the person doesn't matter (*The bridge was built in 1932*), or when you want the spotlight on the one who receives the action (*The king was betrayed by his own brother*). In that last sentence, the surprise arrives at the end, where it hits hardest.
-Here is a test for the passive. See whether you can add "by zombies" after the verb. *The window was broken (by zombies)* makes sense, so it is passive. *The goalie stopped (by zombies) the puck* does not, so it is active.
+@viz versus 🥅 Active: The goalie stopped the puck. | 🏒 Passive: The puck was stopped by the goalie.
+In the **active voice**, the subject does the action. In the **passive voice**, the subject receives it. Active is usually shorter and clearer.
+-- The zombie test
+@viz build The window was broken **(by zombies)** ✓ passive | The goalie stopped **(by zombies)** the puck ✗ active
+Add "by zombies" after the verb. If it makes sense, the sentence is passive.
+-- When passive is right
+@viz row 🚲 My bike was stolen: we don't know who did it | 🌉 The bridge was built in 1932: who doesn't matter | 🤴 The king was betrayed by his own brother: saves the surprise
+But watch for people using it to dodge blame. *The window was broken* leaves out something interesting.
 
 1 mc Which part of a sentence tells what the subject does? | The title | *The predicate | The phrase | The comma | The predicate contains the verb.
 1 word What is the verb in this sentence? "The tired hikers crossed the frozen lake." | crossed | *Crossed* is what the hikers did.

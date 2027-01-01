@@ -21,7 +21,19 @@ Each weekly run reads the children's results, then writes only the lessons they 
 5. POST `{"key":KEY,"action":"note","text":...}` with two or three sentences per child: patterns across the week, and anything odd in the written answers that the automatic flags missed. It goes in the Sunday email.
 
 ## File format
-Copy any file in `src/`. Header lines, then `== Step title | minutes` (regular steps add up to 15) and `==+ Title | minutes` for the one deeper step. In a step: plain lines are paragraphs, `- ` bullets, `!try` a notebook task, `@sim name` an experiment, `?check question | *right | wrong | wrong | reason`.
+**Lessons are visual slides, not reading.** The parent asked for this. Each slide has one moving picture and at most 65 words (aim for 40). Tell stories as scenes, show processes as they happen, and let the child tap and guess.
+
+Copy any file in `src/`. Header lines, then `== Part title | minutes` (regular parts add up to 15) and `==+ Title | minutes` for the one deeper part. `-- Slide title` starts the next slide in the same part. On a slide: plain lines are text, `- ` bullets, `!try` a notebook task, `@sim name` an experiment, `?check question | *right | wrong | wrong | reason`, and `@viz` a picture:
+- `@viz row 🍕 caption | ⚡ caption` and `@viz flow` (same, with arrows, only for a real sequence); `@viz big 💡 words`
+- `@viz versus 🧊 Title: line; line | 🔥 Title: line` (2 to 4); `@viz time 509 BC: 👑 event | ...`
+- `@viz bars 🎾 Label = 12 kg | ...`; `@viz frac 2/3 | 8/12`; `@viz pie 1/2: Ana | 4/8: Ben`
+- `@viz force 500 | 📦 | 300 | caption` (pushes; end the caption with ` pull` for outward arrows)
+- `@viz cycle ❓ step | 🔍 step | ...` (3 to 5); `@viz build line | line | answer` (appears line by line)
+- `@viz parts words = label | words = label` (coloured pieces of a sentence); `@viz talk 🧔 Name: words | ...` (up to 4)
+- `@viz flip 🌍 front = back | ...` (tap to turn, up to 6); `@viz art drawing part,part` (drawings: animalcell, plantcell, heart, circuit, broken)
+- `@viz scene background | 🚢 x,y,size,motion | "words" x,y,size` on a 720 by 360 stage. Backgrounds: sky sea night space cave city paper room road ice dark. Motions: sway float spin shake drive slidein fromright fall leave pulse zoom still.
+
+Use emoji from 2021 or older, since the iPad cannot draw newer ones. Add a new drawing to `ART` in `viz.js` when a topic needs one.
 Questions start with difficulty 1 to 3 and a kind. At least 16, spread over the difficulties and kinds:
 - `1 mc question | *right | wrong | wrong | reason`
 - `1 tf statement | T | reason`

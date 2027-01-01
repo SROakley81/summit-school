@@ -12,73 +12,58 @@ goal: use sum, es and est in short sentences
 goal: spot English words that come from Latin
 
 == The language that never quite left | 3
-Latin began with the people around Rome. As Rome's power spread, so did its language. In much of Europe, everyday Latin slowly turned into Italian, French, Spanish, Portuguese and Romanian. Today nobody learns Latin from their parents, but you use it every day. More than half of all English words come from Latin, many of them by way of French.
-Look at the word *aqua*, water. From it we get *aquarium*, *aquatic* and *aqueduct*. When you learn one Latin word, you often get three or four English ones free.
-Latin also hides in plain sight. Canada's motto is *A mari usque ad mare*, "From sea to sea".
+@viz row 🏛️ Latin | 🇮🇹 Italian | 🇫🇷 French | 🇪🇸 Spanish
+As Rome's power spread, so did its language. Everyday Latin slowly turned into Italian, French, Spanish, Portuguese and Romanian. More than half of all English words come from Latin too, many by way of French.
+-- One word, many gifts
+@viz row 💧 aqua | 🐠 aquarium | 🤿 aquatic | 🌉 aqueduct
+*Aqua* means water. Learn one Latin word and you often get three or four English ones free.
+-- From sea to sea
+@viz scene sea | 🍁 360,170,110,float | "A mari usque ad mare" 360,60,36
+This is Canada's motto: "From sea to sea".
+-- Quick check
 ?check Which English word comes from *aqua*? | acorn | *aquarium | actor | quack | An aquarium is a place for keeping water animals.
-
 == Saying it aloud | 3
-Latin is friendly to read, because each letter nearly always makes the same sound. We will use the way the Romans probably said it in the time of Julius Caesar.
-- **c** is always hard, as in *cat*. Cicero said his own name "KIK-er-oh".
-- **v** sounds like English *w*. So *veto* is "WEH-toh".
-- **g** is hard, as in *goat*.
-- **i** before a vowel sounds like *y*: *Iulius* is "YOO-lee-us".
-A line over a vowel, as in **ē**, is called a **macron**. It means "hold this sound longer". The Romans seldom wrote them, but they help learners. You don't have to type them in your answers.
-Say these aloud three times:
-- **Salvē!** (sal-WAY) Hello! to one person
-- **Salvēte!** (sal-WAY-tay) Hello! to several people
-- **Valē!** (wa-LAY) Goodbye! to one person
-- **Grātiās agō.** (GRAH-tee-ahs AH-goh) Thank you.
+@viz versus 🐱 c: always hard, as in cat | 🌊 v: like English w | 🐐 g: hard, as in goat | 🪀 i: y, before a vowel
+So *veto* is "WEH-toh", Cicero is "KIK-er-oh" and *Iulius* is "YOO-lee-us".
+A line over a vowel, as in **ē**, is a **macron**. It means "hold this sound longer". You don't have to type them.
+-- Say these three times
+@viz flip 👋 Salvē! = sal-WAY. Hello, to one person | 👋 Salvēte! = sal-WAY-tay. Hello, to several | 🚶 Valē! = wa-LAY. Goodbye, to one person | 🙏 Grātiās agō. = GRAH-tee-ahs AH-goh. Thank you
+-- Quick check
+@viz row 🧒 | 🧒 | 🧒 | 🧒 | 🧒
 ?check You walk into a room with five friends. What do you say? | Salvē! | *Salvēte! | Valē! | Grātiās agō. | *Salvēte* is for more than one person.
-
 == I am, you are, he is | 4
-In English we need two words to say "I am". Latin can do it in one: **sum**. The verb itself tells you who.
-- **sum**: I am
-- **es**: you are (one person)
-- **est**: he is, she is, or it is
-Now add some people:
-- **discipulus**: a boy student
-- **discipula**: a girl student
-- **magister**: a teacher (a man); **magistra**: a teacher (a woman)
-- **agricola**: a farmer
-- **amīcus**: a friend
-Latin has no word for *a* or *the*. So **Discipulus sum** can mean "I am a student" or "I am the student". Notice that the verb likes to come at the end.
-- **Mārcus discipulus est.** Marcus is a student.
-- **Agricola es.** You are a farmer.
-- **Magistra est.** She is a teacher.
-To say *not*, put **nōn** in front of the verb: **Agricola nōn sum.** I am not a farmer.
+@viz row 🙋 **sum**, I am | 👈 **es**, you are | 👉 **est**, he, she or it is
+English needs two words to say "I am". Latin does it in one. The verb itself tells you who.
+-- Add some people
+@viz flip 👦 discipulus = a student (a boy) | 👧 discipula = a student (a girl) | 👨‍🏫 magister = a teacher (a man) | 👩‍🏫 magistra = a teacher (a woman) | 👨‍🌾 agricola = a farmer | 🤝 amīcus = a friend
+-- Put them together
+@viz parts Mārcus = Marcus | discipulus = a student | est. = is
+Latin has no word for *a* or *the*, and the verb likes to come at the end. So **Agricola es** is "You are a farmer", and **Magistra est** is "She is a teacher".
+-- Saying not
+@viz parts Agricola = a farmer | nōn = not | sum. = I am
+Put **nōn** in front of the verb. This one says "I am not a farmer".
+-- Quick check
 ?check What does *Magister es* mean? | I am a teacher | *You are a teacher | He is a teacher | You are a student | *Es* means "you are".
-
 == Who are you? | 3
-Here is a short conversation. Read both parts aloud. Use a different voice for each.
-**Lūcia:** Salvē! Quis es? *(Hello! Who are you?)*
-**Mārcus:** Salvē! Mārcus sum. Quis es tū? *(Hello! I am Marcus. Who are you?)*
-**Lūcia:** Lūcia sum. Discipulusne es? *(I am Lucia. Are you a student?)*
-**Mārcus:** Ita, discipulus sum. *(Yes, I am a student.)*
-**Lūcia:** Valē, Mārce! *(Goodbye, Marcus!)*
-Two things to notice. The ending **-ne** on the first word turns a sentence into a yes-or-no question. And Marcus becomes *Mārce* when someone speaks *to* him. Latin words change their endings to show their job.
+@viz talk 👧 Lūcia: Salvē! Quis es? *(Who are you?)* | 👦 Mārcus: Salvē! Mārcus sum. Quis es tū? | 👧 Lūcia: Lūcia sum. Discipulusne es? *(Are you a student?)* | 👦 Mārcus: Ita, discipulus sum. *(Yes, I am.)*
+Read it aloud with a different voice for each. The ending **-ne** turns a sentence into a yes-or-no question.
+-- Perform your own
+@viz big 🎭 Salvē! ... sum. ... est. ... Valē!
 !try Write your own conversation of four lines. Use *salvē*, *sum*, *est* and *valē* at least once each. Then perform it for someone.
-
 == Word detective | 2
-Match each Latin word to its English relatives. Cover the right side and guess first.
-- **terra**, earth: *territory, terrain, extraterrestrial*
-- **liber**, book: *library*
-- **porta**, gate or door: *port, portal*
-- **magister**, teacher or master: *magistrate, master*
-- **discipulus**, student: *disciple, discipline*
-- **schola**, school: *school, scholar*
-You will meet all six again.
-
+@viz flip 🌍 terra = earth: territory, terrain | 📖 liber = book: library | 🚪 porta = gate: port, portal | 👨‍🏫 magister = teacher, master: magistrate | 🎒 discipulus = student: disciple, discipline | 🏫 schola = school: scholar
+Which English words come from each one? Guess before you tap. You will meet all six again.
 ==+ We are, you all are, they are | 4
-There are three more forms, for more than one person:
-- **sumus**: we are
-- **estis**: you are (more than one person)
-- **sunt**: they are
-People change too. Words ending in *-us* become *-ī*, and words ending in *-a* become *-ae*. So one *discipulus*, two *discipulī*; one *agricola*, two *agricolae*.
-- **Discipulī sumus.** We are students.
-- **Agricolae sunt.** They are farmers.
-- **Magistrī nōn estis.** You are not teachers.
-English has kept some of these plurals. That is why we say one *alumnus* but two *alumni*, and one *larva* but two *larvae*. Now look at the whole verb: *sum, es, est, sumus, estis, sunt*. Learn it as a chant, in order. Roman children did, and so has nearly every Latin student since.
+@viz row 👥 **sumus**, we are | 🫂 **estis**, you all are | 👨‍👩‍👧‍👦 **sunt**, they are
+These are the forms for more than one person.
+-- People change too
+@viz versus 👦 discipulus: one student | 👦👦 discipulī: two students | 👨‍🌾 agricola: one farmer | 👨‍🌾👨‍🌾 agricolae: two farmers
+Words ending in *-us* become *-ī*. Words ending in *-a* become *-ae*. English keeps a few: one *alumnus*, two *alumni*; one *larva*, two *larvae*.
+-- Put them together
+@viz build Discipulī sumus. → We are students. | Agricolae sunt. → They are farmers. | Magistrī nōn estis. → You are not teachers.
+-- The chant
+@viz parts sum = I am | es = you are | est = he is | sumus = we are | estis = you all are | sunt = they are
+Learn it in order, as a chant: *sum, es, est, sumus, estis, sunt*. Nearly every Latin student has.
 
 1 mc What does *Salvē* mean? | Goodbye | Thank you | *Hello | Yes | *Salvē* greets one person. *Salvēte* greets several.
 1 word Translate into English (two words): sum | i am | *Sum* means "I am".

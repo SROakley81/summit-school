@@ -12,38 +12,61 @@ goal: explain how the Roman Republic shared out power
 goal: tell a legend from historical evidence
 
 == Two brothers and a wolf | 3
-The Romans told a story about how their city began. Twin boys, **Romulus and Remus**, were left beside the River Tiber to die. A she-wolf found them and fed them, and a shepherd raised them. When they grew up they decided to build a city, but they quarrelled over where to put it. Romulus killed Remus, and named the city after himself. The date the Romans gave was 753 BC.
-Is it true? It is a **legend**: a story handed down for generations, which may have a small piece of truth in it. The Roman writers who recorded it lived some seven hundred years later.
-**Archaeologists**, who study the past by digging up what people left behind, have found the holes that held the posts of simple huts on the Palatine Hill in Rome. They date from about the 700s BC. So there really was a village there at about the right time. There is no evidence for the wolf.
+@viz scene night | 🐺 300,290,130 | 👶 430,300,60 | 👶 500,300,60
+The Romans told of twin boys, **Romulus and Remus**, left beside the River Tiber to die. A she-wolf fed them, and a shepherd raised them.
+-- The quarrel
+@viz scene sky | 🧑 240,290,100,slidein | ⚔️ 360,210,80 | 🧑 480,290,100,fromright | "753 BC" 360,80,44
+Grown up, they decided to build a city and quarrelled over where to put it. Romulus killed Remus and named the city after himself.
+-- Legend or evidence?
+@viz versus 🐺 Legend: written down about 700 years later | ⛏️ Evidence: post holes of huts, from about the 700s BC
+A **legend** is an old story that may hold a small piece of truth. **Archaeologists** dig up what people left behind. They found huts on the Palatine Hill. They found no proof of a wolf.
+-- Quick check
 ?check What do the post holes on the Palatine Hill show? | That Romulus was real | *That people lived there in about the 700s BC | That wolves lived in Rome | That Rome was built by Greeks | They are evidence of a village, not of the story about the twins.
-
 == A good place for a city | 2
-Geography helped Rome. It stood on hills, which were easier to defend. It was beside the Tiber at a place where the river could be crossed, so traders passed through. The sea was about 25 kilometres away: near enough for trade, far enough to be safe from sea raiders.
-To the north lived the **Etruscans**, skilled builders and metalworkers. To the south were Greek cities. Rome borrowed from both: the alphabet, the arch, gods and styles of temple. The Romans were never ashamed of taking a good idea and improving it.
-
+@viz row ⛰️ hills to defend | 🏞️ the River Tiber to cross | ⛵ the sea, 25 km away
+Near enough to the sea for trade, far enough to be safe from raiders.
+-- Clever neighbours
+@viz versus 🏺 Etruscans, to the north: builders; metalworkers | 🏛️ Greek cities, to the south: gods; temples
+Rome borrowed from both: the alphabet, the arch, styles of temple. The Romans were never ashamed to take a good idea and improve it.
 == No more kings | 3
-At first Rome was ruled by kings. The last was Tarquin the Proud, and the Romans remembered him as a cruel one. In about 509 BC they drove him out, and decided never to have a king again.
-In place of a king they built a **republic**, from the Latin *res publica*, "the public matter". In a republic, citizens choose their leaders. Not everyone counted as a citizen with a vote, and Rome also kept many enslaved people who had no rights. But the idea that leaders should be chosen, and should have limits, was a powerful one.
+@viz scene city | 🤴 540,310,110,leave | "about 509 BC" 360,60,34
+The last king, Tarquin the Proud, was remembered as cruel. The Romans drove him out and decided never to have a king again.
+-- The public matter
+@viz parts res = matter, thing | publica = public | republic = the people's business
+In a **republic**, citizens choose their leaders. Not everyone was a citizen with a vote, and Rome kept many enslaved people who had no rights. But the idea that leaders should be chosen and limited was a powerful one.
+-- Quick check
 ?check Why did the Romans set up a republic? | They lost a war with Greece | *They didn't want one man to hold all the power again | A king asked them to | They needed a new language | Their experience with Tarquin made them distrust kings.
-
 == How power was shared | 4
-The Romans worried about one person becoming too strong. So they divided power.
-- Two **consuls** led the government and the army. They were elected for only one year. Each could block the other by saying *veto*, Latin for "I forbid".
-- The **Senate** was a council of about 300 experienced men. It gave advice, controlled money and lasted from year to year.
-- The **assemblies** were meetings of citizens, who voted on laws and elected officials.
-In an emergency, one man could be made **dictator**, with full power, but for no more than six months. The Romans loved the story of **Cincinnatus**. He was ploughing his field when messengers came to make him dictator. He put down the plough, defeated the enemy in about two weeks, gave up his power and went home to his farm.
-!try Draw a triangle. Write *consuls*, *Senate* and *assemblies* at the corners. Along each side, write one way those two could limit each other.
-
+@viz versus 🧑‍⚖️ 2 consuls: lead for one year; each can say *veto*, "I forbid" | 🏛️ Senate: about 300; advice and money | 🙋 Assemblies: citizens; vote on laws
+The Romans worried about one person becoming too strong. So they split power three ways.
+-- In an emergency
+@viz scene sky | 🐂 220,300,110 | 👨‍🌾 340,300,90 | 🏇 580,300,90,fromright
+One man could be made **dictator**, but for no more than six months. **Cincinnatus** was ploughing his field when messengers came to give him that power.
+-- He gave it back
+@viz flow 🌾 farm | 👑 full power | ⚔️ victory in two weeks | 🌾 home to the farm
+He won the war, gave up his power and went straight home. The Romans loved this story.
+-- Draw the balance
+@viz row 🧑‍⚖️ consuls | 🏛️ Senate | 🙋 assemblies
+!try Draw a triangle with these three at the corners. Along each side, write one way those two could limit each other.
 == The common people push back | 3
-Early Rome was split into two groups. **Patricians** were from a few old, rich families, and at first they held every important post. **Plebeians** were everyone else: farmers, traders and craftsmen. They fought in the army but had little say.
-In 494 BC, the story goes, the plebeians walked out of the city and sat down on a hill. With no soldiers and no workers, the patricians had to bargain. The plebeians won the right to elect their own officials, **tribunes**, who could veto actions that harmed them.
-Later, in about 450 BC, the laws were written down for the first time and put up in public on the **Twelve Tables**. Now a judge could not simply make up a rule. Everyone could know the law.
+@viz versus 💰 Patricians: a few old, rich families; held every post | 🔨 Plebeians: farmers, traders, craftsmen; little say
+-- The walk-out
+@viz scene sky | 🚶 160,290,80,slidein | 🚶 250,290,80,slidein | 🚶 340,290,80,slidein | 🏛️ 600,290,110 | "494 BC" 360,90,40
+The plebeians walked out of the city and sat on a hill. With no soldiers and no workers, the patricians had to bargain. The plebeians won their own officials, **tribunes**, who could veto harmful actions.
+-- The Twelve Tables
+@viz big 📜 About 450 BC: the laws go up in public
+The laws were written down for the first time. Now a judge could not simply make up a rule.
+-- Quick check
 ?check Why did it matter that the laws were written down? | It made them shorter | *Everyone could know them, and judges could not change them as they liked | It ended all crime | Only priests could read them | Written, public laws are fairer than secret ones.
-
 ==+ Reading a source like a historian | 4
-Much of what we know about early Rome comes from **Livy**, who began writing in about 27 BC. That is almost 500 years after the kings were driven out. Earlier records had probably been lost when Gauls attacked Rome in about 390 BC.
-Historians ask questions of every source. Who wrote it? When? How could the writer know? What did the writer want readers to feel? Livy said openly that he wanted to give his readers examples of good and bad conduct. That makes Cincinnatus a useful story for him, whether or not every detail is true.
-A source written soon after the event, by someone who was there, is a **primary source**. One written later, using other sources, is a **secondary source**. Livy is a strange case. For early Rome he is a secondary source. But if you want to know what Romans *of his own time* admired, he is a primary one. It all depends on the question you ask.
+@viz time 509 BC: 👑 kings driven out | 390 BC: 🔥 Gauls attack; records lost | 27 BC: ✍️ Livy starts writing
+Much of what we know about early Rome comes from **Livy**. He wrote almost 500 years after the kings.
+-- Questions to ask
+@viz flip 🙋 Who? = Who wrote it, and for whom? | ⏳ When? = Soon after, or centuries later? | 🔎 How? = How could the writer know? | 🎭 Why? = What should readers feel?
+Livy said openly that he wanted to give examples of good and bad conduct. That makes Cincinnatus a very useful story for him.
+-- Primary or secondary?
+@viz versus 👀 Primary source: from someone who was there | 📖 Secondary source: written later, from other sources
+Livy is **secondary** for early Rome. But if you ask what Romans *of his own time* admired, he is **primary**. It depends on your question.
 
 1 word According to legend, who founded Rome and gave it his name? | romulus | The legend says Romulus founded the city in 753 BC.
 1 mc What river does Rome stand on? | The Nile | The Rhine | *The Tiber | The Danube | The Tiber gave Rome water, trade and a crossing point.

@@ -12,39 +12,56 @@ goal: tell balanced forces from unbalanced forces
 goal: explain Newton's first law using friction
 
 == A push or a pull | 3
-A **force** is a push or a pull. You can't see a force, but you can see what it does. It can start something moving, stop it, speed it up, slow it down, turn it or squash it.
-Forces are measured in **newtons**, written N. A small apple resting on your palm pushes down with a force of about 1 N.
-Here are four forces you meet every day:
-- **Gravity** pulls everything toward the centre of the Earth.
-- **Friction** acts where two surfaces touch and works against sliding.
-- **Air resistance** is the push of air against something moving through it.
-- **Normal force** is the push of a surface holding something up. Your chair is doing it now.
-Every force has a size and a direction. That is why scientists draw forces as arrows. A longer arrow means a stronger force.
-
+@viz row 🛒 push | 🪢 pull | 🏓 stop or turn | 🍋 squash
+A **force** is a push or a pull. You can't see a force, but you can see what it does to things.
+-- Measured in newtons
+@viz scene sky | 🍎 360,150,90,fall | ✋ 360,250,90 | "about 1 N" 530,200,34
+We measure force in **newtons**, or N. A small apple pushes down on your hand with about 1 N.
+-- Four everyday forces
+@viz flip 🍎 Gravity = pulls everything toward the centre of the Earth | 🧤 Friction = works against surfaces sliding | 🪂 Air resistance = air pushing on a moving thing | 🪑 Normal force = a surface holding something up
+Every force has a size and a direction. That is why we draw forces as arrows. A longer arrow means a stronger force.
 == Tug of war | 3
-Picture a rope with two teams. If each team pulls with 500 N, the rope doesn't move. The forces are **balanced**. They cancel out, and the **net force**, the total once you count directions, is zero.
-Now one team pulls with 600 N. The net force is 600 − 500 = 100 N toward the stronger team, and the rope speeds up that way. These forces are **unbalanced**.
+@viz force 500 | 🪢 | 500 | Balanced: net force 0, no change pull
+Each team pulls with 500 N. The forces cancel, so the **net force**, the total once you count directions, is zero. These forces are **balanced**.
+-- One team digs in
+@viz force 500 | 🪢 | 600 | Unbalanced: net force 100 N pull
+Now the net force is 600 − 500 = 100 N toward the stronger team. The forces are **unbalanced**, and the rope speeds up that way.
+-- Think about it
+@viz scene room | 📕 360,262,90 | "gravity ↓" 190,150,26 | "table ↑" 530,150,26
 ?check A book lies still on a table. What can you say about the forces on it? | There are no forces on it | *Gravity and the table's push are balanced | Only gravity acts on it | The table's push is stronger than gravity | Gravity pulls down and the table pushes up just as hard, so the net force is zero.
-
 == Newton's first law | 3
-For about two thousand years most people agreed with the Greek thinker Aristotle, who taught that a moving object needs a steady push to keep going. It sounds right. Stop pedalling your bike and you do slow down.
-Galileo doubted it. He rolled balls down ramps and noticed that the smoother the surface, the farther they went. He imagined a perfectly smooth floor and reasoned that a ball on it would never stop.
-Isaac Newton published the idea as his **first law of motion** in 1687: an object at rest stays at rest, and an object in motion keeps moving at the same speed in a straight line, unless an unbalanced force acts on it.
-So moving things don't "run out" of motion. Something stops them, and on Earth that something is usually friction or air resistance. This habit of matter, to keep doing what it is already doing, is called **inertia**. The more mass an object has, the more inertia it has.
-
-== Experiment: push the crate | 4
-Yellow shows your push. Red shows friction pushing back. Notice that friction grows to match a small push, until it reaches its limit.
+@viz talk 🧔 Aristotle: A moving thing needs a steady push to keep going. | 👴 Galileo: On smoother floors, balls roll farther. On a perfectly smooth one, would they ever stop?
+People believed Aristotle for about two thousand years. Galileo doubted him, and tested it with balls and ramps.
+-- The law
+@viz scene space | ☄️ 200,190,90,leave | "No force? No change." 360,320,32
+Isaac Newton, 1687: an object at rest stays at rest, and a moving object keeps the same speed in a straight line, **unless an unbalanced force acts on it**.
+-- Inertia
+@viz bars 🎾 Tennis ball = 0.06 kg | 🚲 Bicycle = 12 kg | 🛒 Full cart = 40 kg
+Matter keeps doing what it is already doing. That habit is called **inertia**. More mass means more inertia. Things don't "run out" of motion. Something stops them, usually friction or air resistance.
+== Experiment: push the crate | 3
+Yellow is your push. Red is friction pushing back. Watch friction grow to match a small push, until it reaches its limit.
 @sim force
-!try Why does the same push that moves the crate on ice do nothing on carpet? Use the words *friction* and *balanced*.
-
-== Inertia in the car | 2
-When a car brakes hard, your body keeps moving forward. Nothing threw you. You were already moving at the speed of the car, and inertia kept you going until the seat belt supplied an unbalanced force to slow you down. That is exactly the job of a seat belt.
-Space shows the first law best. The *Voyager 1* probe was launched in 1977. Its main push ended long ago, yet it still travels at about 17 kilometres every second, because there is almost nothing out there to slow it.
+-- Explain it
+@viz versus 🧊 Ice: little friction | 🧶 Carpet: lots of friction
+!try Why does a push that moves the crate on ice do nothing on carpet? Use the words *friction* and *balanced*.
+== Inertia in the car | 3
+@viz scene road | 🚗 360,305,100,drive | "You keep moving too" 360,90,32
+When a car brakes hard, nothing throws you forward. You were already moving, and inertia keeps you going. The seat belt gives the unbalanced force that slows you down safely.
+-- Space shows it best
+@viz scene space | 🛰️ 240,200,110,leave | "17 km every second" 360,320,30
+*Voyager 1* was launched in 1977. Its main push ended long ago, yet it still travels about 17 kilometres every second, because almost nothing is there to slow it.
+-- Quick check
+@viz scene ice | 🏒 200,250,90 | ⚫ 320,262,34,leave
 ?check A puck slides across very smooth ice. Why does it go so far? | The ice pushes it along | *There is very little friction to slow it | It has no mass | The stick is still pushing it | With little friction, the unbalanced force slowing the puck is tiny.
-
 ==+ Steady speed means zero net force | 4
-Here is an idea that surprises many adults. If a crate slides at a *steady* speed, the forces on it are balanced. Your push is only cancelling friction. An unbalanced force doesn't cause motion. It causes a *change* in motion.
-A skydiver shows this. At first gravity is stronger than air resistance, so the skydiver speeds up. But air resistance grows with speed. Soon it is as large as gravity. The net force is then zero, and the skydiver stops speeding up and falls at a steady speed of about 200 km/h. That is called **terminal velocity**. Opening the parachute makes air resistance suddenly larger than gravity, so the skydiver slows down to a new, much safer steady speed.
+@viz force 88 | 📦 | 88 | Steady speed: push and friction balanced
+If a crate slides at a *steady* speed, the forces on it are balanced. An unbalanced force doesn't cause motion. It causes a *change* in motion.
+-- The skydiver
+@viz flow 🏃 gravity wins: speeding up | 💨 air resistance grows | ⚖️ balanced: steady speed
+Air resistance grows with speed. Soon it is as large as gravity, and the skydiver falls at a steady speed of about 200 km/h. This is **terminal velocity**.
+-- Opening the parachute
+@viz scene sky | 🪂 360,190,130,float | "air resistance ↑ gravity ↓" 360,320,26
+Now air resistance is suddenly larger than gravity. The skydiver slows down, until the forces balance again at a new and much safer speed.
 
 1 word What unit do we use to measure force? | newton / newtons / n | Force is measured in newtons, named after Isaac Newton.
 1 mc Which force works against two surfaces sliding past each other? | Gravity | *Friction | Magnetism | Inertia | Friction acts where surfaces touch and resists sliding.

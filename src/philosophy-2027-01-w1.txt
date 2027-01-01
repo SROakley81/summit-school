@@ -12,46 +12,59 @@ goal: describe the Socratic method
 goal: test a definition with a counterexample
 
 == Lovers of wisdom | 3
-The word **philosophy** comes from two Greek words: *philo*, loving, and *sophia*, wisdom. A philosopher is someone who loves wisdom and goes looking for it.
-Some questions can be settled by measuring. How tall is that tree? Get a tape measure. Some can be settled by looking them up. Who was Canada's first prime minister? Sir John A. Macdonald.
-But try these. What is courage? Is it ever right to tell a lie? If every plank in a ship is replaced, is it still the same ship? No tape measure will help. You need to think carefully, give reasons and be ready to change your mind. That is philosophy.
+@viz parts philo = loving | sophia = wisdom | philosophy = the love of wisdom
+The word comes from Greek. A philosopher is someone who loves wisdom and goes looking for it.
+-- Three kinds of question
+@viz versus 📏 Measure it: How tall is that tree? | 📚 Look it up: Who was Canada's first prime minister? | 🤔 Think it through: What is courage?
+No tape measure will tell you whether it is ever right to lie. You need to think carefully, give reasons and be ready to change your mind. That is philosophy.
+-- A famous puzzle
+@viz scene sea | ⛵ 360,240,140,sway | 🔨 130,130,60,shake | 🪵 590,130,60
+If every plank of a ship is replaced, one at a time, is it still the same ship?
+-- Quick check
 ?check Which of these is a philosophical question? | How many planets circle the Sun? | *What makes an action right? | When did Rome fall? | What is the boiling point of water? | The other three can be settled by measuring or looking up facts.
-
 == The gadfly of Athens | 3
-In the city of Athens, about 2400 years ago, lived a stonecutter's son named **Socrates**. He was poor, he often went barefoot, and he wrote no books. We know him mainly through his student **Plato**.
-Plato tells how a friend of Socrates went to the temple at Delphi and asked whether anyone was wiser than Socrates. The answer was no. Socrates was puzzled, because he didn't think he was wise at all. So he went to test it. He questioned politicians, poets and craftsmen, everyone with a name for being clever.
-He found that many of them were sure of things they could not explain. Socrates decided that he was wiser in one small way: he did not think he knew what he did not know.
-He compared himself to a **gadfly**, a stinging fly that keeps a large, lazy horse awake. The horse was Athens.
-
+@viz scene city | 🧔 540,300,110,slidein | "Athens, about 400 BC" 340,60,30
+**Socrates** was a stonecutter's son. He was poor, often went barefoot, and wrote no books. We know him mainly through his student **Plato**.
+-- The puzzle at Delphi
+@viz talk 🧑 Friend: Is anyone wiser than Socrates? | 🏛️ The temple: No one. | 🧔 Socrates: But I don't think I'm wise at all!
+So he went to test it. He questioned politicians, poets and craftsmen, everyone with a name for being clever.
+-- What he found
+@viz versus 😤 The experts: sure of things they could not explain | 🧔 Socrates: knew that he did not know
+He decided that he was wiser in this one small way.
+-- The stinging fly
+@viz scene sky | 🐴 400,300,170 | 🪰 230,130,60,shake
+He called himself a **gadfly**, a stinging fly that keeps a large, lazy horse awake. The horse was Athens. His questions were the sting.
 == How the Socratic method works | 4
-Socrates did not give speeches. He asked questions, one after another. We call this the **Socratic method**. It has four steps.
-- Ask for a **definition**. "What is courage?"
-- Look for a **counterexample**, a case that doesn't fit the definition.
-- Improve the definition so that it deals with that case.
-- Test it again.
-Here is one in the style of Plato's book *Laches*, where Socrates talks with a general.
-**General:** Courage is standing your ground and not running from the enemy.
-**Socrates:** What about soldiers who pretend to retreat, so that the enemy breaks its line, and then turn and win? Aren't they brave?
-**General:** They are. Then courage is not giving up.
-**Socrates:** Suppose a man won't give up on something foolish and harmful. Is that courage?
-The general must think again. Notice that Socrates never says "you're wrong". He finds a case, and the definition has to answer it.
+@viz cycle ❓ ask for a definition | 🔍 find a counterexample | 🔧 improve it | 🧪 test again
+Socrates did not give speeches. He asked questions. A **counterexample** is a case that doesn't fit the definition.
+-- What is courage?
+@viz talk 🪖 General: Courage is not running from the enemy. | 🧔 Socrates: What about soldiers who pretend to retreat, then turn and win? | 🪖 General: They are brave. Then courage is not giving up. | 🧔 Socrates: Even on something foolish and harmful?
+Socrates never says "you're wrong". He finds a case, and the definition has to answer it.
+-- Your turn
+@viz row 🦅 | 🐧 | 🪨 | 🦇
 ?check "A bird is an animal that flies." Which is a counterexample? | An eagle | *A penguin | A rock | A sparrow | A penguin is a bird that doesn't fly, so it breaks the definition. (A bat breaks it the other way: it flies and isn't a bird.)
-
 == Your turn to be Socrates | 4
-Take this definition: **"A friend is someone who is nice to you."**
-Test it. Is a shopkeeper who smiles at you a friend? They are nice to you, so the definition says yes. But that seems wrong. Now try the other side. Can a real friend ever say something that isn't nice, such as "You were unfair to your brother"?
-!try Write a better definition of a friend in one sentence. Then attack it yourself: find one case that doesn't fit. Fix it once more.
-There is no answer at the back of the book. But some answers are better than others, because they survive harder tests.
-
+@viz big 🤝 "A friend is someone who is nice to you."
+Test this definition. Does it always work?
+-- Two attacks
+@viz versus 🏪 A smiling shopkeeper: nice to you; but a friend? | 🗣️ "You were unfair.": not nice; but maybe a true friend
+The definition lets in people who aren't friends, and it leaves out some who are.
+-- Do better
+@viz flow ✍️ write one | 🎯 attack it | 🔧 fix it
+!try Write a better definition of a friend in one sentence. Find one case that doesn't fit. Fix it once more.
+There is no answer at the back of the book. But some answers are better, because they survive harder tests.
 == Why bother? | 1
-Socrates said that "the unexamined life is not worth living". He meant that we all act on ideas about what is good, fair and true. If we never check those ideas, we may be living by someone's mistake.
-
+@viz big 🪞 "The unexamined life is not worth living."
+We all act on ideas about what is good, fair and true. Socrates thought that if we never check them, we may be living by someone else's mistake.
 ==+ Two ways a definition can fail | 4
-Counterexamples come in two kinds, and philosophers keep them apart.
-A definition is **too narrow** when it leaves out things that belong. "A sport is a game played with a ball" leaves out hockey and swimming.
-A definition is **too broad** when it lets in things that don't belong. "A sport is anything that makes you sweat" lets in shovelling snow.
-A good definition gives conditions that are **necessary** (everything in the group has them) and **sufficient** (having them all is enough to be in the group). Having four sides is necessary for being a square, but it isn't sufficient, because other shapes have four sides. Four equal sides *and* four right angles are both necessary and together sufficient.
-Geometry has neat definitions like that. Courage and fairness may not. Is that because we haven't found them yet, or because such things don't have sharp edges? Philosophers still disagree.
+@viz versus 🤏 Too narrow: "a sport is a game with a ball"; leaves out 🏒 and 🏊 | 🌊 Too broad: "a sport makes you sweat"; lets in shovelling snow
+A narrow definition leaves out things that belong. A broad one lets in things that don't.
+-- Necessary and sufficient
+@viz build four sides: necessary for a square | but not sufficient: ▭ has them too | four equal sides + four right angles: enough!
+**Necessary** means everything in the group has it. **Sufficient** means having it is enough to be in the group.
+-- Still an open question
+@viz row 📐 Square: a neat definition | 🦁 Courage: ? | ⚖️ Fairness: ?
+Geometry has sharp edges. Maybe we haven't found the perfect definition of courage yet, or maybe there isn't one. Philosophers still disagree.
 
 1 mc What does the word "philosophy" mean? | Study of stars | *Love of wisdom | Art of speaking | Fear of questions | It comes from the Greek *philo*, loving, and *sophia*, wisdom.
 1 word In which Greek city did Socrates live? | athens | Socrates lived and taught in Athens.

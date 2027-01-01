@@ -12,48 +12,53 @@ goal: name the parts of a cell and their jobs
 goal: explain why water moves in and out of cells
 
 == A new world under the lens | 3
-In 1665 the English scientist Robert Hooke put a thin slice of cork under his microscope. He saw rows of tiny empty boxes. They reminded him of the small rooms where monks lived, so he called them **cells**.
-Hooke was looking at the walls of dead plant cells. A few years later a Dutch cloth merchant, Antonie van Leeuwenhoek, made better lenses than anyone before him. In pond water he saw living things, each a single cell, swimming about. He was astonished.
-By the 1850s scientists had gathered their findings into the **cell theory**:
-- Every living thing is made of one or more cells.
-- The cell is the basic unit of life.
-- New cells come only from cells that already exist.
-Some living things, such as bacteria, are one single cell. Your body has roughly 30 trillion human cells. Most are so small that about 50 would fit side by side across one millimetre.
+@viz scene room | 🔬 250,290,150 | "1665" 480,110,48 | 🧑‍🔬 490,280,120
+Robert Hooke put a thin slice of cork under his microscope. He saw rows of tiny empty boxes, like the small rooms where monks lived. He called them **cells**. They were the walls of dead plant cells.
+-- Alive and swimming
+@viz scene sea | 🦠 180,300,70,float | 🦠 360,330,50,sway | 🦠 530,310,80,float
+A few years later Antonie van Leeuwenhoek, a Dutch cloth merchant, made better lenses. In pond water he saw living things, each a single cell, swimming about.
+-- The cell theory
+@viz row 🧱 Every living thing is made of cells | 🧬 The cell is the basic unit of life | ➗ New cells come only from cells
+By the 1850s scientists agreed on these three ideas. Bacteria are one single cell. Your body has roughly 30 trillion.
+-- Quick check
 ?check What did Hooke really see in the cork? | Living bacteria | *The walls of dead plant cells | Atoms | Animal cells | Cork is dead plant tissue. Only the cell walls were left.
-
 == A tour of the cell | 4
-A cell works like a busy town, and each part, called an **organelle**, has a job.
-- The **cell membrane** is the thin outer skin. It controls what gets in and out.
-- The **nucleus** holds the DNA, the instructions for building and running the cell.
-- The **cytoplasm** is the jelly-like material that fills the cell and holds the parts.
-- **Mitochondria** release energy from food. One is called a *mitochondrion*.
-- **Ribosomes** build proteins, which do most of the cell's work.
-Plant cells have all of these and three more things you can look for:
-- A stiff **cell wall** outside the membrane, which gives support.
-- **Chloroplasts**, the green parts that use sunlight to make sugar.
-- One large central **vacuole**, a storage sac full of water.
-!try Draw a plant cell and label seven parts. Beside each label write a place in a town that does a similar job.
+@viz art animalcell membrane,nucleus,cytoplasm,mitochondria,ribosomes
+A cell works like a busy town. Each part, or **organelle**, has a job.
+-- What each part does
+@viz flip 🚪 Cell membrane = controls what gets in and out | 🏛️ Nucleus = holds the DNA, the cell's instructions | 🍮 Cytoplasm = the jelly that holds the parts | ⚡ Mitochondria = release energy from food | 🏭 Ribosomes = build proteins
+-- Plant cells have extras
+@viz art plantcell wall,chloroplast,vacuole,nucleus
+Plant cells have all of those parts and three more. The stiff **cell wall** gives support. **Chloroplasts** use sunlight to make sugar. The large **vacuole** stores water.
+-- Draw it
+@viz versus 🐇 Animal cell: soft membrane outside | 🌿 Plant cell: wall; chloroplasts; big vacuole
+!try Draw a plant cell and label seven parts. Beside each, write a place in a town that does a similar job.
+-- Quick check
 ?check Which part would you find in a plant cell but not in an animal cell? | Nucleus | Mitochondrion | *Chloroplast | Cell membrane | Chloroplasts catch sunlight to make food. Animals get their food by eating.
-
 == Water on the move | 3
-The cell membrane has tiny gaps and channels. Water can get through, but salt mostly cannot. So when there is more salt on one side, water moves toward the saltier side. This movement of water through a membrane is called **osmosis**.
-Why does it go that way? Water molecules are always jiggling at random. Where the water is pure, more of them bump into the membrane and pass through. Where there is salt, fewer water molecules reach it. So more water crosses toward the salt than away from it.
+@viz flow 💧 less salt outside | 🚪 through the membrane | 🧂 toward more salt
+Water can pass through the membrane, but salt mostly cannot. So water moves toward the saltier side. This is called **osmosis**.
+-- Why your drip is salty
+@viz scene room | 🏥 180,250,120 | 💧 400,150,70,fall | "0.9% salt" 530,210,38
 Your blood is about 0.9% salt, and your cells are in balance with it. Hospitals drip salt water of exactly that strength into patients, never plain water.
-
 == Experiment: cell in salt water | 3
-The white squares are salt outside the cell. Change the amount and watch which way the water goes. Then switch to a plant cell.
+The white squares are salt. Change the amount and watch which way the water goes. Then switch to a plant cell.
 @sim osmosis
-
 == Why it matters to you | 2
-Sprinkle salt on cucumber slices and a puddle appears, because water leaves the cells. Salt preserves meat in the same way: it pulls water out of the bacteria that would spoil it.
-A plant that isn't watered wilts because its cells are no longer full. Water it, and the vacuoles fill and press against the walls. The stem stands up again.
-And this is why a person lost at sea must not drink the ocean. Sea water is about 3.5% salt, so it pulls water *out* of the body's cells, and the person gets thirstier.
-
+@viz row 🥒 salted cucumber makes a puddle | 🥓 salt keeps meat from spoiling | 🥀 a dry plant wilts
+Salt pulls water out of cells, even the bacteria that spoil food. A thirsty plant wilts because its vacuoles shrink and stop pressing on the walls. Water it, and the stem stands up again.
+-- Lost at sea
+@viz scene sea | 🛶 340,240,110,sway | "sea water: 3.5% salt" 420,90,32
+Sea water is much saltier than your body. Drink it, and water is pulled *out* of your cells. You end up thirstier than before.
 ==+ Why are cells so small? | 4
-Why isn't an elephant made of elephant-sized cells? An elephant has far more cells than a mouse, but each cell is about the same size.
-Everything a cell needs must come in through its surface. Imagine a cube-shaped cell 1 unit wide. Its surface is 6 square units and its volume is 1 cubic unit. So it has 6 units of surface for each unit of volume.
-Now make it 3 units wide. The surface is 6 × 9 = 54, but the volume is 3 × 3 × 3 = 27. That leaves only 2 units of surface for each unit of volume. The inside has grown much faster than the doorway.
-A large cell would starve in the middle. So when a cell grows too big, it divides in two. This comparison is called the **surface area to volume ratio**, and it explains many shapes in nature, from thin leaves to the folds inside your intestines.
+@viz versus 🐘 Elephant: many, many cells; each very small | 🐁 Mouse: far fewer cells; each about as small
+Everything a cell needs must come in through its surface. That is a problem for a big cell.
+-- Do the numbers
+@viz build 1 wide: surface 6, volume 1 → 6 for each | 2 wide: surface 24, volume 8 → 3 for each | 3 wide: surface 54, volume 27 → 2 for each
+Picture a cube-shaped cell. As it grows, the inside grows much faster than the doorway.
+-- So cells divide
+@viz flow 🟢 small cell | 🟩 grows too big | 🟢 divides | 🟢 in two
+A large cell would starve in the middle. So it splits. This is the **surface area to volume ratio**, and it also explains thin leaves and the folds inside your intestines.
 
 1 mc What is the basic unit of life? | The atom | *The cell | The organ | DNA | Every living thing is made of one or more cells.
 1 word Which part of the cell holds the DNA? | nucleus / the nucleus | The nucleus stores the DNA, the cell's instructions.

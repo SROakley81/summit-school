@@ -12,38 +12,63 @@ goal: explain how Odysseus uses cleverness, and where pride harms him
 goal: recognize an epic and a simile
 
 == The oldest adventure | 3
-The *Odyssey* is an **epic**: a long poem about the deeds of a hero. It is about 2700 years old. The Greeks said that its author was a blind poet named **Homer**, though nobody knows for certain who he was.
-At first it wasn't read at all. Singers performed it from memory, beating time as they went. That is why it repeats certain phrases, such as "the wine-dark sea" and "rosy-fingered Dawn". They helped the singer keep the rhythm and gave him time to think.
-The hero is **Odysseus**, king of the rocky island of Ithaca. The Greeks have fought for ten years to take the city of Troy. They won in the end through his idea, a hollow wooden horse full of soldiers. Now he only wants to go home to his wife Penelope and his son Telemachus. It will take him another ten years.
+@viz scene sea | ⛵ 380,240,140,sway | "The Odyssey" 360,80,48
+The *Odyssey* is an **epic**: a long poem about a hero's deeds. It is about 2700 years old. The Greeks said its author was a blind poet named **Homer**, though nobody knows for certain who he was.
+-- Sung, not read
+@viz row 🎶 performed from memory | 🌅 "rosy-fingered Dawn" | 🍷 "the wine-dark sea"
+Singers performed it aloud. Repeated phrases kept the rhythm and gave them time to think.
+-- The long way home
+@viz time 10 years: ⚔️ war at Troy | The trick: 🐴 a wooden horse | 10 more years: ⛵ trying to get home
+**Odysseus** is king of the rocky island of Ithaca. His wooden horse won the war. Now he only wants to go home to his wife Penelope and his son Telemachus.
+-- Quick check
 ?check Why does the *Odyssey* repeat phrases such as "rosy-fingered Dawn"? | Homer made mistakes | *They helped singers who performed it from memory | Greek had few words | They were added by printers | Repeated phrases fit the rhythm and were easy to remember.
-
 == Trapped | 4
-Early in the journey, Odysseus and twelve of his men explore an island and find a huge cave. It is full of cheeses, lambs and young goats. The men beg him to take some cheese and leave. Odysseus refuses. He wants to meet the owner and see whether he will give them a gift, as good hosts do.
-At evening the owner comes home. He is **Polyphemus**, a **Cyclops**: a giant with a single eye in the middle of his forehead. He drives in his sheep, then closes the door with a rock so heavy that twenty-two wagons could not move it.
-Odysseus politely asks for the kindness owed to guests. The Greeks called this duty **xenia**, and believed that Zeus himself protected travellers. Polyphemus laughs. He snatches up two men and eats them.
-That night Odysseus draws his sword to kill the sleeping giant. Then he stops. If Polyphemus dies, who will move the rock?
+@viz scene cave | 🧀 200,310,70 | 🧀 280,312,60 | 🐑 440,308,80 | 🐐 540,308,80
+Odysseus and twelve men find a huge cave full of cheeses and lambs. The men beg him to take some cheese and leave. He refuses. He wants to see if the owner will give him a gift.
+-- The owner comes home
+@viz scene cave | 👁️ 360,140,110,zoom | 🪨 620,310,150,fromright | "POLYPHEMUS" 360,250,40
+He is a **Cyclops**, a giant with one eye. He closes the door with a rock that twenty-two wagons could not move.
+-- A guest's rights
+@viz talk 🧔 Odysseus: Zeus protects travellers. Will you treat us as guests? | 👁️ Polyphemus: Ha! I don't care about Zeus.
+The Greeks called the duty between host and guest **xenia**. Polyphemus laughs, snatches up two men and eats them.
+-- Think fast
+@viz scene cave | 🗡️ 250,230,90,float | 😴 420,250,110 | 🪨 630,310,130
 ?check Why doesn't Odysseus kill the sleeping Cyclops? | He has no sword | He feels sorry for him | *Only the Cyclops can move the rock from the door | His men stop him | He thinks ahead: killing the giant would trap them all in the cave.
-
 == Nobody did it | 3
-Odysseus makes a plan. He sharpens a great wooden pole and hides it. In the evening he offers Polyphemus strong wine. The giant drinks three bowls and asks his name. "My name is **Nobody**," says Odysseus. "Then I will eat Nobody last," says the Cyclops. "That is my gift to you." And he falls asleep.
-The men heat the pole in the fire and drive it into the giant's eye. Homer says that the eye hissed the way hot iron hisses when a blacksmith plunges it into cold water. That is a **simile**: a comparison that uses *like* or *as*. Homer's listeners had never met a Cyclops, but they had all heard a blacksmith at work.
-Polyphemus roars, and the other Cyclopes come running. "Who is hurting you?" they call. "Nobody is hurting me!" he shouts. So they go home.
-
+@viz talk 🧔 Odysseus: Have some wine. My name is Nobody. | 👁️ Polyphemus: Then I will eat Nobody last. That is my gift to you!
+The giant drinks three bowls and falls asleep. The men heat a sharpened pole in the fire and drive it into his eye.
+-- Hissing like hot iron
+@viz versus 👁️ The eye: hissed in the heat | 🔨 A blacksmith's iron: hisses in cold water
+Homer compares the two. A comparison using *like* or *as* is a **simile**. His listeners had never met a Cyclops, but they had all heard a blacksmith.
+-- The joke that saved them
+@viz talk 👥 Other Cyclopes: Who is hurting you? | 😫 Polyphemus: Nobody is hurting me! | 👥 Other Cyclopes: Then be quiet!
+And they all go home.
 == Under the sheep, and one mistake | 4
-In the morning the blind giant rolls back the rock to let out his sheep. He feels along their backs, in case the men are riding them. But Odysseus has tied each of his men *under* the sheep, and he himself clings to the wool beneath the biggest ram. They all get away.
-Then, safe on his ship, Odysseus cannot stop himself. He shouts back: "If anyone asks who blinded you, tell them it was Odysseus of Ithaca!"
-His crew beg him to be quiet. Now Polyphemus knows his name, and he prays to his father. His father is **Poseidon**, god of the sea. He asks that Odysseus should reach home late, alone, and in trouble. Poseidon hears him.
-The Greeks had a word for dangerous pride: **hubris**. The trick of being Nobody saved Odysseus. Wanting to be Somebody cost him years, and in time every one of his men.
-!try Odysseus is clever and reckless in the same story. Draw two columns, *wise* and *foolish*, and put three of his actions in the right places.
+@viz scene cave | 🐏 200,290,120,slidein | 🐑 360,290,110,slidein | 🐑 510,290,110,slidein
+In the morning the blind giant lets out his sheep and feels along their backs. But the men are tied *underneath*. Odysseus clings below the biggest ram. They all get away.
+-- He can't keep quiet
+@viz scene sea | ⛵ 220,250,120,sway | "It was ODYSSEUS!" 300,110,40,shake | 👁️ 620,200,90
+Safe on his ship, he shouts his real name. His crew beg him to stop. Now the giant knows whom to curse.
+-- The sea god hears
+@viz scene sea | 🔱 360,200,150,zoom | ⛵ 120,270,60,shake
+Polyphemus prays to his father, **Poseidon**, god of the sea. Let Odysseus come home late, alone and in trouble. The Greeks called dangerous pride **hubris**. It cost Odysseus years, and in time all his men.
+-- Wise or foolish?
+@viz versus 🦉 Wise: ? | 🤦 Foolish: ?
+!try Odysseus is clever and reckless in the same story. Sort three of his actions into these two columns.
+-- Quick check
 ?check What is the result of Odysseus shouting his real name? | The Cyclops forgives him | *Poseidon becomes his enemy | His men cheer | The sheep come back | Polyphemus is Poseidon's son, and his prayer brings the sea god's anger.
-
 == Talk about it | 1
-Was Polyphemus the only one who broke the rules of guest and host? The Greeks walked into his home and ate his food without asking. Keep that question in mind. Homer lets you see more than one side.
-
+@viz versus 👁️ The host: ate his guests | 🧔 The guests: walked in and ate his food
+Was Polyphemus the only one who broke the rules of *xenia*? Homer lets you see more than one side.
 ==+ A hero with a flaw | 4
-The first line of the *Odyssey* calls its hero **polytropos**. Translators can't agree on how to put it into English. It means literally "of many turns". It has been translated as "the man of twists and turns", "resourceful", "wandering" and "complicated". It may be all of these: he turns from place to place, and his mind turns quickly too.
-Compare him with **Achilles**, the hero of Homer's other epic, the *Iliad*. Achilles wins by strength and can't bear to hide what he thinks. Odysseus wins by planning, disguise and words. In the cave his sword is useless. His brain is what saves him.
-Notice, too, who tells the story. Homer doesn't describe the Cyclops himself. Odysseus tells it, at a feast, to hosts he hopes will give him a ship. Should we believe every word? A storyteller who may be bending the truth is called an **unreliable narrator**. This poem was playing that game nearly three thousand years ago.
+@viz flip Polytropos = literally "of many turns" | 🌀 One version = "the man of twists and turns" | 🛠️ Another = "resourceful" | 🧩 Another = "complicated"
+The first line calls the hero **polytropos**. Translators can't agree on how to put it into English. He turns from place to place, and his mind turns quickly too.
+-- Two kinds of hero
+@viz versus 💪 Achilles: wins by strength; never hides a thought | 🧠 Odysseus: wins by planning; disguise and words
+In the cave his sword is useless. His brain is what saves him.
+-- Can we trust him?
+@viz scene room | 🧔 200,280,110 | "It was THIS big..." 340,90,32 | 🧑 470,290,90 | 👩 560,290,90
+Odysseus tells this story himself, at a feast, to hosts he hopes will give him a ship. A storyteller who may bend the truth is an **unreliable narrator**.
 
 1 word Which hero is the *Odyssey* about? | odysseus / ulysses | Odysseus is king of Ithaca. The Romans called him Ulysses.
 1 mc What is an epic? | A short, funny poem | *A long poem about a hero's deeds | A play with songs | A true history | The *Odyssey* and the *Iliad* are both epics.
