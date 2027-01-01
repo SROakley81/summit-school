@@ -2,15 +2,19 @@
  * Summit School: saves the children's answers in a private Google Sheet and emails a weekly report.
  * Runs in your own Google account. Nobody else can open the Sheet.
  *
- * Setup: 1) paste this file into a new project at script.google.com
- *        2) Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
- *        3) choose "setup" in the toolbar and press Run. You get an email with a link to open on the iPad.
+ * Setup: 1) paste this whole file into a new project at script.google.com and save
+ *        2) Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL.
+ *        3) paste that URL between the quotes on the WEB_APP line below, and save
+ *        4) choose "setup" in the toolbar and press Run. You get an email with a link to open on the iPad.
  */
+const WEB_APP = '';
 const SITE = 'https://sroakley81.github.io/summit-school/';
 const SUBJECTS = {math:'Math', science:'Science', technology:'Technology', biology:'Biology', medicine:'Medicine', philosophy:'Philosophy', history:'History', classics:'Classical literature', english:'English', latin:'Latin'};
 const P = PropertiesService.getScriptProperties();
 
 function setup() {
+  const url = WEB_APP.trim();
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) throw new Error('Paste the web app URL, which ends in /exec, on the WEB_APP line. Then save and run setup again.');
   if (!P.getProperty('key')) P.setProperty('key', Utilities.getUuid().replace(/-/g, ''));
   if (!P.getProperty('sheet')) {
     const s = SpreadsheetApp.create('Summit School answers');
@@ -20,8 +24,6 @@ function setup() {
   }
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('weeklyEmail').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(17).create();
-  const url = ScriptApp.getService().getUrl();
-  if (!url || !/\/exec$/.test(url)) throw new Error('Deploy the web app first (step 2), then run setup again.');
   const link = SITE + '#connect-' + Utilities.base64Encode(url + '|' + P.getProperty('key'));
   MailApp.sendEmail({to: me_(), subject: 'Summit School is connected', htmlBody:
     '<p>Open this link on the iPad in Safari, then tap Share and <b>Add to Home Screen</b>:</p><p><a href="' + link + '">Open Summit School</a></p>' +
