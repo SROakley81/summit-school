@@ -49,7 +49,7 @@ Questions start with difficulty 1 to 3 and a kind. At least 16, spread over the 
 `sims.js` has fractions, force, circuit, osmosis and heart. Science, technology, biology and medicine lessons should include one when it fits. Add a new one when a new topic starts.
 
 ## Browser limits
-The iPad Air 2 stops at Safari 15. Do not use `:has()`, `light-dark()`, `color-mix()`, CSS nesting, container queries, regex lookbehind, `toSorted` or `Object.groupBy`. Keep canvas work light.
+The iPad Air 2 stops at Safari 15. Do not use `:has()`, `light-dark()`, `color-mix()`, CSS nesting, container queries, regex lookbehind, `toSorted` or `Object.groupBy`. Keep canvas work light. Keep each script inside its `(function(){ ... })();` wrapper: without it, functions such as `open` and `event` clash with Safari's own and the page stays blank. After changing a script or `style.css`, raise the `?v=` numbers in `index.html`.
 
 ## Privacy
 The repository and site are public. Never write a child's name, school or address into them.
