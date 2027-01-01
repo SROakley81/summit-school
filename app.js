@@ -1,5 +1,5 @@
 // Summit School. Plain script, written for Safari 15 on an iPad Air 2.
-{
+(function(){
 'use strict';
 const SUBJECTS=[
  ['math','Math','#b3423a','M5 9h8M9 5v8M19 9h8M5 23l7 0M19 20h8M19 26h8'],
@@ -271,6 +271,6 @@ function adult(){const since=Date.now()-7*864e5;
 /* ---------- start ---------- */
 const get=f=>fetch('lessons/'+f,{cache:'no-cache'}).then(r=>r.json());
 Promise.all([get('index.json').then(x=>{INDEX=x}).catch(()=>{}),get('writing.json').then(x=>{WRITING=x}).catch(()=>{})]).then(()=>{link();
-  const m=location.search.match(/[?&]page=(one|two)\b/);if(m)open(m[1]);else gate();
+  const m=location.search.match(/[?&]page=(one|two)\b/);if(m)open(m[1]);else gate();window.summitUp=true;
   if(db.url)['one','two'].forEach((i,n)=>setTimeout(()=>push(i),n*4000))});
-}
+})();

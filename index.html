@@ -9,11 +9,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Summit School">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Bree+Serif&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+// Plain old script: if anything stops the app, say so on the page instead of leaving it blank.
+var summitUp=false;
+function summitFail(why){if(summitUp)return;var a=document.getElementById('app');if(!a){setTimeout(function(){summitFail(why)},300);return}
+  a.innerHTML='<div style="padding:40px 24px;font:18px/1.5 sans-serif;color:#14303f"><h1 style="font-size:28px">Summit School could not start</h1><p>Please show this page to a grown-up.</p><p id="why" style="background:#fff3d6;padding:14px"></p><p><a href="index.html" style="color:#14557a">Try again</a></p></div>';
+  document.getElementById('why').appendChild(document.createTextNode(why+' | '+navigator.userAgent))}
+window.addEventListener('error',function(e){var t=e.target;summitFail(t&&t.src?'Did not load: '+t.src:(e.message||'Error')+' at '+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno)},true);
+window.addEventListener('unhandledrejection',function(e){summitFail('Promise: '+(e.reason&&e.reason.message||e.reason))});
+setTimeout(function(){summitFail('Nothing started after 15 seconds')},15000);
+</script>
 </head>
 <body>
-<div id="app"><p class="boot">Opening Summit School…</p></div>
+<div id="app"><p class="boot" style="padding:60px 20px;text-align:center;font:20px sans-serif;color:#14303f">Opening Summit School…</p></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="sims.js"></script>
 <script src="map-canada.js"></script>

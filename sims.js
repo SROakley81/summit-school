@@ -1,7 +1,8 @@
 // Interactive experiments. Each is SIMS.name=(el,{done,hit})=>{...}; call hit(i) when mission i is met.
 // Canvas 2D only and at most one animation at a time, so an iPad Air 2 keeps up.
 var SIMS={};
-{
+(function(){
+'use strict';
 const mk=(el,S,done,html)=>{el.innerHTML=`<h3>${S.title}</h3><canvas></canvas>${html}<p class="read"></p><ol>${S.missions.map((m,i)=>`<li class="${done.includes(i)?'ok':''}">${m}</li>`).join('')}</ol>`;
   const c=el.querySelector('canvas'),g=c.getContext('2d'),o={c,g,w:0,h:0,read:el.querySelector('.read'),$:q=>el.querySelector(q),
     hit0:i=>el.querySelectorAll('ol li')[i].classList.add('ok')};
@@ -88,4 +89,4 @@ SIMS.heart=(el,x)=>{let hr=75,ph=0,sel=0,track=[],was=0;const A=[['Sleeping',60,
     txt(g,Math.round(hr)+' beats a minute',W*.46,H*.66,Math.min(24,W/22));txt(g,(hr*sv/1000).toFixed(1)+' litres pumped a minute',W*.46,H*.66+32,Math.min(18,W/28),'#bfe3ee');
     o.read.textContent=A[sel][0]+': each beat pushes out about '+Math.round(sv)+' mL of blood. '+Math.round(hr)+' beats × '+Math.round(sv)+' mL is about '+(hr*sv/1000).toFixed(1)+' L every minute.'})};
 SIMS.heart.title='Heart monitor';SIMS.heart.missions=['Get the heart rate above 160 beats a minute','Let it slow down below 64','After a run, rest and watch the heart recover to under 90'];
-}
+})();

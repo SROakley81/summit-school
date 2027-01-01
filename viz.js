@@ -1,6 +1,7 @@
 // Animated pictures for lesson slides. VIZ(type, args) returns HTML. Pictures play by themselves when a slide opens.
 // Emoji must be from Emoji 13.1 or older, the newest that iPadOS 15 can draw.
-{
+(function(){
+'use strict';
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const R=s=>E(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
 const split=a=>a.split(' | ').map(s=>s.trim()).filter(Boolean);
@@ -64,4 +65,4 @@ const V={
 };
 window.VIZ=(t,a)=>`<div class="viz">${V[t]?V[t](a||''):''}</div>`;
 window.VIZ.types=Object.keys(V);window.VIZ.art=ART;window.VIZ.bg=Object.keys(BG);
-}
+})();
