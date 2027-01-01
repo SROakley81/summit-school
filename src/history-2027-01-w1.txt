@@ -1,0 +1,63 @@
+subject: history
+month: 2027-01
+date: 2026-12-31
+week: 1
+level: 5
+topic: Ancient Rome
+title: From village to republic
+more: Next Rome meets its greatest enemy: Hannibal, his elephants and the crossing of the Alps.
+other: Ancient Egypt; The Vikings; Medieval castles and kings
+goal: put the early stages of Roman history in order
+goal: explain how the Roman Republic shared out power
+goal: tell a legend from historical evidence
+
+== Two brothers and a wolf | 3
+The Romans told a story about how their city began. Twin boys, **Romulus and Remus**, were left beside the River Tiber to die. A she-wolf found them and fed them, and a shepherd raised them. When they grew up they decided to build a city, but they quarrelled over where to put it. Romulus killed Remus, and named the city after himself. The date the Romans gave was 753 BC.
+Is it true? It is a **legend**: a story handed down for generations, which may have a small piece of truth in it. The Roman writers who recorded it lived some seven hundred years later.
+**Archaeologists**, who study the past by digging up what people left behind, have found the holes that held the posts of simple huts on the Palatine Hill in Rome. They date from about the 700s BC. So there really was a village there at about the right time. There is no evidence for the wolf.
+?check What do the post holes on the Palatine Hill show? | That Romulus was real | *That people lived there in about the 700s BC | That wolves lived in Rome | That Rome was built by Greeks | They are evidence of a village, not of the story about the twins.
+
+== A good place for a city | 2
+Geography helped Rome. It stood on hills, which were easier to defend. It was beside the Tiber at a place where the river could be crossed, so traders passed through. The sea was about 25 kilometres away: near enough for trade, far enough to be safe from sea raiders.
+To the north lived the **Etruscans**, skilled builders and metalworkers. To the south were Greek cities. Rome borrowed from both: the alphabet, the arch, gods and styles of temple. The Romans were never ashamed of taking a good idea and improving it.
+
+== No more kings | 3
+At first Rome was ruled by kings. The last was Tarquin the Proud, and the Romans remembered him as a cruel one. In about 509 BC they drove him out, and decided never to have a king again.
+In place of a king they built a **republic**, from the Latin *res publica*, "the public matter". In a republic, citizens choose their leaders. Not everyone counted as a citizen with a vote, and Rome also kept many enslaved people who had no rights. But the idea that leaders should be chosen, and should have limits, was a powerful one.
+?check Why did the Romans set up a republic? | They lost a war with Greece | *They didn't want one man to hold all the power again | A king asked them to | They needed a new language | Their experience with Tarquin made them distrust kings.
+
+== How power was shared | 4
+The Romans worried about one person becoming too strong. So they divided power.
+- Two **consuls** led the government and the army. They were elected for only one year. Each could block the other by saying *veto*, Latin for "I forbid".
+- The **Senate** was a council of about 300 experienced men. It gave advice, controlled money and lasted from year to year.
+- The **assemblies** were meetings of citizens, who voted on laws and elected officials.
+In an emergency, one man could be made **dictator**, with full power, but for no more than six months. The Romans loved the story of **Cincinnatus**. He was ploughing his field when messengers came to make him dictator. He put down the plough, defeated the enemy in about two weeks, gave up his power and went home to his farm.
+!try Draw a triangle. Write *consuls*, *Senate* and *assemblies* at the corners. Along each side, write one way those two could limit each other.
+
+== The common people push back | 3
+Early Rome was split into two groups. **Patricians** were from a few old, rich families, and at first they held every important post. **Plebeians** were everyone else: farmers, traders and craftsmen. They fought in the army but had little say.
+In 494 BC, the story goes, the plebeians walked out of the city and sat down on a hill. With no soldiers and no workers, the patricians had to bargain. The plebeians won the right to elect their own officials, **tribunes**, who could veto actions that harmed them.
+Later, in about 450 BC, the laws were written down for the first time and put up in public on the **Twelve Tables**. Now a judge could not simply make up a rule. Everyone could know the law.
+?check Why did it matter that the laws were written down? | It made them shorter | *Everyone could know them, and judges could not change them as they liked | It ended all crime | Only priests could read them | Written, public laws are fairer than secret ones.
+
+==+ Reading a source like a historian | 4
+Much of what we know about early Rome comes from **Livy**, who began writing in about 27 BC. That is almost 500 years after the kings were driven out. Earlier records had probably been lost when Gauls attacked Rome in about 390 BC.
+Historians ask questions of every source. Who wrote it? When? How could the writer know? What did the writer want readers to feel? Livy said openly that he wanted to give his readers examples of good and bad conduct. That makes Cincinnatus a useful story for him, whether or not every detail is true.
+A source written soon after the event, by someone who was there, is a **primary source**. One written later, using other sources, is a **secondary source**. Livy is a strange case. For early Rome he is a secondary source. But if you want to know what Romans *of his own time* admired, he is a primary one. It all depends on the question you ask.
+
+1 word According to legend, who founded Rome and gave it his name? | romulus | The legend says Romulus founded the city in 753 BC.
+1 mc What river does Rome stand on? | The Nile | The Rhine | *The Tiber | The Danube | The Tiber gave Rome water, trade and a crossing point.
+1 tf In a republic, citizens choose their leaders. | T | The word comes from the Latin *res publica*, "the public matter".
+1 mc How many consuls led Rome at one time? | One | *Two | Ten | Three hundred | There were two, so that each could check the other.
+1 word What does the Latin word "veto" mean in English? Start with "I". | i forbid / forbid / i forbid it | A consul could stop the other by saying "I forbid".
+2 mc What was the job of the Senate? | Training soldiers | *Giving advice and controlling money | Writing plays | Choosing the king | The Senate was a council of experienced men.
+2 tf A Roman dictator could rule for as long as he liked. | F | In the early Republic, a dictator was limited to six months.
+2 mc Who were the plebeians? | The richest old families | Enemy soldiers | *Ordinary citizens such as farmers and craftsmen | Priests | The patricians were the old, rich families. The plebeians were the other citizens.
+2 word What were the first written Roman laws called? The ? Tables. | twelve / 12 / twelve tables | The Twelve Tables were put up in public in about 450 BC.
+2 text Why did the Romans choose two consuls for only one year at a time? | power/king/strong/control + one/two/year/check/veto/limit/block/share/long/stop/balance | They didn't want anyone to become as powerful as a king. Two consuls could block each other, and a short term kept either from holding power for long.
+2 mc What did the plebeians win after they walked out of the city? | A new king | Their own city | *The right to elect tribunes | Free land in Greece | Tribunes could veto actions that harmed the plebeians.
+3 word Which Roman writer, starting in about 27 BC, told the stories of early Rome? | livy / titus livius | Livy wrote a long history of Rome from its founding.
+3 mc Why should we be careful with Livy's account of the kings? | He wrote in Greek | *He lived hundreds of years later and wanted to teach lessons | He never visited Rome | He was a king himself | Ask when a source was written, and why.
+3 tf The same book can be a primary source for one question and a secondary source for another. | T | Livy is secondary for early Rome, but primary for what Romans of his own day admired.
+3 text What did the Romans admire about Cincinnatus? Explain with a detail from the story. | power/dictator/gave up/give up/duty/humble/serve + farm/plough/plow/field/home/returned/went back/six months/two weeks | They admired that he served when he was needed and then gave up power. He defeated the enemy and went straight back to his farm when he could have stayed on as dictator.
+3 mc Which is the best evidence that people lived in Rome in the 700s BC? | The story of the wolf | A statue made in 500 BC | *Post holes from huts on the Palatine Hill | The name "Rome" | Archaeologists can date the remains of the huts. Legends can't be dated that way.

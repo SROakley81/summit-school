@@ -1,0 +1,73 @@
+subject: english
+month: 2027-01
+date: 2026-12-31
+week: 1
+level: 5
+topic: Writing strong sentences
+title: The engine of a sentence
+more: Next we build long sentences that stay clear, using subordinate clauses and the semicolon.
+other: Persuasive writing; Poetry and how it works; Writing a short story
+goal: find the subject and predicate of any sentence
+goal: tell a clause from a phrase, and fix fragments and run-ons
+goal: choose strong verbs and vary sentence length
+
+== Every sentence has two parts | 3
+A sentence is a complete thought. Underneath any decoration, it has two parts.
+- The **subject** is who or what the sentence is about.
+- The **predicate** tells what the subject does or is. It always contains a verb.
+*The old lighthouse keeper | climbed the stairs.* The line marks where the subject ends and the predicate begins.
+Long sentences hide these parts, but they are always there. Try this one: *After the storm, the fishing boats in the harbour rocked gently.* What rocked? The boats. So the subject is *the fishing boats in the harbour*. "After the storm" only tells us when.
+Here is a tip: find the verb first. Then ask "who or what?" in front of it.
+?check What is the simple subject of "Behind the barn, three hungry goats chewed the fence"? | barn | *goats | fence | hungry | Find the verb, *chewed*. Who chewed? The goats.
+
+== Phrases and clauses | 3
+A **phrase** is a group of words without both a subject and a verb: *under the bridge*, *running quickly*, *a cold morning*.
+A **clause** has a subject and a verb. An **independent clause** can stand alone as a sentence: *The dog barked.* A **dependent clause** can't, because a word such as *because*, *when*, *although* or *if* makes it lean on something else: *When the dog barked...* What happened then? We are left waiting.
+Join a dependent clause to an independent one and the thought is complete: *When the dog barked, the burglar ran.* If the dependent clause comes first, put a comma after it.
+?check Which one is an independent clause? | Because it was raining | On the top shelf | *The kettle whistled | Although she was tired | It has a subject and a verb, and it makes sense on its own.
+
+== Two common breakdowns | 4
+A **fragment** is a piece of a sentence pretending to be a whole one. *Because the bridge was closed.* Something is missing. Fix it by joining it to a complete thought: *We were late because the bridge was closed.*
+A **run-on** is two complete sentences pushed together without the right joint. *The sun set we kept walking.* Putting in only a comma does not fix it. That mistake has its own name, the **comma splice**: *The sun set, we kept walking.*
+You have three good repairs:
+- Use a period. *The sun set. We kept walking.*
+- Use a comma and a joining word such as *and*, *but* or *so*. *The sun set, but we kept walking.*
+- Make one part dependent. *Although the sun set, we kept walking.*
+Each repair gives a slightly different feeling. The period is blunt. *But* points out a contrast. *Although* makes the walking the main event.
+!try Fix this in two different ways: *The ice cracked the skaters froze.* Which version would make a reader more nervous? Why?
+
+== Strong verbs do the work | 3
+Compare these two sentences.
+*The man went quickly across the road in an angry way.*
+*The man stormed across the road.*
+The second is shorter and you can see it. *Stormed* carries the speed and the anger, so *quickly* and *in an angry way* aren't needed.
+Weak verbs such as *went*, *got*, *was* and *did* aren't wrong, but they are tired. Before you add an adverb, look for a better verb. *Spoke softly* becomes *whispered*. *Ate quickly* becomes *gobbled*.
+?check Which verb best replaces "looked quickly" in "She looked quickly at the clock"? | stared | *glanced | gazed | studied | To glance is to look quickly. The other three all mean a longer look.
+
+== Listen to the rhythm | 2
+Read this aloud. *The dog ran. The cat hid. The bird flew. The boy laughed.* It sounds like a dripping tap. Now read this: *The dog ran, the cat hid, and the bird flew off in a panic. The boy laughed.* A longer sentence sets the scene. Then a short one lands.
+Good writers mix lengths on purpose. When something matters, try making it short.
+!try Write three sentences about a storm: one long, one medium, and one with four words or fewer. Read them aloud.
+
+==+ Active, passive and when to choose | 4
+In the **active voice**, the subject does the action: *The goalie stopped the puck.* In the **passive voice**, the subject receives it: *The puck was stopped by the goalie.*
+Active is usually better. It is shorter, and we see who did what. People sometimes use the passive to dodge blame. *The window was broken* leaves out something rather interesting.
+But the passive isn't a mistake. Use it when you don't know who did it (*My bike was stolen*), when the person doesn't matter (*The bridge was built in 1932*), or when you want the spotlight on the one who receives the action (*The king was betrayed by his own brother*). In that last sentence, the surprise arrives at the end, where it hits hardest.
+Here is a test for the passive. See whether you can add "by zombies" after the verb. *The window was broken (by zombies)* makes sense, so it is passive. *The goalie stopped (by zombies) the puck* does not, so it is active.
+
+1 mc Which part of a sentence tells what the subject does? | The title | *The predicate | The phrase | The comma | The predicate contains the verb.
+1 word What is the verb in this sentence? "The tired hikers crossed the frozen lake." | crossed | *Crossed* is what the hikers did.
+1 tf "Under the old wooden table" is a complete sentence. | F | It is a phrase. It has no subject and verb.
+1 mc Which is a complete sentence? | When the bell rang. | Running down the hill. | *Snow fell. | The girl with the red scarf. | It has a subject, *snow*, and a verb, *fell*. Length doesn't matter.
+1 word Write one word to replace "spoke very softly". | whispered / murmured / whisper / muttered / mumbled / breathed | One strong verb such as *whispered* does the work of three words.
+2 mc What is wrong with "The wind rose, the boat tipped"? | It is a fragment | *It is a comma splice | It has no verb | Nothing | A comma alone can't join two complete sentences.
+2 tf "Although the test was hard" is a dependent clause. | T | *Although* makes it lean on another clause to finish the thought.
+2 mc Which correctly fixes "We were hungry we ordered pizza"? | We were hungry, we ordered pizza. | *We were hungry, so we ordered pizza. | We were hungry so, we ordered pizza. | We were hungry we, ordered pizza. | Use a comma and a joining word, with the comma before *so*.
+2 word What is the simple subject? "On the far side of the river stood a castle." Type one word. | castle / a castle | What stood? The castle. Here the subject comes after the verb.
+2 text Turn this fragment into a complete sentence: "Because the power went out." | because/power/went out + we/i/they/he/she/it/the / . | For example: "Because the power went out, we ate dinner by candlelight." Now it has an independent clause.
+2 mc Which sentence uses the strongest verb? | The bear went into the tent. | The bear was in the tent. | *The bear barged into the tent. | The bear got into the tent. | *Barged* shows both the movement and the mood.
+3 tf "The cake was eaten before noon" is in the passive voice. | T | The cake receives the action. You could add "by zombies" after *eaten*.
+3 word Change to the active voice and type only the verb: "The letter was written by Amir." Amir ? the letter. | wrote | Active: *Amir wrote the letter.*
+3 mc Which is a good reason to use the passive voice? | To make a sentence longer | *You don't know who did the action | To sound important | To avoid using verbs | *My bike was stolen* is right when the thief is unknown.
+3 mc "Since the road was icy, the driver slowed down." Which part is the independent clause? | Since the road was icy | The road was icy | *The driver slowed down | Since the road | It can stand alone as a complete sentence.
+3 text Rewrite using a strong verb and fewer words: "The boy went very fast down the hill on his sled." | boy/he/sled/hill + raced/sped/flew/zoomed/shot/hurtled/rocketed/careened/streaked/whizzed/tore/rushed/plunged/plummeted/barrelled/barreled/flashed/blasted/charged | For example: "The boy hurtled down the hill on his sled." One strong verb replaces *went very fast*.

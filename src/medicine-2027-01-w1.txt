@@ -1,0 +1,67 @@
+subject: medicine
+month: 2027-01
+date: 2026-12-31
+week: 1
+level: 5
+topic: The heart and circulation
+title: The pump that never rests
+more: Next we follow the blood itself: red cells, white cells, platelets and how a cut heals.
+other: The brain and nerves; How the body fights germs; Bones, muscles and broken arms
+goal: trace the path of blood through the heart, lungs and body
+goal: measure your own pulse and heart rate
+goal: explain why exercise makes the heart beat faster
+
+== A muscle the size of your fist | 3
+Make a fist. That is about the size of your heart. It sits near the middle of your chest, tilted a little to the left, and it is made of a kind of muscle found nowhere else in the body. Unlike your arm, it doesn't get tired.
+It beats about 100 000 times a day. In each beat it squeezes blood into tubes called **blood vessels**, which reach almost every part of you.
+Why do you need this? Every cell in your body must have oxygen and food, and every cell makes waste. Blood delivers the first two and carries away the third. Without fresh blood, brain cells begin to die within minutes. That is why doctors act so quickly when a heart stops.
+
+== Two pumps in one | 4
+Your heart is really two pumps, side by side, with a wall between them. It has four **chambers**. The two upper ones, the **atria**, receive blood. The two lower ones, the **ventricles**, push it out.
+Follow one drop of blood:
+- It comes back from the body, low in oxygen, into the **right** side of the heart.
+- The right ventricle pumps it to the **lungs**, where it picks up oxygen and drops off carbon dioxide.
+- It returns to the **left** side of the heart, rich in oxygen.
+- The left ventricle pumps it out to the whole body.
+The left ventricle has much thicker walls than the right. The right side only sends blood next door to the lungs. The left side must send it all the way to your toes.
+Between the chambers are **valves**, one-way doors that stop blood going backward. The "lub-dub" that a doctor hears through a stethoscope is the sound of valves closing.
+?check Where does blood go when it leaves the right ventricle? | To the brain | *To the lungs | To the left atrium directly | To the legs | The right side sends blood to the lungs to collect oxygen.
+
+== Roads and side streets | 2
+- **Arteries** carry blood *away* from the heart. They have thick, stretchy walls, because the pressure is high.
+- **Veins** bring blood *back*. Many have valves of their own.
+- **Capillaries** connect the two. They are so narrow that red blood cells pass through in single file, and their walls are so thin that oxygen can slip out to the cells nearby.
+In 1628 the English doctor William Harvey showed that blood travels in a circle. Before him, doctors thought the body used blood up and made more from food. Harvey measured how much the heart pumps in half an hour and saw that no one could eat enough to make that much. The same blood had to be going around again.
+
+== Measure it, then test it | 4
+Put two fingers, not your thumb, on the inside of your wrist below the thumb. Feel for a gentle tap. Count the taps for 30 seconds and double the number. That is your **heart rate** in beats a minute. At your age, a resting rate from about 70 to 100 is common.
+Now try the heart monitor. Blue blood in the drawing is low in oxygen. In your body it is really dark red, never blue.
+@sim heart
+
+== Why it speeds up | 2
+When you run, your leg muscles use far more oxygen. Your heart answers in two ways: it beats faster, and it pushes out more blood with each beat.
+Regular exercise makes the heart muscle stronger, so a fit heart moves more blood in one beat and can beat more slowly at rest. Some top cyclists have resting rates near 40.
+!try Take your pulse at rest, then after one minute of jumping jacks, then after two minutes of rest. Make a small table of the three numbers.
+?check Why might a trained athlete have a slow resting heart rate? | The heart is weak | The blood is thinner | *Each beat pumps more blood, so fewer are needed | They need no oxygen at rest | A stronger heart can move the same amount of blood in fewer beats.
+
+==+ Blood pressure: two numbers | 4
+At a check-up the nurse may say "110 over 70". Those are **blood pressure** numbers, measured in millimetres of mercury.
+The first is the **systolic** pressure, when the ventricles squeeze. The second is the **diastolic** pressure, when the heart relaxes between beats. Pressure never drops to zero, because the stretchy artery walls spring back and keep pushing the blood along.
+You can work out how hard a heart works with one formula: **cardiac output = heart rate × stroke volume**. Stroke volume is the amount pumped in one beat. If a grown-up's heart beats 70 times a minute and pumps 70 mL each time, that is 70 × 70 = 4900 mL, or about 4.9 litres a minute. An adult has about 5 litres of blood, so nearly all of it goes around once each minute.
+
+1 mc Which vessels carry blood away from the heart? | Veins | *Arteries | Capillaries | Valves | Arteries carry blood away. Veins bring it back.
+1 word How many chambers does the human heart have? | 4 / four | There are two atria above and two ventricles below.
+1 tf Blood picks up oxygen in the lungs. | T | In the lungs, blood takes in oxygen and gives off carbon dioxide.
+1 mc What does a valve in the heart do? | Makes blood | Adds oxygen | *Stops blood from flowing backward | Slows the heart | Valves are one-way doors.
+1 word You count 40 beats in 30 seconds. What is your heart rate in beats a minute? | 80 / eighty | Double it, because a minute has two lots of 30 seconds: 40 × 2 = 80.
+2 mc Why is the wall of the left ventricle thicker than the right? | It holds more blood | It is older | *It pumps blood to the whole body | It is closer to the lungs | The left side must push blood much farther, so it needs more muscle.
+2 tf Blood in your veins is blue. | F | It is dark red. It only looks bluish through the skin.
+2 word Which tiny vessels let oxygen pass out to the cells? | capillaries / capillary | Capillaries have walls so thin that oxygen can pass through.
+2 mc Which order is right? | Body, left heart, lungs, right heart | *Body, right heart, lungs, left heart | Body, lungs, right heart, left heart | Body, left heart, right heart, lungs | Blood goes from the body to the right side, then the lungs, then the left side and out again.
+2 text Why does your heart beat faster when you run? | oxygen/energy/blood + muscle/leg/cell/body/more/faster | Working muscles need more oxygen. The heart beats faster to bring them more blood each minute.
+2 mc What did William Harvey show in 1628? | Blood is made of cells | Germs cause disease | *Blood travels around the body in a circle | The heart has electricity | He measured how much the heart pumps and saw the same blood must go around again.
+3 word A heart beats 80 times a minute and pumps 60 mL each beat. How many mL does it pump in a minute? | 4800 / 4 800 / 4800 ml | 80 × 60 = 4800 mL, or 4.8 litres.
+3 mc In "120 over 80", what does the 120 measure? | Heartbeats in a minute | *Pressure when the heart squeezes | Pressure when the heart relaxes | Litres of blood | The first number is the systolic pressure, when the ventricles squeeze.
+3 tf A lower resting heart rate can be a sign of a stronger heart. | T | A strong heart pumps more in each beat, so it needs fewer beats.
+3 text How did Harvey use measurement to prove that the body does not keep making new blood? | measure/amount/how much/calculat/pump/volume/half an hour + eat/food/too much/impossible/same blood/again/circl/circulat | He worked out how much blood the heart pumps in half an hour. It was far more than anyone could make from food, so the same blood had to be going around again.
+3 mc A valve between two chambers does not close fully. What is the likely result? | Blood turns blue | *Some blood leaks backward and the heart works harder | The lungs stop | The heart has fewer chambers | If blood leaks back, the heart must pump more to move the same amount forward.

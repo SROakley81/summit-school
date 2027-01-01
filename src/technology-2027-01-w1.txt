@@ -1,0 +1,64 @@
+subject: technology
+month: 2027-01
+date: 2026-12-31
+week: 1
+level: 5
+topic: Electric circuits
+title: Current, voltage and resistance
+more: Next we branch the loop: series and parallel circuits, and why your house is wired the second way.
+other: Robots and how they sense the world; Rockets and orbits; How computers store information
+goal: say what voltage, current and resistance each mean
+goal: explain why a circuit must be a complete loop
+goal: use Ohm's law to work out a current
+
+== Tiny charges in a big loop | 3
+Everything around you is made of atoms, and atoms contain tiny charged particles called **electrons**. In metals such as copper, some electrons are free to drift from atom to atom. When many of them drift the same way, we have an **electric current**.
+Materials that let current flow easily are **conductors**. Copper, aluminum and gold are good ones. Materials that block it are **insulators**, such as rubber, glass and most plastics. That is why wires are copper on the inside and plastic on the outside.
+Current needs a complete loop, called a **circuit**. Electrons are already in the wire everywhere, like links in a bicycle chain. When the battery pushes, they all move at once. Cut the loop anywhere, and they all stop at once. A **switch** is simply a gap that you can open and close.
+?check Why does a lamp go off when you open a switch? | The battery becomes empty | *The loop now has a gap, so current stops | The electrons fall out of the wire | The switch uses up the current | Current only flows around a complete loop.
+
+== Three ideas that run everything | 3
+Think of water moving through a hose.
+- **Voltage** is the push, like water pressure. It is measured in **volts** (V). An AA battery gives 1.5 V.
+- **Current** is the flow, like the amount of water passing each second. It is measured in **amperes**, or amps (A). Small circuits use **milliamps** (mA), and 1000 mA = 1 A.
+- **Resistance** is how hard it is for current to get through, like a narrow spot in the hose. It is measured in **ohms**, written with the Greek letter omega, Ω.
+More push gives more flow. More resistance gives less flow. A part made to add a chosen amount of resistance is a **resistor**. Engineers use them to protect delicate parts from too much current.
+
+== Ohm's law | 3
+In the 1820s a German teacher named Georg Ohm measured circuits with great patience and found a simple rule:
+**current = voltage ÷ resistance**
+A 6 V battery is connected to a total resistance of 30 Ω. The current is 6 ÷ 30 = 0.2 A, which is 200 mA.
+Double the voltage and the current doubles. Double the resistance and the current is cut in half.
+?check A 9 V battery pushes current through 90 Ω. What is the current? | 10 A | 1 A | *0.1 A | 810 A | 9 ÷ 90 = 0.1 A, or 100 mA.
+
+== Experiment: the circuit bench | 4
+Yellow dots show charge moving around the loop. Real electrons drift much more slowly than this, slower than a snail. The bulb lights right away because every electron in the loop starts moving at nearly the same moment.
+@sim circuit
+!try Find two different settings that give the same current. Write down the volts and ohms for both. What do you notice?
+
+== Working safely | 2
+Batteries such as AA and 9 V ones are fine for experiments. Wall outlets are not. In Canada an outlet supplies about 120 V, enough to push a deadly current through a person. Never put anything but a plug into one.
+Never connect a wire straight from one end of a battery to the other. With almost no resistance, the current becomes very large and the wire and battery get hot enough to burn you. That is a **short circuit**. Homes have **circuit breakers**, which open the loop by themselves when the current is too high.
+?check What makes a short circuit dangerous? | The wire is too short | *Very low resistance lets a very large current flow | The voltage drops to zero | The bulb gets too bright | By Ohm's law, a tiny resistance means a huge current, and that makes heat.
+
+==+ Choosing a resistor like an engineer | 4
+A red LED is a light that needs about 2 V to work and is happiest with about 20 mA. Connect it straight to a 9 V battery and it will burn out in a moment. So we add a resistor in the same loop.
+The battery supplies 9 V and the LED uses 2 V of it. The resistor must use up the other 7 V. Now rearrange Ohm's law: **resistance = voltage ÷ current**. That is 7 ÷ 0.02 = 350 Ω.
+Shops sell resistors in set sizes, so an engineer would pick 360 Ω or 390 Ω. Why go higher and not lower? Slightly more resistance means slightly less current, which is safe for the LED.
+
+1 mc What must a circuit be for current to flow? | Made of gold | *A complete loop | Very short | Connected to a wall | Any gap in the loop stops the current.
+1 word What unit measures voltage? | volt / volts / v | Voltage is measured in volts.
+1 tf Rubber is a good conductor of electricity. | F | Rubber is an insulator. It blocks current, which is why it can cover wires.
+1 mc Which word means how hard it is for current to get through? | Voltage | Current | *Resistance | Charge | Resistance is like a narrow spot in a hose.
+1 word Which tiny charged particles move through a copper wire? | electrons / electron | Free electrons drift through the metal when a battery pushes them.
+2 word A 12 V battery is connected to 6 Ω. What is the current in amps? | 2 / 2 amps / two / 2 a | 12 ÷ 6 = 2 A.
+2 mc You double the resistance but keep the same battery. What happens to the current? | It doubles | It stays the same | *It is cut in half | It stops | Current = voltage ÷ resistance, so twice the resistance gives half the current.
+2 tf 250 milliamps is the same as 0.25 amps. | T | 1000 mA is 1 A, so 250 mA is 0.25 A.
+2 text Explain why wires are made of copper inside and plastic outside. | copper/metal/conduct/inside + plastic/insulat/outside/shock/safe/block | Copper is a conductor, so current flows through it easily. Plastic is an insulator, so it keeps the current in and protects people from shocks.
+2 mc Two bulbs are in one loop instead of one. Why are they dimmer? | The battery is smaller | *There is more resistance, so less current flows | The electrons get tired | The second bulb steals the light | Adding a bulb adds resistance, and that lowers the current everywhere in the loop.
+2 mc What does a circuit breaker do? | Makes more voltage | Stores electricity | *Opens the circuit when the current is too high | Turns lights on at night | It breaks the loop before the wires can overheat.
+3 word A 9 V battery sends 0.03 A through a resistor. What is the resistance in ohms? | 300 / 300 ohms | Resistance = voltage ÷ current = 9 ÷ 0.03 = 300 Ω.
+3 mc Which setup gives the largest current? | 3 V and 30 Ω | 6 V and 120 Ω | *9 V and 45 Ω | 1.5 V and 10 Ω | 9 ÷ 45 = 0.2 A. The others give 0.1 A, 0.05 A and 0.15 A.
+3 tf A light turns on quickly because electrons race from the switch to the bulb at high speed. | F | Electrons drift slowly. The light is quick because electrons all around the loop start moving at almost the same moment.
+3 text Why does an LED need a resistor when it is connected to a 9 V battery? | current/amps + burn/too much/damage/protect/limit/reduce/less/break/destroy | The LED has so little resistance of its own that too much current would flow and burn it out. The resistor limits the current to a safe amount.
+3 mc An LED needs 2 V and 0.02 A. The battery is 5 V. Which resistor suits it? | 100 Ω | *150 Ω | 250 Ω | 15 Ω | The resistor uses 5 − 2 = 3 V, and 3 ÷ 0.02 = 150 Ω.

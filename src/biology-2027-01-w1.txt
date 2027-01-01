@@ -1,0 +1,73 @@
+subject: biology
+month: 2027-01
+date: 2026-12-31
+week: 1
+level: 5
+topic: Cells, the building blocks of life
+title: Inside the smallest living thing
+more: Next we look at how cells get energy: what mitochondria and chloroplasts really do.
+other: Food webs and ecosystems; How plants work; Classifying living things
+goal: state the three main ideas of cell theory
+goal: name the parts of a cell and their jobs
+goal: explain why water moves in and out of cells
+
+== A new world under the lens | 3
+In 1665 the English scientist Robert Hooke put a thin slice of cork under his microscope. He saw rows of tiny empty boxes. They reminded him of the small rooms where monks lived, so he called them **cells**.
+Hooke was looking at the walls of dead plant cells. A few years later a Dutch cloth merchant, Antonie van Leeuwenhoek, made better lenses than anyone before him. In pond water he saw living things, each a single cell, swimming about. He was astonished.
+By the 1850s scientists had gathered their findings into the **cell theory**:
+- Every living thing is made of one or more cells.
+- The cell is the basic unit of life.
+- New cells come only from cells that already exist.
+Some living things, such as bacteria, are one single cell. Your body has roughly 30 trillion human cells. Most are so small that about 50 would fit side by side across one millimetre.
+?check What did Hooke really see in the cork? | Living bacteria | *The walls of dead plant cells | Atoms | Animal cells | Cork is dead plant tissue. Only the cell walls were left.
+
+== A tour of the cell | 4
+A cell works like a busy town, and each part, called an **organelle**, has a job.
+- The **cell membrane** is the thin outer skin. It controls what gets in and out.
+- The **nucleus** holds the DNA, the instructions for building and running the cell.
+- The **cytoplasm** is the jelly-like material that fills the cell and holds the parts.
+- **Mitochondria** release energy from food. One is called a *mitochondrion*.
+- **Ribosomes** build proteins, which do most of the cell's work.
+Plant cells have all of these and three more things you can look for:
+- A stiff **cell wall** outside the membrane, which gives support.
+- **Chloroplasts**, the green parts that use sunlight to make sugar.
+- One large central **vacuole**, a storage sac full of water.
+!try Draw a plant cell and label seven parts. Beside each label write a place in a town that does a similar job.
+?check Which part would you find in a plant cell but not in an animal cell? | Nucleus | Mitochondrion | *Chloroplast | Cell membrane | Chloroplasts catch sunlight to make food. Animals get their food by eating.
+
+== Water on the move | 3
+The cell membrane has tiny gaps and channels. Water can get through, but salt mostly cannot. So when there is more salt on one side, water moves toward the saltier side. This movement of water through a membrane is called **osmosis**.
+Why does it go that way? Water molecules are always jiggling at random. Where the water is pure, more of them bump into the membrane and pass through. Where there is salt, fewer water molecules reach it. So more water crosses toward the salt than away from it.
+Your blood is about 0.9% salt, and your cells are in balance with it. Hospitals drip salt water of exactly that strength into patients, never plain water.
+
+== Experiment: cell in salt water | 3
+The white squares are salt outside the cell. Change the amount and watch which way the water goes. Then switch to a plant cell.
+@sim osmosis
+
+== Why it matters to you | 2
+Sprinkle salt on cucumber slices and a puddle appears, because water leaves the cells. Salt preserves meat in the same way: it pulls water out of the bacteria that would spoil it.
+A plant that isn't watered wilts because its cells are no longer full. Water it, and the vacuoles fill and press against the walls. The stem stands up again.
+And this is why a person lost at sea must not drink the ocean. Sea water is about 3.5% salt, so it pulls water *out* of the body's cells, and the person gets thirstier.
+
+==+ Why are cells so small? | 4
+Why isn't an elephant made of elephant-sized cells? An elephant has far more cells than a mouse, but each cell is about the same size.
+Everything a cell needs must come in through its surface. Imagine a cube-shaped cell 1 unit wide. Its surface is 6 square units and its volume is 1 cubic unit. So it has 6 units of surface for each unit of volume.
+Now make it 3 units wide. The surface is 6 × 9 = 54, but the volume is 3 × 3 × 3 = 27. That leaves only 2 units of surface for each unit of volume. The inside has grown much faster than the doorway.
+A large cell would starve in the middle. So when a cell grows too big, it divides in two. This comparison is called the **surface area to volume ratio**, and it explains many shapes in nature, from thin leaves to the folds inside your intestines.
+
+1 mc What is the basic unit of life? | The atom | *The cell | The organ | DNA | Every living thing is made of one or more cells.
+1 word Which part of the cell holds the DNA? | nucleus / the nucleus | The nucleus stores the DNA, the cell's instructions.
+1 tf Bacteria are made of a single cell. | T | Each bacterium is one complete cell.
+1 mc What does the cell membrane do? | Makes sugar | Stores DNA | *Controls what gets in and out | Builds proteins | The membrane is the cell's gatekeeper.
+1 word Which green part of a plant cell makes sugar using sunlight? | chloroplast / chloroplasts | Chloroplasts use sunlight to make sugar.
+2 mc Which part releases energy from food? | Vacuole | Cell wall | *Mitochondria | Ribosome | Mitochondria release the energy that the cell uses.
+2 word What is the movement of water through a membrane called? | osmosis | Osmosis is water moving through a membrane toward the saltier side.
+2 tf A new cell can form from non-living material if conditions are right. | F | Cell theory says that new cells come only from cells that already exist.
+2 mc An animal cell is placed in very salty water. What happens? | It swells | *It loses water and shrinks | It divides | Nothing | Water moves out of the cell toward the saltier side.
+2 text Why does a plant wilt when it has not been watered? | water/vacuole/osmosis + wall/press/push/full/empty/shrink/limp/firm/stiff/droop/support | Its cells lose water, so the vacuoles shrink and no longer press on the cell walls. Without that pressure the stem and leaves go limp.
+2 mc Why doesn't a plant cell burst in fresh water? | No water gets in | It has no membrane | *Its stiff wall holds it | Salt protects it | Water enters, but the cell wall pushes back and stops it swelling further.
+3 word A cube-shaped cell is 2 units wide. What is its volume in cubic units? | 8 / eight | 2 × 2 × 2 = 8 cubic units.
+3 mc As a cell grows larger, what happens to its surface compared with its volume? | Surface grows faster | They grow equally | *Volume grows faster | Neither changes | Volume grows faster, so there is less surface to supply each part of the inside.
+3 tf An elephant is bigger than a mouse mainly because its cells are much bigger. | F | Its cells are about the same size. It has many more of them.
+3 text Explain why drinking sea water makes a thirsty person worse off. | salt + water leave/out of/pull/draw/lose/osmosis/dehydrat/thirst/remove | Sea water is saltier than the body's cells. By osmosis, water moves out of the cells toward the salt, so the body loses water.
+3 mc A hospital drip is 0.9% salt and not plain water. Why? | Salt kills germs | It tastes better | *It matches the blood, so cells neither swell nor shrink | Plain water is too cold | Plain water would move into the blood cells and could burst them.

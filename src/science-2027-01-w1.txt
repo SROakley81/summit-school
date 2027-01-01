@@ -1,0 +1,64 @@
+subject: science
+month: 2027-01
+date: 2026-12-31
+week: 1
+level: 5
+topic: Forces and Newton's laws of motion
+title: Why things start, stop and keep going
+more: Next comes Newton's second law: how force and mass together decide how quickly something speeds up.
+other: Mixtures and solutions; Light and how we see; Weather and the atmosphere
+goal: describe a force and name four common ones
+goal: tell balanced forces from unbalanced forces
+goal: explain Newton's first law using friction
+
+== A push or a pull | 3
+A **force** is a push or a pull. You can't see a force, but you can see what it does. It can start something moving, stop it, speed it up, slow it down, turn it or squash it.
+Forces are measured in **newtons**, written N. A small apple resting on your palm pushes down with a force of about 1 N.
+Here are four forces you meet every day:
+- **Gravity** pulls everything toward the centre of the Earth.
+- **Friction** acts where two surfaces touch and works against sliding.
+- **Air resistance** is the push of air against something moving through it.
+- **Normal force** is the push of a surface holding something up. Your chair is doing it now.
+Every force has a size and a direction. That is why scientists draw forces as arrows. A longer arrow means a stronger force.
+
+== Tug of war | 3
+Picture a rope with two teams. If each team pulls with 500 N, the rope doesn't move. The forces are **balanced**. They cancel out, and the **net force**, the total once you count directions, is zero.
+Now one team pulls with 600 N. The net force is 600 − 500 = 100 N toward the stronger team, and the rope speeds up that way. These forces are **unbalanced**.
+?check A book lies still on a table. What can you say about the forces on it? | There are no forces on it | *Gravity and the table's push are balanced | Only gravity acts on it | The table's push is stronger than gravity | Gravity pulls down and the table pushes up just as hard, so the net force is zero.
+
+== Newton's first law | 3
+For about two thousand years most people agreed with the Greek thinker Aristotle, who taught that a moving object needs a steady push to keep going. It sounds right. Stop pedalling your bike and you do slow down.
+Galileo doubted it. He rolled balls down ramps and noticed that the smoother the surface, the farther they went. He imagined a perfectly smooth floor and reasoned that a ball on it would never stop.
+Isaac Newton published the idea as his **first law of motion** in 1687: an object at rest stays at rest, and an object in motion keeps moving at the same speed in a straight line, unless an unbalanced force acts on it.
+So moving things don't "run out" of motion. Something stops them, and on Earth that something is usually friction or air resistance. This habit of matter, to keep doing what it is already doing, is called **inertia**. The more mass an object has, the more inertia it has.
+
+== Experiment: push the crate | 4
+Yellow shows your push. Red shows friction pushing back. Notice that friction grows to match a small push, until it reaches its limit.
+@sim force
+!try Why does the same push that moves the crate on ice do nothing on carpet? Use the words *friction* and *balanced*.
+
+== Inertia in the car | 2
+When a car brakes hard, your body keeps moving forward. Nothing threw you. You were already moving at the speed of the car, and inertia kept you going until the seat belt supplied an unbalanced force to slow you down. That is exactly the job of a seat belt.
+Space shows the first law best. The *Voyager 1* probe was launched in 1977. Its main push ended long ago, yet it still travels at about 17 kilometres every second, because there is almost nothing out there to slow it.
+?check A puck slides across very smooth ice. Why does it go so far? | The ice pushes it along | *There is very little friction to slow it | It has no mass | The stick is still pushing it | With little friction, the unbalanced force slowing the puck is tiny.
+
+==+ Steady speed means zero net force | 4
+Here is an idea that surprises many adults. If a crate slides at a *steady* speed, the forces on it are balanced. Your push is only cancelling friction. An unbalanced force doesn't cause motion. It causes a *change* in motion.
+A skydiver shows this. At first gravity is stronger than air resistance, so the skydiver speeds up. But air resistance grows with speed. Soon it is as large as gravity. The net force is then zero, and the skydiver stops speeding up and falls at a steady speed of about 200 km/h. That is called **terminal velocity**. Opening the parachute makes air resistance suddenly larger than gravity, so the skydiver slows down to a new, much safer steady speed.
+
+1 word What unit do we use to measure force? | newton / newtons / n | Force is measured in newtons, named after Isaac Newton.
+1 mc Which force works against two surfaces sliding past each other? | Gravity | *Friction | Magnetism | Inertia | Friction acts where surfaces touch and resists sliding.
+1 tf If the forces on an object are balanced, the net force is zero. | T | Balanced forces cancel each other out, leaving a net force of zero.
+1 mc What does Newton's first law say about an object at rest with no unbalanced force on it? | It slowly starts to move | It falls | *It stays at rest | It loses mass | Without an unbalanced force, nothing about its motion changes.
+1 word What do we call the tendency of an object to keep doing what it is already doing? | inertia | Inertia is the habit of matter to keep its motion the same.
+2 word One team pulls left with 450 N. The other pulls right with 520 N. What is the size of the net force in newtons? | 70 / 70 n / seventy | 520 − 450 = 70 N, toward the right.
+2 mc Why does a rolling soccer ball slow down on grass? | It runs out of force | *Friction and air resistance act on it | Gravity pulls it backward | Its inertia is used up | Friction and air resistance are unbalanced forces that change its motion.
+2 tf A moving object always needs a steady push to keep moving. | F | Without friction or other unbalanced forces, it would keep going by itself. The push is only needed to cancel friction.
+2 mc Which has the most inertia? | A tennis ball | A bicycle | A shopping cart | *A loaded truck | More mass means more inertia, and the truck has the most mass.
+2 text Explain why you need a seat belt when a car stops suddenly. | inertia/keep moving/keeps moving/kept moving/keep going/keeps going/still moving/forward/motion + stop/slow/hold/force/unbalanced/fly/hit | Your body has inertia, so it keeps moving forward when the car stops. The seat belt gives the unbalanced force that slows you down safely.
+2 mc A crate won't move when you push it with 80 N. How big is the friction force? | 0 N | Less than 80 N | *80 N | More than 80 N | The crate stays still, so the forces are balanced. Friction matches your push exactly.
+3 tf A car driving in a straight line at a steady 60 km/h has balanced forces on it. | T | Its speed and direction aren't changing, so the net force is zero.
+3 word What is the name for the steady speed a skydiver reaches when air resistance equals gravity? It is ? velocity. | terminal / terminal velocity | At terminal velocity, the two forces are balanced, so the speed stays the same.
+3 mc You push a 20 kg box with 100 N and it speeds up. Friction is 40 N. What is the net force? | 140 N | *60 N | 100 N | 40 N | Push and friction act in opposite directions: 100 − 40 = 60 N.
+3 mc A spacecraft in deep space turns off its engine. What happens? | It stops at once | It slows down and stops | *It keeps going at the same speed in a straight line | It turns back | With almost no unbalanced force acting on it, its motion does not change.
+3 text Aristotle thought moving things need a constant push. What did he not account for, and what would Newton tell him? | friction/air resistance/resistance + keep/stay/continue/unbalanced/inertia/first law/forever | He did not see that friction was slowing things down. Newton would say that an object keeps moving at a steady speed unless an unbalanced force, such as friction, acts on it.

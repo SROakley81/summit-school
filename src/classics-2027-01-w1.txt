@@ -1,0 +1,63 @@
+subject: classics
+month: 2027-01
+date: 2026-12-31
+week: 1
+level: 5
+topic: Homer's Odyssey
+title: In the cave of the Cyclops
+more: Next Odysseus meets Circe the enchantress, and sails past the Sirens tied to his own mast.
+other: Greek myths of gods and heroes; Aesop's fables; Tales of King Arthur
+goal: retell the Cyclops episode in order
+goal: explain how Odysseus uses cleverness, and where pride harms him
+goal: recognize an epic and a simile
+
+== The oldest adventure | 3
+The *Odyssey* is an **epic**: a long poem about the deeds of a hero. It is about 2700 years old. The Greeks said that its author was a blind poet named **Homer**, though nobody knows for certain who he was.
+At first it wasn't read at all. Singers performed it from memory, beating time as they went. That is why it repeats certain phrases, such as "the wine-dark sea" and "rosy-fingered Dawn". They helped the singer keep the rhythm and gave him time to think.
+The hero is **Odysseus**, king of the rocky island of Ithaca. The Greeks have fought for ten years to take the city of Troy. They won in the end through his idea, a hollow wooden horse full of soldiers. Now he only wants to go home to his wife Penelope and his son Telemachus. It will take him another ten years.
+?check Why does the *Odyssey* repeat phrases such as "rosy-fingered Dawn"? | Homer made mistakes | *They helped singers who performed it from memory | Greek had few words | They were added by printers | Repeated phrases fit the rhythm and were easy to remember.
+
+== Trapped | 4
+Early in the journey, Odysseus and twelve of his men explore an island and find a huge cave. It is full of cheeses, lambs and young goats. The men beg him to take some cheese and leave. Odysseus refuses. He wants to meet the owner and see whether he will give them a gift, as good hosts do.
+At evening the owner comes home. He is **Polyphemus**, a **Cyclops**: a giant with a single eye in the middle of his forehead. He drives in his sheep, then closes the door with a rock so heavy that twenty-two wagons could not move it.
+Odysseus politely asks for the kindness owed to guests. The Greeks called this duty **xenia**, and believed that Zeus himself protected travellers. Polyphemus laughs. He snatches up two men and eats them.
+That night Odysseus draws his sword to kill the sleeping giant. Then he stops. If Polyphemus dies, who will move the rock?
+?check Why doesn't Odysseus kill the sleeping Cyclops? | He has no sword | He feels sorry for him | *Only the Cyclops can move the rock from the door | His men stop him | He thinks ahead: killing the giant would trap them all in the cave.
+
+== Nobody did it | 3
+Odysseus makes a plan. He sharpens a great wooden pole and hides it. In the evening he offers Polyphemus strong wine. The giant drinks three bowls and asks his name. "My name is **Nobody**," says Odysseus. "Then I will eat Nobody last," says the Cyclops. "That is my gift to you." And he falls asleep.
+The men heat the pole in the fire and drive it into the giant's eye. Homer says that the eye hissed the way hot iron hisses when a blacksmith plunges it into cold water. That is a **simile**: a comparison that uses *like* or *as*. Homer's listeners had never met a Cyclops, but they had all heard a blacksmith at work.
+Polyphemus roars, and the other Cyclopes come running. "Who is hurting you?" they call. "Nobody is hurting me!" he shouts. So they go home.
+
+== Under the sheep, and one mistake | 4
+In the morning the blind giant rolls back the rock to let out his sheep. He feels along their backs, in case the men are riding them. But Odysseus has tied each of his men *under* the sheep, and he himself clings to the wool beneath the biggest ram. They all get away.
+Then, safe on his ship, Odysseus cannot stop himself. He shouts back: "If anyone asks who blinded you, tell them it was Odysseus of Ithaca!"
+His crew beg him to be quiet. Now Polyphemus knows his name, and he prays to his father. His father is **Poseidon**, god of the sea. He asks that Odysseus should reach home late, alone, and in trouble. Poseidon hears him.
+The Greeks had a word for dangerous pride: **hubris**. The trick of being Nobody saved Odysseus. Wanting to be Somebody cost him years, and in time every one of his men.
+!try Odysseus is clever and reckless in the same story. Draw two columns, *wise* and *foolish*, and put three of his actions in the right places.
+?check What is the result of Odysseus shouting his real name? | The Cyclops forgives him | *Poseidon becomes his enemy | His men cheer | The sheep come back | Polyphemus is Poseidon's son, and his prayer brings the sea god's anger.
+
+== Talk about it | 1
+Was Polyphemus the only one who broke the rules of guest and host? The Greeks walked into his home and ate his food without asking. Keep that question in mind. Homer lets you see more than one side.
+
+==+ A hero with a flaw | 4
+The first line of the *Odyssey* calls its hero **polytropos**. Translators can't agree on how to put it into English. It means literally "of many turns". It has been translated as "the man of twists and turns", "resourceful", "wandering" and "complicated". It may be all of these: he turns from place to place, and his mind turns quickly too.
+Compare him with **Achilles**, the hero of Homer's other epic, the *Iliad*. Achilles wins by strength and can't bear to hide what he thinks. Odysseus wins by planning, disguise and words. In the cave his sword is useless. His brain is what saves him.
+Notice, too, who tells the story. Homer doesn't describe the Cyclops himself. Odysseus tells it, at a feast, to hosts he hopes will give him a ship. Should we believe every word? A storyteller who may be bending the truth is called an **unreliable narrator**. This poem was playing that game nearly three thousand years ago.
+
+1 word Which hero is the *Odyssey* about? | odysseus / ulysses | Odysseus is king of Ithaca. The Romans called him Ulysses.
+1 mc What is an epic? | A short, funny poem | *A long poem about a hero's deeds | A play with songs | A true history | The *Odyssey* and the *Iliad* are both epics.
+1 tf Polyphemus has one eye. | T | He is a Cyclops, a giant with one eye in his forehead.
+1 word What false name does Odysseus give to the Cyclops? | nobody / no one / noone / no man / no body | When Polyphemus shouts that "Nobody" is hurting him, no one comes to help.
+1 mc How do the Greeks get out of the cave? | They dig a tunnel | They fight the giant | *They hang on underneath the sheep | They push the rock away | The blind giant feels only the backs of his sheep.
+2 mc What does *xenia* mean? | Dangerous pride | A kind of ship | *The duty of kindness between host and guest | A song | The Greeks believed that Zeus protected guests and travellers.
+2 tf The *Odyssey* was first performed aloud from memory. | T | Singers performed it long before most people could read.
+2 word Which god is the father of Polyphemus? | poseidon / neptune | Poseidon, god of the sea, hears his son's prayer.
+2 mc Which sentence contains a simile? | The giant was angry. | *The eye hissed like hot iron in cold water. | The rock was heavy. | The men ran to the ship. | A simile compares two things using *like* or *as*.
+2 text How does the name "Nobody" help Odysseus escape? | cyclops/cyclopes/giant/others/neighbour/neighbor/friend/other/polyphemus + nobody/help/leave/left/went/hurt/think/thought/come | When the other Cyclopes ask who is hurting him, Polyphemus says "Nobody". They think that no one is, so they leave and don't help him.
+2 mc What mistake does Odysseus make as he sails away? | He leaves his men behind | He forgets the wine | *He shouts out his real name | He breaks his ship | His pride gives Polyphemus a name to curse.
+3 word What Greek word means dangerous pride? | hubris / hybris | Hubris often brings a hero's punishment in Greek stories.
+3 mc How does Odysseus differ most from Achilles? | He is stronger | *He relies on planning and disguise | He is never proud | He is a god | Achilles wins by strength, Odysseus by his wits.
+3 tf In the poem, Homer describes the Cyclops adventure in his own voice. | F | Odysseus tells it himself at a feast, so we hear only his side.
+3 text Was Odysseus right to stay and wait for the owner of the cave? Give a reason from the story. | cheese/gift/guest/xenia/host/men/eaten/ate/died/curious/danger/beg/warn/leave + because/wrong/right/should/not/foolish/wise/no/yes | One good answer: no, because his men begged him to take the cheese and go, and several were eaten since he stayed. You could also argue that a guest had a right to expect a host's kindness.
+3 mc Why might we doubt Odysseus's version of the story? | He was asleep | He tells it in Latin | *He wants to impress hosts who might help him home | He had forgotten it | A narrator with something to gain may be unreliable.
