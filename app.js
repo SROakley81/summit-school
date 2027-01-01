@@ -8,11 +8,11 @@ const SUBJECTS=[
  ['biology','Biology','#2f7d3b','M16 28V14M16 18C8 18 6 12 6 7c7 0 10 4 10 11M16 14c0-7 4-9 10-9 0 6-3 10-10 10'],
  ['medicine','Medicine','#c02f55','M16 27C6 19 4 14 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 3-2 8-12 16zM8 15h5l2-4 3 8 2-4h4'],
  ['philosophy','Philosophy','#7a4a9c','M11 21a9 9 0 1 1 10 0v3H11zM12 28h8M16 16v5M13 13l3 3 3-3'],
- ['history','History','#96591f','M4 11L16 4l12 7zM7 14v10M13 14v10M19 14v10M25 14v10M4 28h24'],
+ ['history','History and Canada','#96591f','M4 11L16 4l12 7zM7 14v10M13 14v10M19 14v10M25 14v10M4 28h24'],
  ['classics','Classics','#0f7c80','M4 20h24l-4 7H8zM16 20V4M16 5c6 2 9 7 9 12h-9M14 8c-4 2-6 5-6 9h6'],
  ['english','English','#a8481a','M5 27l2-7L22 5l5 5-15 15zM19 8l5 5M5 27h22'],
  ['latin','Latin','#5d6a1e','M8 5h18v18M8 5a3 3 0 0 0-3 3v2h5M8 5a3 3 0 0 1 2 3v16a3 3 0 0 0 3 3h13a3 3 0 0 0 3-3h-13M14 11h8M14 16h8']];
-const S={};SUBJECTS.forEach(s=>S[s[0]]={name:s[1],c:s[2],icon:s[3]});
+const S={home:{name:'My climb',c:'#123a52',icon:'M3 27L13 9l5 8 3-4 8 14z'}};SUBJECTS.forEach(s=>S[s[0]]={name:s[1],c:s[2],icon:s[3]});
 const TYPES=['Base camp','Pine forest','Wildflower meadow','Boulder field','High lake','Glacier','Ridge','Summit'];
 const $=(q,r)=>(r||document).querySelector(q),app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,7 +27,7 @@ const icon=(k,w)=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" st
 
 /* ---------- saved data ---------- */
 const KEY='summit.v1';let mem=null;
-const blank=(grade)=>({name:'',grade,adj:{},xp:0,rev:0,les:{},tests:{},cups:{},draft:{}});
+const blank=(grade)=>({name:'',grade,adj:{},xp:0,rev:0,les:{},tests:{},cups:{},draft:{},again:{},writing:{}});
 let db={pin:'',url:'',key:'',kids:{one:blank(5),two:blank(6)},queue:[],log:[]};
 try{mem=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(mem&&mem.kids)db=Object.assign(db,mem);
@@ -41,7 +41,7 @@ let sending=false,lastSync='';
 function call(body){return fetch(db.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:db.key},body))}).then(r=>r.json()).then(r=>{if(!r.ok)throw new Error(r.error||'refused');return r})}
 function merge(a,b){ // both copies of one child's record: keep the furthest progress from each
   const o=(b.rev||0)>(a.rev||0)?JSON.parse(JSON.stringify(b)):JSON.parse(JSON.stringify(a)),x=o===a?b:((b.rev||0)>(a.rev||0)?a:b);
-  ['les','tests','cups'].forEach(k=>{o[k]=o[k]||{};Object.keys(x[k]||{}).forEach(i=>{if(!o[k][i]||(x[k][i].done&&!o[k][i].done))o[k][i]=x[k][i]})});
+  ['les','tests','cups','writing'].forEach(k=>{o[k]=o[k]||{};Object.keys(x[k]||{}).forEach(i=>{if(!o[k][i]||(x[k][i].done&&!o[k][i].done))o[k][i]=x[k][i]})});
   o.xp=Math.max(a.xp||0,b.xp||0);o.rev=Math.max(a.rev||0,b.rev||0);return o}
 function push(id){if(!db.url||sending)return;sending=true;const events=db.queue.filter(e=>e.child===id),n=events.map(e=>e.id),sent=db.kids[id].rev;
   const st=Object.assign({},db.kids[id],{draft:{}});
@@ -54,8 +54,8 @@ addEventListener('online',()=>Object.keys(db.kids).forEach((k,i)=>setTimeout(()=
 function event(id,e){const ev=Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),child:id,name:db.kids[id].name,at:new Date().toISOString()},e);db.queue.push(ev);db.log.push(ev);db.log=db.log.slice(-400);db.queue=db.queue.slice(-1500)}
 
 /* ---------- lessons ---------- */
-let INDEX=[],cache={};
-const load=id=>cache[id]?Promise.resolve(cache[id]):fetch('lessons/'+id+'.json').then(r=>{if(!r.ok)throw new Error('Lesson not found');return r.json()}).then(p=>cache[id]=p);
+let INDEX=[],WRITING={},cache={};
+const load=id=>cache[id]?Promise.resolve(cache[id]):fetch('lessons/'+id+'.json').then(r=>{if(!r.ok)throw new Error('Lesson not found');return r.json()}).then(p=>{p.questions.forEach(q=>q.s=p.subject);return cache[id]=p});
 const packs=(kid,sub)=>INDEX.filter(p=>p.subject===sub&&p.date<=day()&&(p.for==='both'||p.for===kid)).sort((a,b)=>a.date<b.date?-1:1);
 const level=(k,sub)=>clamp(k.grade+(k.adj[sub]||0),1,12);
 function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
@@ -97,7 +97,7 @@ function odd(q,v,got,ms,others){const r=[];
   return r.join('; ')}
 
 /* ---------- rewards ---------- */
-const CUPS={first:['First steps','Finish a lesson','#2f7d3b'],five:['Five-peak week','5 subjects in one week','#1f6fb5'],ten:['Full summit','All 10 subjects in a week','#f2a516'],perfect:['Perfect ten','10 out of 10 on a quiz','#c02f55'],sharp:['Sharp week','Average 80% over 3+ quizzes in a week','#5b52b0'],lab:['Lab week','Finish 3 experiments in a week','#0f7c80'],curious:['Deep digger','Ask to know more 3 times','#96591f'],comeback:['Comeback','Beat your first quiz score','#a8481a'],bold:['Moving up','Reach a harder level in a subject','#7a4a9c'],month:['Month master','80% or more on a month test','#b3423a'],trio:['Triple crown','3 month tests in one month','#5d6a1e'],streak:['Steady climber','Lessons in 4 weeks running','#123a52']};
+const CUPS={first:['First steps','Finish a lesson','#2f7d3b'],author:['Author','Hand in a month\'s writing','#14557a'],memory:['Long memory','Get 10 review questions right','#2c6882'],five:['Goal and more','5 subjects in one week','#1f6fb5'],ten:['Full summit','Bonus: all 10 subjects in a week','#f2a516'],perfect:['Perfect ten','10 out of 10 on a quiz','#c02f55'],sharp:['Sharp week','Average 80% over 3+ quizzes in a week','#5b52b0'],lab:['Lab week','Finish 3 experiments in a week','#0f7c80'],curious:['Deep digger','Ask to know more 3 times','#96591f'],comeback:['Comeback','Beat your first quiz score','#a8481a'],bold:['Moving up','Reach a harder level in a subject','#7a4a9c'],month:['Month master','80% or more on a month test','#b3423a'],trio:['Triple crown','Finish 3 month tests','#5d6a1e'],streak:['Steady climber','Lessons in 4 weeks running','#123a52']};
 const WEEKLY=['five','ten','perfect','sharp','lab'];
 const rank=xp=>{let n=0,need=0;while(xp>=need+300+n*200){need+=300+n*200;n++}return{n,name:TYPES[Math.min(n,7)]+(n>7?' '+(n-6):''),pct:(xp-need)/(300+n*200)*100,left:need+300+n*200-xp}};
 function weekStats(k,w){const L=Object.keys(k.les).map(i=>k.les[i]),inW=L.filter(x=>x.done&&wk(x.done)===w),s=new Set(inW.map(x=>x.sub)),q=L.filter(x=>x.done&&wk(x.done)===w&&x.first!=null);
@@ -107,8 +107,8 @@ function award(id){const k=db.kids[id],w=wk(),t=weekStats(k,w),L=Object.keys(k.l
   if(L.some(x=>x.done))give('first');if(t.subs.size>=5)give('five');if(t.subs.size>=10)give('ten');if(t.perfect)give('perfect');
   if(t.quiz>=3&&t.avg>=80)give('sharp');if(t.labs>=3)give('lab');if(L.filter(x=>x.choice==='more').length>=3)give('curious');
   if(L.some(x=>x.best>x.first))give('comeback');if(Object.keys(k.adj).some(s=>k.adj[s]>=1))give('bold');
-  const byM={};Object.keys(k.tests).forEach(i=>{const x=k.tests[i];if(x.done){byM[x.month]=(byM[x.month]||0)+1;if(x.first>=12)give('month',i)}});
-  Object.keys(byM).forEach(m=>{if(byM[m]>=3)give('trio',m)});
+  const T=Object.keys(k.tests).filter(i=>k.tests[i].done);T.forEach(i=>{if(k.tests[i].first>=12)give('month',i)});if(T.length>=3)give('trio');
+  if(Object.keys(k.writing||{}).some(m=>k.writing[m].done))give('author');if((k.recalled||0)>=10)give('memory');
   let run=0;for(let i=0;i<4;i++){const d=monday();d.setDate(d.getDate()-7*i);if(weekStats(k,day(d)).subs.size)run++}if(run===4)give('streak');
   if(got.length){toast('<b>Trophy won!</b> '+got.map(esc).join(', '));event(id,{type:'trophy',text:got.join(', ')})}}
 let tt;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200)}
@@ -142,22 +142,42 @@ function shell(body){const k=db.kids[who],r=rank(k.xp);document.title=kidName(wh
 function draw(){if(!who)return gate();if(tab==='home')home();else subject()}
 function home(){const k=db.kids[who],t=weekStats(k,wk());
   const g=(a,now,max,txt)=>`<div class="goal ${now>=max?'ok':''}"><b>${a}</b><span class="small">${txt}</span><div class="bar"><i style="width:${clamp(now/max*100,0,100)}%"></i></div></div>`;
+  const todo=[],due=dueNow(k).length,W=WRITING[month()],w=(k.writing||{})[month()]||{};
+  if(due)todo.push(['Warm-up review',due+(due>1?' questions':' question')+' you missed before. Get them this time!','review','Start']);
+  if(W)todo.push(['Writing: '+W.title,w.done?'Handed in':w.text?'Draft saved. Finish it this month.':'One paragraph this month, for a grown-up to read.','write',w.done?'Read it':w.text?'Keep writing':'Start']);
+  monthsDone(k).forEach(m=>{const x=k.tests['all-'+m],n=monthPacks(k,m).length,open=testOpen(m);if(x&&x.done&&m!==month()&&m!==prevMonth())return;todo.push([monthName(m)+' test',x&&x.done?'Score '+x.first+' out of 15':open?'15 mixed questions from your '+n+' finished '+(n>1?'lessons':'lesson'):'One mixed test. Opens in the last week of the month.',open||x&&x.done?'test:'+m:'',x&&x.done?'See it':'Start'])});
   const count={};Object.keys(k.cups).forEach(c=>{const b=c.split('@')[0];count[b]=(count[b]||0)+1});
-  shell(`<div class="map">${mountain(k)}</div><main class="wrap"><h2>This week's climb</h2><p class="small">Tap a flag to start a subject. A flag fills with colour when you finish its lesson and quiz.</p>
-  <div class="goals">${g('Five-peak week',t.subs.size,5,Math.min(t.subs.size,5)+' of 5 subjects')}${g('Full summit',t.subs.size,10,t.subs.size+' of 10 subjects')}${g('Sharp week',t.quiz>=3&&t.avg>=80?1:Math.min(t.quiz/3,1)*.9,1,t.quiz?'Average '+Math.round(t.avg)+'% over '+t.quiz+(t.quiz>1?' quizzes':' quiz'):'Average 80% over 3 quizzes')}${g('Lab week',t.labs,3,Math.min(t.labs,3)+' of 3 experiments')}</div>
-  <h2>Trophy shelf</h2><div class="cups">${Object.keys(CUPS).map(c=>cup(c,count[c]||0)).join('')}</div>${canSave?'':'<p class="say b">This browser is not letting the page save. Turn off Private Browsing.</p>'}</main>`)}
-function subject(){const k=db.kids[who],s=S[tab],all=packs(who,tab),open=all.filter(p=>!(k.les[p.id]||{}).done),cur=open[open.length-1],done=all.filter(p=>(k.les[p.id]||{}).done).reverse(),older=open.slice(0,-1).reverse();
+  shell(`<div class="map">${mountain(k)}</div><main class="wrap"><h2>${t.subs.size>=4?'Weekly goal reached!':'This week: pick 4 or 5 subjects'}</h2><p class="small">${t.subs.size>=4?'You finished '+t.subs.size+' subjects. Anything more is a bonus.':'Choose any you like. Tap a flag to start. It fills with colour when you finish the lesson and quiz.'}</p><div class="steps" aria-label="${t.subs.size} subjects finished">${[1,2,3,4,5].map(i=>`<i class="${t.subs.size>=i?'on':''}">${i}</i>`).join('')}</div>
+  ${todo.length?`<div class="card"><ul class="list">${todo.map(x=>`<li><span><b>${rich(x[0])}</b><br><span class="small">${rich(x[1])}</span></span>${x[2]?`<button class="btn sun" data-do="${x[2]}">${x[3]}</button>`:''}</li>`).join('')}</ul></div>`:''}<h2>Bonus trophies</h2>
+  <div class="goals">${g('Full summit',t.subs.size,10,t.subs.size+' of 10 subjects')}${g('Sharp week',t.quiz>=3&&t.avg>=80?1:Math.min(t.quiz/3,1)*.9,1,t.quiz?'Average '+Math.round(t.avg)+'% over '+t.quiz+(t.quiz>1?' quizzes':' quiz'):'Average 80% over 3 quizzes')}${g('Lab week',t.labs,3,Math.min(t.labs,3)+' of 3 experiments')}</div>
+  <h2>Trophy shelf</h2><div class="cups">${Object.keys(CUPS).map(c=>cup(c,count[c]||0)).join('')}</div>${canSave?'':'<p class="say b">This browser is not letting the page save. Turn off Private Browsing.</p>'}</main>`);
+  app.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const[a,m]=b.dataset.do.split(':');a==='review'?startReview():a==='write'?write():startTest(m)})}
+const month=()=>day().slice(0,7),prevMonth=()=>{const d=new Date();d.setDate(0);return day(d).slice(0,7)};
+const testOpen=m=>month()>m||month()===m&&+day().slice(8)>=24;
+const monthPacks=(k,m)=>INDEX.filter(p=>p.month===m&&(k.les[p.id]||{}).done);
+const monthsDone=k=>[...new Set(INDEX.filter(p=>(k.les[p.id]||{}).done).map(p=>p.month))].sort().reverse();
+const lessonOf=q=>q.replace(/-\d+$/,'');
+// Missed questions come back the week after, then once more two weeks later. Two right answers and they are learned.
+const dueNow=k=>Object.keys(k.again||{}).filter(q=>k.again[q].due<=day()&&INDEX.some(p=>p.id===lessonOf(q))).sort((a,b)=>k.again[a].due<k.again[b].due?-1:1).slice(0,5);
+const later=n=>{const d=monday();d.setDate(d.getDate()+7*n);return day(d)};
+function remember(k,id,g){k.again=k.again||{};const a=k.again[id];if(g<1)k.again[id]={due:later(1),n:0};else if(a&&a.due<=day()){k.recalled=(k.recalled||0)+1;if(a.n>=1)delete k.again[id];else k.again[id]={due:later(2),n:a.n+1}}}
+function startReview(){const k=db.kids[who],d=k.draft.review,qs=d&&d.quiz?d.quiz.qs:dueNow(k);Promise.all([...new Set(qs.map(lessonOf))].map(load)).then(ps=>{run={p:{id:'review',subject:'home',topic:'Review',title:'Warm-up review',questions:[].concat(...ps.map(p=>p.questions))},kind:'review',step:0,quiz:d&&d.quiz||{qs,at:0,ans:[]}};keep();question();scrollTo(0,0)}).catch(fail)}
+function write(){const k=db.kids[who],m=month(),W=WRITING[m];k.writing=k.writing||{};const w=k.writing[m]=k.writing[m]||{text:''};const words=s=>(s.trim().match(/\S+/g)||[]).length;
+  shell(`<main class="wrap"><div class="lesson"><h2>${rich(W.title)}</h2><p class="q">${rich(W.prompt)}</p><div class="try"><b class="t">Before you start</b><ul style="margin:0">${W.tips.map(t=>`<li>${rich(t)}</li>`).join('')}</ul></div>
+  <textarea class="in" id="essay" rows="12" maxlength="6000" aria-label="Your writing" ${w.done?'readonly':''}>${esc(w.text)}</textarea><p class="small" id="wc"></p><p class="say h" id="ask" hidden>Ready? You can't change it after you hand it in. Tap the button again to send it.</p><div class="row">${w.done?'':'<button class="btn" id="hand">Hand it in</button>'}<button class="btn alt" id="out">${w.done?'Back':'Save and stop'}</button></div></div></main>`);
+  const t=$('#essay'),c=()=>{const n=words(t.value);$('#wc').textContent=w.done?n+' words. Handed in for a grown-up to read.':n+' words. Aim for 80 to 150.';if($('#hand'))$('#hand').disabled=n<30};c();
+  t.oninput=()=>{w.text=t.value;c();$('#ask').hidden=true;store()};t.onpaste=()=>{w.pasted=1};$('#out').onclick=()=>{if(!w.done)save(who);draw();scrollTo(0,0)};
+  if($('#hand'))$('#hand').onclick=()=>{if($('#ask').hidden){$('#ask').hidden=false;return}w.done=Date.now();plus(k,60);
+    event(who,{type:'writing',subject:'english',lesson:W.title,topic:'Writing',title:W.title,answers:[{q:W.prompt,t:'writing',said:w.text,right:'',got:'',sec:0,flag:[odd({t:'text',q:W.prompt},w.text,1,1e9,[]),w.pasted?'Some of this was pasted in':''].filter(Boolean).join('; ')}]});
+    toast('<b>Handed in!</b> 60 points.');award(who);save(who);draw();scrollTo(0,0)}}
+function subject(){const k=db.kids[who],s=S[tab],all=packs(who,tab),open=all.filter(p=>!(k.les[p.id]||{}).done),newest={},done=all.filter(p=>(k.les[p.id]||{}).done).reverse(),_=open.forEach(p=>newest[p.strand]=p),curs=open.filter(p=>newest[p.strand]===p),cur=curs[0],older=open.filter(p=>!curs.includes(p)).reverse();
   const last=done[0],lv=level(k,tab);
-  const months=[...new Set(all.map(p=>p.month))].reverse();
-  const tests=months.map(m=>{const d=all.filter(p=>p.month===m&&(k.les[p.id]||{}).done),id=tab+'-'+m,x=k.tests[id],now=day(),ready=d.length&&(now.slice(0,7)>m||+now.slice(8)>=24&&now.slice(0,7)===m||d.length>=4);
-    return `<li><span><b>${monthName(m)} test</b><br><span class="small">${x&&x.done?'Score '+x.first+' out of 15':ready?'15 questions from your '+d.length+' finished '+(d.length>1?'lessons':'lesson'):d.length?'Opens in the last week of the month':'Finish a lesson first'}</span></span>${ready||x&&x.done?`<button class="btn ${x&&x.done?'alt':'sun'}" data-test="${m}">${x&&x.done?'See it':'Start'}</button>`:''}</li>`}).join('');
   const waiting=last&&!cur&&k.les[last.id].choice;
-  shell(`<div class="hero" style="--c:${s.c}"><div class="wrap"><h1>${s.name}</h1><p>${cur||last?esc((cur||last).topic)+'. ':''}You are working at a grade ${Math.floor(lv*2)/2} level.</p></div></div><main class="wrap" style="--c:${s.c}">
-  ${cur?`<div class="card"><h2>${rich(cur.title)}</h2><p class="small">15 minutes of slides, then 10 questions${cur.lab?'. Includes an experiment':''}</p><button class="btn" data-les="${cur.id}">${k.les[cur.id]||k.draft[cur.id]?'Keep going':'Start lesson'}</button></div>`
+  shell(`<div class="hero" style="--c:${s.c}"><div class="wrap"><h1>${s.name}</h1><p>${curs.length===1||!cur&&last?esc((cur||last).topic)+'. ':''}You are working at a grade ${Math.floor(lv*2)/2} level.</p></div></div><main class="wrap" style="--c:${s.c}">
+  ${cur?curs.map(c=>`<div class="card"><h2>${rich(c.title)}</h2><p class="small">${curs.length>1?rich(c.topic)+'. ':''}15 minutes of slides, then 10 questions${c.lab?'. Includes an experiment':''}</p><button class="btn" data-les="${c.id}">${k.les[c.id]||k.draft[c.id]?'Keep going':'Start lesson'}</button></div>`).join('')
   :last?`<div class="card"><h2>Lesson finished</h2>${waiting?`<p>You asked for <b>${k.les[last.id].choice==='more'?'more about '+esc(last.topic):'a new topic'}</b>. Your next lesson arrives with the new week.</p>`:''}${choiceHTML(last,k.les[last.id].choice)}</div>`:'<div class="card"><p>The first lesson is on its way.</p></div>'}
-  ${tests?`<div class="card"><h3>Month tests</h3><ul class="list">${tests}</ul></div>`:''}
   ${older.length||done.length?`<div class="card"><h3>Other lessons</h3><ul class="list">${older.concat(done).map(p=>`<li><span><b>${rich(p.title)}</b><br><span class="small">${k.les[p.id]&&k.les[p.id].done?'Quiz '+k.les[p.id].best+' out of 10':'Not finished'}</span></span><button class="btn alt" data-les="${p.id}">${k.les[p.id]&&k.les[p.id].done?'Review':'Open'}</button></li>`).join('')}</ul></div>`:''}</main>`);
-  bindChoice();app.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>startLesson(b.dataset.les));app.querySelectorAll('[data-test]').forEach(b=>b.onclick=()=>startTest(b.dataset.test))}
+  bindChoice();app.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>startLesson(b.dataset.les))}
 function choiceHTML(p,c){return `<h3>What should come next?</h3><div class="pick"><button data-pick="more" data-p="${p.id}">Want to know more${c==='more'?' ✓':''}<small>${esc(p.more||'Your next lesson goes further into '+p.topic+'.')}</small></button><button data-pick="new" data-p="${p.id}">Give me another topic${c==='new'?' ✓':''}<small>Something different in ${S[p.subject].name}.</small></button></div>`}
 function bindChoice(after){app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const p=INDEX.find(x=>x.id===b.dataset.p),l=db.kids[who].les[p.id];let say=0;if(l.choice!==b.dataset.pick){l.choice=b.dataset.pick;event(who,{type:'choice',subject:p.subject,lesson:p.id,topic:p.topic,title:p.title,text:l.choice==='more'?'Want to know more':'Give me another topic'});say=1}toast(l.choice==='more'?'<b>Good choice.</b> The next lesson will dig deeper.':'<b>New trail ahead.</b> The next lesson will be a new topic.');if(say){award(who);save(who)}run=null;draw();scrollTo(0,0)})}
 const fail=e=>{app.querySelector('main').innerHTML=`<p class="say b">This lesson did not load. Check the internet connection and try again.</p>`};
@@ -186,23 +206,23 @@ function step(){const{p}=run,k=db.kids[who],l=k.les[p.id],st=p.steps[run.step],h
   if($('#again'))$('#again').onclick=()=>app.querySelectorAll('.viz').forEach((e,i)=>{const x=st.b.filter(y=>y.viz)[i],d=document.createElement('div');d.innerHTML=VIZ(x.viz,x.args);e.replaceWith(d.firstChild);app.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>b.classList.toggle('on'))})}
 function startQuiz(){const k=db.kids[who],l=k.les[run.p.id],take=l.takes||0;run.quiz={kind:'lesson',qs:quizFor(run.p,k,take||'').map(q=>q.id),at:0,ans:[],take};keep();question();scrollTo(0,0)}
 
-function startTest(m){const k=db.kids[who],sub=tab,id=sub+'-'+m,ids=packs(who,sub).filter(p=>p.month===m&&(k.les[p.id]||{}).done).map(p=>p.id);
-  Promise.all(ids.map(load)).then(ps=>{const old=k.tests[id];const pk={id,subject:sub,month:m,topic:monthName(m)+' test',title:S[sub].name+': '+monthName(m)+' test',questions:[].concat(...ps.map(p=>p.questions)),level:ps.reduce((a,p)=>a+p.level,0)/ps.length};
-    run={p:pk,test:true,quiz:null,step:0};const d=k.draft[id];
-    if(d&&d.quiz)run.quiz=d.quiz;
-    else if(old&&old.done){run.quiz={kind:'test',qs:old.qs,ans:old.ans,at:15};return results(true)}
+function startTest(m){const k=db.kids[who],id='all-'+m,old=k.tests[id],d=k.draft[id],have=old&&old.done?old.qs:d&&d.quiz?d.quiz.qs:null,ids=have?[...new Set(have.map(lessonOf))]:monthPacks(k,m).map(p=>p.id);
+  Promise.all(ids.map(load)).then(ps=>{run={p:{id,subject:'home',month:m,topic:monthName(m),title:monthName(m)+' test',questions:[].concat(...ps.map(p=>p.questions))},test:true,quiz:null,step:0};
+    if(old&&old.done){run.quiz={qs:old.qs,ans:old.ans,at:15};return results(true)}
+    if(have)run.quiz=d.quiz;
     else{const seen=new Set();ids.forEach(i=>(k.les[i].qs||[]).forEach(q=>seen.add(q)));
-      // an equal share from every lesson, questions the child has not met first, harder ones first for higher levels
-      const hard=level(k,sub)-pk.level>=.75,piles=ps.map(p=>shuffled(p.questions,id).sort((a,b)=>(seen.has(a.id)-seen.has(b.id))||(hard?b.d-a.d:a.d-b.d)));const out=[];
-      while(out.length<15&&piles.some(x=>x.length))piles.forEach(x=>{if(x.length&&out.length<15)out.push(x.shift().id)});
-      run.quiz={kind:'test',qs:shuffled(out,id),at:0,ans:[]}}
+      // one question from each subject in turn, new ones first, harder ones first where the child is ahead
+      const by={};ps.forEach(p=>{const hard=level(k,p.subject)-p.level>=.75;shuffled(p.questions,id).sort((a,b)=>(seen.has(a.id)-seen.has(b.id))||(hard?b.d-a.d:a.d-b.d)).forEach((q,i)=>(by[p.subject]=by[p.subject]||[]).push([i,q.id]))});
+      const piles=shuffled(Object.keys(by),id).map(s=>by[s].sort((a,b)=>a[0]-b[0])),out=[];
+      while(out.length<15&&piles.some(x=>x.length))piles.forEach(x=>{if(x.length&&out.length<15)out.push(x.shift()[1])});
+      run.quiz={qs:out,at:0,ans:[]}}
     keep();question();scrollTo(0,0)}).catch(fail)}
 
 let shown=0;
 function question(){const{p,quiz:z}=run,q=p.questions.find(x=>x.id===z.qs[z.at]);if(!q)return z.at>=z.qs.length?results():(z.qs.splice(z.at,1),question());
   const prev=z.ans[z.at];shown=Date.now();let val=prev?prev.v:(z.typed&&z.typed[0]===q.id?z.typed[1]:null);
   const order=q.t==='mc'?shuffled(q.a.map((a,i)=>[a,i]),q.id):null;
-  shell(`<main class="wrap" style="--c:${S[p.subject].c}"><div class="lesson"><div class="dots">${z.qs.map((_,i)=>`<i class="${i<z.at?'on':i===z.at?'now':''}"></i>`).join('')}</div><p class="small">${rich(p.title)}. Question ${z.at+1} of ${z.qs.length}</p>
+  shell(`<main class="wrap" style="--c:${S[p.subject].c}"><div class="lesson"><div class="dots">${z.qs.map((_,i)=>`<i class="${i<z.at?'on':i===z.at?'now':''}"></i>`).join('')}</div><p class="small">${rich(p.title)}. ${p.subject==='home'?S[q.s].name+'. ':''}Question ${z.at+1} of ${z.qs.length}</p>
   <p class="q">${rich(q.q)}</p>${q.t==='mc'?`<div class="opts">${order.map(([a,i])=>`<button data-v="${i}">${rich(a)}</button>`).join('')}</div>`:q.t==='tf'?'<div class="opts tf"><button data-v="true">True</button><button data-v="false">False</button></div>':q.t==='word'?`<input class="in" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="One word or number" aria-label="Your answer" maxlength="60">`:`<textarea class="in" id="ans" rows="4" placeholder="One to three sentences" aria-label="Your answer" maxlength="900"></textarea>`}
   <div id="fb"></div><div class="row" style="margin-top:20px"><button class="btn" id="check" disabled>Check my answer</button><button class="btn alt" id="later">Save and stop</button></div></div></main>`);
   const ck=$('#check'),inp=$('#ans'),opts=[...app.querySelectorAll('.opts button')];
@@ -213,24 +233,26 @@ function question(){const{p,quiz:z}=run,q=p.questions.find(x=>x.id===z.qs[z.at])
   const settle=(g)=>{opts.forEach(b=>{b.disabled=true;b.classList.remove('sel');if(b.dataset.v===String(q.c))b.className='right';else if(b.dataset.v===String(val))b.className='wrong'});if(inp)inp.disabled=true;
     const right=q.t==='word'?`The answer is <b>${esc(q.a[0])}</b>. `:'';
     $('#fb').innerHTML=`<div class="say ${g===1?'g':g?'h':'b'}"><b>${g===1?'Correct!':g?'Partly there.':'Not this time.'}</b> ${g===1&&q.t==='word'?'':right}${q.t==='text'?'A full answer: ':''}${rich(q.why)}</div>`;ck.disabled=false;ck.textContent=z.at<z.qs.length-1?'Next question':'See my score';ck.onclick=()=>{z.at++;keep();z.at<z.qs.length?question():results();scrollTo(0,0)}};
-  if(prev)settle(prev.g);else ck.onclick=()=>{const ms=Date.now()-shown;if(typeof val==='string')val=val.trim();const g=mark(q,val,p.subject),others=z.ans.filter(a=>typeof a.v==='string').map(a=>a.v.toLowerCase());
+  if(prev)settle(prev.g);else ck.onclick=()=>{const ms=Date.now()-shown;if(typeof val==='string')val=val.trim();const g=mark(q,val,q.s),others=z.ans.filter(a=>typeof a.v==='string').map(a=>a.v.toLowerCase());
     z.ans[z.at]={v:val,g,ms,f:odd(q,val,g,ms,others)};z.typed=null;keep();settle(g)}}
 const said=(q,v)=>q.t==='mc'?q.a[v]:q.t==='tf'?(v?'True':'False'):v;
 function results(again){const{p,quiz:z}=run,k=db.kids[who],n=z.qs.length,score=z.ans.reduce((a,x)=>a+x.g,0);let msg='',moved=0;
-  if(!again){const test=!!run.test,l=test?(k.tests[p.id]=k.tests[p.id]||{sub:p.subject,month:p.month}):k.les[p.id],first=l.first==null;
-    if(first){l.first=score;l.done=Date.now();l.qs=z.qs;const pct=score/n,old=level(k,p.subject);
-      moved=pct>=.9?.25:pct>=.75?.1:pct<.5?-.25:0;k.adj[p.subject]=clamp((k.adj[p.subject]||0)+moved,-2,12-k.grade);if(pct<.5&&old<=k.grade-2)moved=0;plus(k,Math.round(score*(test?10:5))+(test?30:20))}
+  if(!again&&run.kind==='review'){z.qs.forEach((id,i)=>remember(k,id,z.ans[i].g));plus(k,Math.round(score*5));log('review',{score,outOf:n});delete k.draft.review;award(who);save(who)}
+  else if(!again){z.qs.forEach((id,i)=>{if(run.test||!z.take||z.ans[i].g<1)remember(k,id,z.ans[i].g)});const test=!!run.test,l=test?(k.tests[p.id]=k.tests[p.id]||{sub:p.subject,month:p.month}):k.les[p.id],first=l.first==null;
+    if(first&&test){l.first=score;l.done=Date.now();l.qs=z.qs;plus(k,Math.round(score*10)+40)}
+    else if(first){l.first=score;l.done=Date.now();l.qs=z.qs;const pct=score/n,old=level(k,p.subject);
+      moved=pct>=.9?.25:pct>=.75?.1:pct<.5?-.25:0;k.adj[p.subject]=clamp((k.adj[p.subject]||0)+moved,-2,12-k.grade);if(pct<.5&&old<=k.grade-2)moved=0;plus(k,Math.round(score*5)+20)}
     else if(score>l.best)plus(k,10);
     l.best=Math.max(l.best||0,score);l.takes=(l.takes||0)+1;if(test)l.ans=z.ans;
-    event(who,{type:test?'test':'quiz',subject:p.subject,lesson:p.id,topic:p.topic,title:p.title,score,outOf:n,first,level:level(k,p.subject),minutes:l.start&&first?Math.round((Date.now()-l.start)/60000):null,
-      answers:z.qs.map((id,i)=>{const q=p.questions.find(x=>x.id===id),a=z.ans[i];return{q:q.q,t:q.t,said:String(said(q,a.v)),right:q.t==='text'?q.why:q.t==='word'?q.a[0]:String(said(q,q.c)),got:a.g,sec:Math.round(a.ms/1000),flag:a.f}})});
+    log(test?'test':'quiz',{score,outOf:n,first,level:test?null:level(k,p.subject),minutes:!test&&l.start&&first?Math.round((Date.now()-l.start)/60000):null});
     delete k.draft[p.id];award(who);save(who)}
+  function log(type,o){event(who,Object.assign({type,subject:p.subject==='home'?p.title:p.subject,lesson:p.id,topic:p.topic,title:p.title,answers:z.qs.map((id,i)=>{const q=p.questions.find(x=>x.id===id),a=z.ans[i];return{q:(p.subject==='home'?S[q.s].name+': ':'')+q.q,t:q.t,said:String(said(q,a.v)),right:q.t==='text'?q.why:q.t==='word'?q.a[0]:String(said(q,q.c)),got:a.g,sec:Math.round(a.ms/1000),flag:a.f}})},o))}
   msg=score/n>=.9?'Outstanding work.':score/n>=.75?'Strong climb.':score/n>=.5?'Good effort. Read the reasons below and try again.':'This was a steep one. Go back over the lesson, then have another go.';
-  const e=k.les[p.id];
+  const e=k.les[p.id],by={};z.qs.forEach((id,i)=>{const q=p.questions.find(x=>x.id===id),b=by[q.s]=by[q.s]||[0,0];b[0]+=z.ans[i].g;b[1]++});
   shell(`<main class="wrap" style="--c:${S[p.subject].c}"><div class="lesson"><div class="card"><p class="small">${rich(p.title)}</p><div class="score">${score} / ${n}</div><p style="margin-top:12px">${msg}${moved>0?' Your next questions in '+S[p.subject].name+' will be a little harder.':moved<0?' Your next questions will give you more practice at this level.':''}</p></div>
-  ${run.test?'':`<div class="card">${choiceHTML(p,e&&e.choice)}</div>`}
+  ${run.test?`<div class="card"><h3>By subject</h3><ul class="list">${Object.keys(by).map(s=>`<li><span>${S[s].name}</span><b>${by[s][0]} of ${by[s][1]}</b></li>`).join('')}</ul></div>`:run.kind==='review'?'<div class="card"><p style="margin:0">Questions you got right come back once more in two weeks. Any you missed come back next week.</p></div>':`<div class="card">${choiceHTML(p,e&&e.choice)}</div>`}
   <div class="card"><h3>Your answers</h3><ul class="list">${z.qs.map((id,i)=>{const q=p.questions.find(x=>x.id===id),a=z.ans[i];if(!q||!a)return'';return `<li style="display:block"><b>${rich(q.q)}</b><br><span style="color:${a.g===1?'var(--good)':a.g?'#8a5a00':'var(--bad)'}">You said: ${esc(said(q,a.v))}</span>${a.g<1?`<br><span class="small">${q.t==='text'?'':'Answer: '+rich(q.t==='word'?q.a[0]:said(q,q.c))+'. '}${rich(q.why)}</span>`:''}</li>`}).join('')}</ul></div>
-  <div class="row">${run.test?'':'<button class="btn" id="redo">Try another quiz</button>'}<button class="btn alt" id="out">Back to ${S[p.subject].name}</button></div></div></main>`);
+  <div class="row">${run.test||run.kind==='review'?'':'<button class="btn" id="redo">Try another quiz</button>'}<button class="btn alt" id="out">Back to ${S[p.subject].name}</button></div></div></main>`);
   bindChoice();$('#out').onclick=()=>{run=null;draw();scrollTo(0,0)};if($('#redo'))$('#redo').onclick=startQuiz}
 
 /* ---------- grown-ups ---------- */
@@ -241,13 +263,14 @@ function adult(){const since=Date.now()-7*864e5;
   const col=id=>{const k=db.kids[id],ev=db.log.filter(e=>e.child===id&&Date.parse(e.at)>since),flags=[].concat(...ev.map(e=>(e.answers||[]).filter(a=>a.flag).map(a=>Object.assign({title:e.title},a))));
     return `<div class="card form"><h2 style="color:${KC[id]}">${esc(kidName(id))}</h2><label>First name<input class="in" id="n-${id}" value="${esc(k.name)}" maxlength="24" autocomplete="off"></label><label>Grade<select class="in" id="g-${id}">${[3,4,5,6,7,8,9,10].map(g=>`<option ${g===k.grade?'selected':''}>${g}</option>`).join('')}</select></label>
     <table><tr><th>Subject</th><th>Level</th><th>Lessons</th><th>Average</th></tr>${SUBJECTS.map(s=>{const L=Object.keys(k.les).map(i=>k.les[i]).filter(x=>x.sub===s[0]&&x.first!=null);return `<tr><td>${s[1]}</td><td>${Math.floor(level(k,s[0])*4)/4}</td><td>${L.length}</td><td>${L.length?Math.round(L.reduce((a,x)=>a+x.first,0)/L.length*10)+'%':'–'}</td></tr>`}).join('')}</table>
-    <h3 style="margin-top:20px">Odd answers, last 7 days</h3>${flags.length?`<ul class="list">${flags.map(f=>`<li style="display:block"><b>${esc(f.flag)}</b><br>“${esc(f.said)}”<br><span class="small">${esc(f.q)}</span></li>`).join('')}</ul>`:'<p class="small">None.</p>'}</div>`};
+    ${Object.keys(k.writing||{}).filter(m=>k.writing[m].done).sort().reverse().slice(0,3).map(m=>`<h3 style="margin-top:20px">${monthName(m)} writing</h3><p style="white-space:pre-wrap">${esc(k.writing[m].text)}</p>`).join('')}<h3 style="margin-top:20px">Odd answers, last 7 days</h3>${flags.length?`<ul class="list">${flags.map(f=>`<li style="display:block"><b>${esc(f.flag)}</b><br>“${esc(f.said)}”<br><span class="small">${esc(f.q)}</span></li>`).join('')}</ul>`:'<p class="small">None.</p>'}</div>`};
   app.innerHTML=`<main class="wrap"><div class="row" style="margin-bottom:18px"><h1 style="flex:1">Grown-ups</h1><button class="btn" id="bye">Save and close</button></div><div class="two">${col('one')}${col('two')}</div>
   <div class="card form"><h2>Weekly email</h2><p>${db.url?'Connected. '+esc(lastSync||'Not sent yet today.'):'Not connected. Progress is kept on this iPad only. Open the connect link from your setup email on this iPad.'}${db.queue.length?' '+db.queue.length+' records waiting to send.':''}</p><label>Saving address<input class="in" id="url" value="${esc(db.url)}" autocomplete="off" autocapitalize="off"></label><label>Family key<input class="in" id="key" value="${esc(db.key)}" autocomplete="off" autocapitalize="off"></label></div></main>`;
   $('#bye').onclick=()=>{db.url=$('#url').value.trim();db.key=$('#key').value.trim();['one','two'].forEach((i,n)=>{const k=db.kids[i];k.name=$('#n-'+i).value.trim();k.grade=+$('#g-'+i).value;k.rev=Date.now();setTimeout(()=>push(i),n*3000)});store();gate()}}
 
 /* ---------- start ---------- */
-fetch('lessons/index.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{INDEX=x}).catch(()=>{}).then(()=>{link();
+const get=f=>fetch('lessons/'+f,{cache:'no-cache'}).then(r=>r.json());
+Promise.all([get('index.json').then(x=>{INDEX=x}).catch(()=>{}),get('writing.json').then(x=>{WRITING=x}).catch(()=>{})]).then(()=>{link();
   const m=location.search.match(/[?&]page=(one|two)\b/);if(m)open(m[1]);else gate();
   if(db.url)['one','two'].forEach((i,n)=>setTimeout(()=>push(i),n*4000))});
 }

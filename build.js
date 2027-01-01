@@ -3,13 +3,13 @@ const fs=require('fs'),path=require('path'),D=__dirname,SRC=D+'/src',OUT=D+'/les
 const SUBJ=['math','science','technology','biology','medicine','philosophy','history','classics','english','latin'];
 // Simon's standing rule: these topics never appear. Words here stop the build.
 const BANNED=/\b(indigenous|first nations?|m[ée]tis|inuit|aboriginal|residential school|gender\w*|transgender|sexual\w*|lgbt\w*|gay|lesbian|feminis\w*|pronoun identity|homosexual\w*|pederast\w*)\b/i;
-global.window=global;require('./viz.js');let bad=0;const index=[];
+global.window=global;require('./map-canada.js');require('./viz.js');let bad=0;const index=[];
 function parse(file){
   const id=path.basename(file,'.txt'),err=m=>{bad++;console.error(id+': '+m)};
   const raw=fs.readFileSync(SRC+'/'+file,'utf8');const b=raw.match(BANNED);if(b)err('banned word "'+b[0]+'"');
   const L=raw.split(/\r?\n/),o={id,goals:[],other:[],steps:[],questions:[]};let st=null,ul=null,nq=0;const open=(h,min,deep,first)=>{st={h,min,deep,first,b:[]};o.steps.push(st);ul=null};
   L.forEach((l,i)=>{l=l.trim();const at='line '+(i+1)+': ';if(!l||l.startsWith('//'))return;let m;
-    if(m=l.match(/^(subject|month|date|week|level|topic|title|more|other|goal|for): *(.+)$/)){const[,k,v]=m;
+    if(m=l.match(/^(subject|month|date|week|level|topic|title|more|other|goal|for|strand): *(.+)$/)){const[,k,v]=m;
       if(k==='goal')o.goals.push(v);else if(k==='other')o.other=v.split(';').map(s=>s.trim());else if(k==='week'||k==='level')o[k]=+v;else o[k]=v;return}
     if(m=l.match(/^==(\+?) *(.+?)(?: *\| *(\d+))?$/)){open(m[2],+m[3]||0,!!m[1],true);return}
     if(m=l.match(/^--(?: +(.+))?$/)){if(!st)err(at+'slide before the first step');else open(m[1]||st.h,0,st.deep,false);return}
@@ -41,7 +41,9 @@ function parse(file){
   o.words=words;return o}
 for(const f of fs.readdirSync(SRC).filter(f=>f.endsWith('.txt')).sort()){const o=parse(f);
   fs.writeFileSync(OUT+'/'+o.id+'.json',JSON.stringify(o));
-  index.push({id:o.id,subject:o.subject,month:o.month,date:o.date,week:o.week,level:o.level,topic:o.topic,title:o.title,for:o.for||'both',lab:o.steps.some(s=>s.b.some(x=>x.sim))});
+  index.push({id:o.id,subject:o.subject,month:o.month,date:o.date,week:o.week,level:o.level,topic:o.topic,title:o.title,for:o.for||'both',strand:o.strand||'',lab:o.steps.some(s=>s.b.some(x=>x.sim))});
   console.log(o.id,o.steps.length+' slides',o.questions.length+' questions')}
+const W=JSON.parse(fs.readFileSync(D+'/src/writing.json','utf8'));for(const m in W){if(!/^\d{4}-\d\d$/.test(m)||!W[m].title||!W[m].prompt||!(W[m].tips||[]).length){bad++;console.error('writing.json: '+m+' needs title, prompt and tips')}if(BANNED.test(JSON.stringify(W[m]))){bad++;console.error('writing.json: banned word in '+m)}}
+fs.writeFileSync(OUT+'/writing.json',JSON.stringify(W,null,1)+'\n');
 fs.writeFileSync(OUT+'/index.json','[\n'+index.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n');
 if(bad){console.error(bad+' problems');process.exit(1)}

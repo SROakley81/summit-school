@@ -6,7 +6,12 @@ Each weekly run reads the children's results, then writes only the lessons they 
 - High standard, Canadian curriculum, grades 5 and 6 to start, rising with each child's scores.
 - **Absolutely no SOGI, gender-based or Indigenous material**, in any subject. `build.js` stops on the obvious words, but the writer is responsible for the rest. Choose topics that do not depend on it.
 - A new topic in each subject every month. One 15-minute lesson a week per subject, then 10 questions.
-- Month test: 15 questions per subject. The app builds it from finished lessons, so nothing needs writing.
+- Month test: **one** mixed 15-question test for each child. The app builds it from that month's finished lessons, so nothing needs writing.
+- Weekly goal: 4 or 5 subjects. The rest are a bonus. An unfinished lesson is fine: leave it, and write no new one for it.
+- **Science is physics, chemistry and earth science only.** Living things go in Biology and the human body and health go in Medicine. Do not overlap.
+- **History has two strands.** World history has no `strand:` line. Canadian civics and geography uses `strand: canada` and `-canada` at the end of the file name. Alternate them, one new lesson a week: world history in even weeks, Canada in odd weeks. Keep to landforms, regions, maps, climate, resources, government, elections, law and citizenship.
+- One paragraph of writing a month. Before each new month, add it to `src/writing.json`: a title, a prompt and about five tips, linked to that month's English or Classics topic.
+- Missed questions come back by themselves in later weeks. Nothing needs writing.
 - Canadian spelling. Check every fact, sum and answer key.
 
 ## Weekly run

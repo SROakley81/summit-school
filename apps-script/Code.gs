@@ -9,7 +9,7 @@
  */
 const WEB_APP = '';
 const SITE = 'https://sroakley81.github.io/summit-school/';
-const SUBJECTS = {math:'Math', science:'Science', technology:'Technology', biology:'Biology', medicine:'Medicine', philosophy:'Philosophy', history:'History', classics:'Classical literature', english:'English', latin:'Latin'};
+const SUBJECTS = {math:'Math', science:'Science', technology:'Technology', biology:'Biology', medicine:'Medicine', philosophy:'Philosophy', history:'History and Canada', classics:'Classical literature', english:'English', latin:'Latin'};
 const P = PropertiesService.getScriptProperties();
 
 function setup() {
@@ -33,7 +33,7 @@ function setup() {
 function me_() { return Session.getEffectiveUser().getEmail(); }
 function book_() { return SpreadsheetApp.openById(P.getProperty('sheet')); }
 // A value that starts like a formula is stored as plain text.
-function cell_(v) { v = v == null ? '' : v; return typeof v === 'string' ? (/^[=+\-@]/.test(v) ? "'" : '') + v.slice(0, 2000) : v; }
+function cell_(v) { v = v == null ? '' : v; return typeof v === 'string' ? (/^[=+\-@]/.test(v) ? "'" : '') + v.slice(0, 20000) : v; }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 function doGet() { return out_({ok: true, app: 'Summit School'}); }
@@ -74,6 +74,8 @@ function rows_(days) {
 }
 function h_(s) { return String(s == null ? '' : s).replace(/\*/g, '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 
+// Month test questions start with their subject, such as "Math: ...".
+function tally_(rows) { const t = {}; rows.forEach(r => { const k = String(r.q).split(': ')[0]; t[k] = t[k] || [0, 0]; t[k][0] += Number(r.got); t[k][1]++; }); return h_(Object.keys(t).map(k => k + ' ' + t[k][0] + '/' + t[k][1]).join(', ')); }
 function weeklyEmail() {
   const week = rows_(7), saved = saved_(), note = P.getProperty('note') || '';
   MailApp.sendEmail({to: me_(), subject: 'Summit School: the week in review', htmlBody: report_(week, saved, note)});
@@ -88,14 +90,16 @@ function report_(week, saved, note) {
     const runs = {}; R.filter(r => r.type === 'quiz' || r.type === 'test').forEach(r => (runs[r.id] = runs[r.id] || []).push(r));
     const L = Object.keys(runs).map(i => runs[i][0]), pct = r => Math.round(r.score / r.outOf * 100);
     const ask = R.filter(r => r.type === 'choice'), last = {}; ask.forEach(r => last[r.lesson] = r);
-    b += '<p><b>What they studied</b></p>' + (L.length ? '<ul>' + L.map(r => '<li>' + h_(SUBJECTS[r.subject] || r.subject) + ', ' + h_(r.topic) + (r.type === 'test' ? '' : ' quiz') + ': <b>' + r.score + ' out of ' + r.outOf + '</b></li>').join('') + '</ul>' : '<p>No quizzes finished.</p>');
-    const good = L.filter(r => pct(r) >= 80), low = L.filter(r => pct(r) < 60), names = a => [...new Set(a.map(r => (SUBJECTS[r.subject] || r.subject) + ' (' + r.topic + ')'))].map(h_).join(', ');
+    const done = new Set(L.filter(r => r.type === 'quiz').map(r => r.subject)).size; b += '<p><b>Weekly goal:</b> ' + done + (done === 1 ? ' subject' : ' subjects') + ' finished. ' + (done >= 4 ? 'Goal reached.' : 'The goal is 4 or 5.') + '</p><p><b>What they studied</b></p>' + (L.length ? '<ul>' + L.map(r => '<li>' + (r.type === 'test' ? '<b>' + h_(r.subject) + '</b>' : h_(SUBJECTS[r.subject] || r.subject) + ', ' + h_(r.topic) + ' quiz') + ': <b>' + r.score + ' out of ' + r.outOf + '</b>' + (r.type === 'test' ? '<br>By subject: ' + tally_(runs[r.id]) : '') + '</li>').join('') + '</ul>' : '<p>No quizzes finished.</p>');
+    const Z = L.filter(r => r.type === 'quiz'), good = Z.filter(r => pct(r) >= 80), low = Z.filter(r => pct(r) < 60), names = a => [...new Set(a.map(r => (SUBJECTS[r.subject] || r.subject) + ' (' + r.topic + ')'))].map(h_).join(', ');
     b += '<p><b>Did well (80% or more):</b> ' + (names(good) || 'nothing yet') + '<br><b>Struggled (under 60%):</b> ' + (names(low) || 'nothing') + '</p>';
     if (ask.length) b += '<p><b>What they want next</b></p><ul>' + Object.keys(last).map(i => '<li>' + h_(SUBJECTS[last[i].subject]) + ', ' + h_(last[i].topic) + ': ' + h_(last[i].said) + '</li>').join('') + '</ul>';
+    R.filter(r => r.type === 'writing').forEach(r => b += '<p><b>Writing for you to read: ' + h_(r.lesson) + '</b><br><i>' + h_(r.q) + '</i></p><blockquote style="margin:0 0 12px;padding:10px 16px;background:#eef6f8">' + h_(r.said).replace(/\n/g, '<br>') + '</blockquote>');
+    const rev = R.filter(r => r.type === 'review'); if (rev.length) b += '<p><b>Review of missed questions:</b> ' + rev.filter(r => r.got === 1).length + ' of ' + rev.length + ' right this time.</p>';
     const miss = R.filter(r => r.q && r.got === 0).slice(0, 12);
     if (miss.length) b += '<p><b>Questions they missed</b></p><ul>' + miss.map(r => '<li>' + h_(r.q) + '<br>Said: ' + h_(r.said) + '. Answer: ' + h_(r.right) + '</li>').join('') + '</ul>';
     const quick = 'Answered in under 2 seconds', fast = R.filter(r => r.flag === quick), odd = R.filter(r => r.flag && r.flag !== quick);
-    b += '<p><b>Strange, silly or suspicious answers</b></p>' + (fast.length ? '<p>' + fast.length + ' answers were tapped in under 2 seconds, and ' + fast.filter(r => r.got === 0).length + ' of those were wrong. Many wrong ones suggest guessing.</p>' : '') + (odd.length ? '<ul>' + odd.map(r => '<li><b>' + h_(r.flag) + ':</b> “' + h_(r.said) + '” to “' + h_(r.q) + '”</li>').join('') + '</ul>' : fast.length ? '' : '<p>None.</p>');
+    b += '<p><b>Strange, silly or suspicious answers</b></p>' + (fast.length ? '<p>' + fast.length + ' answers were tapped in under 2 seconds, and ' + fast.filter(r => r.got === 0).length + ' of those were wrong. Many wrong ones suggest guessing.</p>' : '') + (odd.length ? '<ul>' + odd.map(r => '<li><b>' + h_(r.flag) + ':</b> “' + h_(String(r.said).slice(0, 200)) + '” to “' + h_(r.q) + '”</li>').join('') + '</ul>' : fast.length ? '' : '<p>None.</p>');
     const won = R.filter(r => r.type === 'trophy').map(r => r.said); if (won.length) b += '<p><b>Trophies:</b> ' + h_(won.join(', ')) + '</p>';
   });
   if (note) b += '<h2>Notes from Claude</h2><p>' + h_(note).replace(/\n/g, '<br>') + '</p>';

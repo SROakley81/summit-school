@@ -156,3 +156,4 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 @keyframes goL{to{transform:translateX(-90px)}}
 @media(max-width:560px){.viz{min-height:210px}.viz .em{font-size:44px}.v-flip{grid-template-columns:1fr 1fr}.v-vs{padding:12px;gap:8px}.v-vs>div{padding:10px}.v-bars>div{grid-template-columns:96px 1fr 66px;font-size:16px}.v-time{flex-wrap:wrap}.v-time>div{flex:1 0 30%}.v-build div{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.viz *,.slide{animation:none!important}}
+.steps{display:flex;gap:12px;margin:4px 0 24px}.steps i{width:52px;height:52px;border-radius:50%;background:#d3e3e9;color:var(--soft);display:flex;align-items:center;justify-content:center;font:400 23px "Bree Serif",Georgia,serif}.steps i.on{background:var(--good);color:#fff}

@@ -39,6 +39,8 @@ const ART={
  circuit:[wire+batt+bulb(1)+run,{battery:[168,180,262,200,'Battery: the push'],wire:[590,200,506,170,'Copper wire'],bulb:[396,80,508,42,'Bulb']}],
  broken:[wire+'<rect x="310" y="276" width="100" height="28" fill="#123a52"/><path d="M310 290l84-56" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="310" cy="290" r="9" fill="#fff"/><circle cx="410" cy="290" r="9" fill="#fff"/>'+batt+bulb(0),{gap:[405,262,530,230,'A gap: no current']}]};
 
+ART.canada=[window.CANADA||'',{cordillera:[196,201,92,216,'Cordillera'],plains:[269,261,110,318,'Interior Plains'],arctic:[330,97,130,60,'Arctic'],shield:[440,232,622,222,'Canadian Shield'],hudson:[392,246,606,118,'Hudson Bay Lowlands'],lowlands:[436,328,592,334,'St. Lawrence Lowlands'],appalachian:[503,283,632,290,'Appalachians'],ottawa:[452,313,560,340,'Ottawa']}];
+
 const V={
  row:a=>`<div class="v-row">${split(a).map((s,i)=>{const[p,t]=pic(s);return `<div class="pop" style="--i:${i}">${p?`<span class="em">${p}</span>`:''}<span>${R(t)}</span></div>`}).join('')}</div>`,
  flow:a=>`<div class="v-row flow">${split(a).map((s,i)=>{const[p,t]=pic(s);return (i?`<b class="arr pop" style="--i:${i*2-1}">→</b>`:'')+`<div class="pop" style="--i:${i*2}">${p?`<span class="em">${p}</span>`:''}<span>${R(t)}</span></div>`}).join('')}</div>`,

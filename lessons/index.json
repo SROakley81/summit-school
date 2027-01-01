@@ -1,12 +1,13 @@
 [
-{"id":"biology-2027-01-w1","subject":"biology","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Cells, the building blocks of life","title":"Inside the smallest living thing","for":"both","lab":true},
-{"id":"classics-2027-01-w1","subject":"classics","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Homer's Odyssey","title":"In the cave of the Cyclops","for":"both","lab":false},
-{"id":"english-2027-01-w1","subject":"english","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Writing strong sentences","title":"The engine of a sentence","for":"both","lab":false},
-{"id":"history-2027-01-w1","subject":"history","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Ancient Rome","title":"From village to republic","for":"both","lab":false},
-{"id":"latin-2027-01-w1","subject":"latin","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"First Latin sentences","title":"Salvē! Your first words","for":"both","lab":false},
-{"id":"math-2027-01-w1","subject":"math","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Fractions, decimals and percents","title":"One amount, many names","for":"both","lab":true},
-{"id":"medicine-2027-01-w1","subject":"medicine","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"The heart and circulation","title":"The pump that never rests","for":"both","lab":true},
-{"id":"philosophy-2027-01-w1","subject":"philosophy","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Socrates and the art of asking questions","title":"The man who knew that he didn't know","for":"both","lab":false},
-{"id":"science-2027-01-w1","subject":"science","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Forces and Newton's laws of motion","title":"Why things start, stop and keep going","for":"both","lab":true},
-{"id":"technology-2027-01-w1","subject":"technology","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Electric circuits","title":"Current, voltage and resistance","for":"both","lab":true}
+{"id":"biology-2027-01-w1","subject":"biology","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Cells, the building blocks of life","title":"Inside the smallest living thing","for":"both","strand":"","lab":true},
+{"id":"classics-2027-01-w1","subject":"classics","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Homer's Odyssey","title":"In the cave of the Cyclops","for":"both","strand":"","lab":false},
+{"id":"english-2027-01-w1","subject":"english","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Writing strong sentences","title":"The engine of a sentence","for":"both","strand":"","lab":false},
+{"id":"history-2027-01-w1-canada","subject":"history","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Canada: the land and how it is governed","title":"One huge country, three governments","for":"both","strand":"canada","lab":false},
+{"id":"history-2027-01-w1","subject":"history","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Ancient Rome","title":"From village to republic","for":"both","strand":"","lab":false},
+{"id":"latin-2027-01-w1","subject":"latin","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"First Latin sentences","title":"Salvē! Your first words","for":"both","strand":"","lab":false},
+{"id":"math-2027-01-w1","subject":"math","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Fractions, decimals and percents","title":"One amount, many names","for":"both","strand":"","lab":true},
+{"id":"medicine-2027-01-w1","subject":"medicine","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"The heart and circulation","title":"The pump that never rests","for":"both","strand":"","lab":true},
+{"id":"philosophy-2027-01-w1","subject":"philosophy","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Socrates and the art of asking questions","title":"The man who knew that he didn't know","for":"both","strand":"","lab":false},
+{"id":"science-2027-01-w1","subject":"science","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Forces and Newton's laws of motion","title":"Why things start, stop and keep going","for":"both","strand":"","lab":true},
+{"id":"technology-2027-01-w1","subject":"technology","month":"2027-01","date":"2026-12-31","week":1,"level":5,"topic":"Electric circuits","title":"Current, voltage and resistance","for":"both","strand":"","lab":true}
 ]
