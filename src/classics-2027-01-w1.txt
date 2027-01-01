@@ -11,6 +11,15 @@ goal: retell the Cyclops episode in order
 goal: explain how Odysseus uses cleverness, and where pride harms him
 goal: recognize an epic and a simile
 
+==0 Warm-up: meet the hero | 3
+@viz row 🧔 Odysseus, the clever king | ⛵ his ship | 👁️ Polyphemus, the one-eyed giant
+This is a story from ancient Greece, and it is one of the most famous ever told. These are the names to know. Say them aloud: oh-DISS-ee-us and pol-ih-FEE-mus.
+-- The story so far
+@viz flow ⚔️ a long war ends | ⛵ Odysseus sails for home | 🌊 he gets lost | 🏝️ he lands on a strange island
+He only wants to get home to his family. But the sea is full of monsters and magic.
+-- Try one
+@viz scene sea | 🏝️ 540,250,150 | ⛵ 180,250,100,slidein
+?check What does Odysseus want most? | To find gold | *To get home to his family | To become a giant | To start a war | The whole story is about his long journey home.
 == The oldest adventure | 3
 @viz scene sea | ⛵ 380,240,140,sway | "The Odyssey" 360,80,48
 The *Odyssey* is an **epic**: a long poem about a hero's deeds. It is about 2700 years old. The Greeks said its author was a blind poet named **Homer**, though nobody knows for certain who he was.
@@ -86,3 +95,7 @@ Odysseus tells this story himself, at a feast, to hosts he hopes will give him a
 3 tf In the poem, Homer describes the Cyclops adventure in his own voice. | F | Odysseus tells it himself at a feast, so we hear only his side.
 3 text Was Odysseus right to stay and wait for the owner of the cave? Give a reason from the story. | cheese/gift/guest/xenia/host/men/eaten/ate/died/curious/danger/beg/warn/leave + because/wrong/right/should/not/foolish/wise/no/yes | One good answer: no, because his men begged him to take the cheese and go, and several were eaten since he stayed. You could also argue that a guest had a right to expect a host's kindness.
 3 mc Why might we doubt Odysseus's version of the story? | He was asleep | He tells it in Latin | *He wants to impress hosts who might help him home | He had forgotten it | A narrator with something to gain may be unreliable.
+1 mc Which country does the story of Odysseus come from? | Canada | *Ancient Greece | England | China | It was first told in ancient Greece.
+1 tf Odysseus is trying to get home. | T | The story follows his long journey home from war.
+1 mc What is a Cyclops? | A kind of ship | A wise king | *A giant with one eye | A sea snake | Polyphemus is a Cyclops.
+1 mc What kind of animals does the Cyclops keep? | Horses | *Sheep | Lions | Chickens | The men escape by hiding under his sheep.

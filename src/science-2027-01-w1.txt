@@ -11,6 +11,15 @@ goal: describe a force and name four common ones
 goal: tell balanced forces from unbalanced forces
 goal: explain Newton's first law using friction
 
+==0 Warm-up: forces are everywhere | 3
+@viz row 🚪 push a door | 🎒 pull up a bag | ⚽ kick a ball
+Every time you push or pull something, you use a **force**. You have used hundreds of forces already today.
+-- What can a force do?
+@viz flow 🛑 start it moving | 🏎️ speed it up | 🐢 slow it down | ↩️ turn it
+A ball on the grass stays put until something pushes it. Once it rolls, another force is needed to slow it down or turn it.
+-- Try one
+@viz scene sky | ⚽ 250,290,80,leave | 🌱 520,310,60
+?check You kick a ball across the grass. What slows it down? | The ball gets tired | *The grass rubs against it | It runs out of air | Nothing does | Rubbing between two surfaces is called **friction**. It slows things down.
 == A push or a pull | 3
 @viz row 🛒 push | 🪢 pull | 🏓 stop or turn | 🍋 squash
 A **force** is a push or a pull. You can't see a force, but you can see what it does to things.
@@ -79,3 +88,7 @@ Now air resistance is suddenly larger than gravity. The skydiver slows down, unt
 3 mc You push a 20 kg box with 100 N and it speeds up. Friction is 40 N. What is the net force? | 140 N | *60 N | 100 N | 40 N | Push and friction act in opposite directions: 100 − 40 = 60 N.
 3 mc A spacecraft in deep space turns off its engine. What happens? | It stops at once | It slows down and stops | *It keeps going at the same speed in a straight line | It turns back | With almost no unbalanced force acting on it, its motion does not change.
 3 text Aristotle thought moving things need a constant push. What did he not account for, and what would Newton tell him? | friction/air resistance/resistance + keep/stay/continue/unbalanced/inertia/first law/forever | He did not see that friction was slowing things down. Newton would say that an object keeps moving at a steady speed unless an unbalanced force, such as friction, acts on it.
+1 mc Which of these is a pull? | Kicking a ball | *Dragging a sled with a rope | Pressing a button | Throwing a dart | The rope brings the sled toward you, and that is a pull.
+1 word Is pushing a swing a force? Type yes or no. | yes / y | A force is any push or pull.
+1 tf Gravity pulls things down toward the Earth. | T | That is why things fall when you let go of them.
+1 mc Where would a sled slide farthest after one push? | On grass | On sand | *On smooth ice | On carpet | Ice has very little friction, so there is little to slow the sled.

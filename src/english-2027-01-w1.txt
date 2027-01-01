@@ -11,6 +11,15 @@ goal: find the subject and predicate of any sentence
 goal: tell a clause from a phrase, and fix fragments and run-ons
 goal: choose strong verbs and vary sentence length
 
+==0 Warm-up: who did what? | 3
+@viz parts The dog = who? | barked. = did what?
+Every sentence answers two questions. **Who or what** is it about? **What** do they do? Find both and you have a sentence.
+-- Nouns and verbs
+@viz versus 🐕 Nouns name things: dog; river; teacher | 🏃 Verbs are actions: run; sing; think
+A **noun** names a person, place or thing. A **verb** tells what someone does. Small verbs such as *is* and *was* count too.
+-- Try one
+@viz parts The baby = who? | ? = did what?
+?check Which word finishes the sentence "The baby ..."? | blanket | *giggled | tiny | under | *Giggled* is a verb. It tells us what the baby did.
 == Every sentence has two parts | 3
 @viz parts The old lighthouse keeper = **subject**: who or what | climbed the stairs. = **predicate**: does or is
 A sentence is a complete thought. The predicate always contains a verb.
@@ -86,3 +95,7 @@ But watch for people using it to dodge blame. *The window was broken* leaves out
 3 mc Which is a good reason to use the passive voice? | To make a sentence longer | *You don't know who did the action | To sound important | To avoid using verbs | *My bike was stolen* is right when the thief is unknown.
 3 mc "Since the road was icy, the driver slowed down." Which part is the independent clause? | Since the road was icy | The road was icy | *The driver slowed down | Since the road | It can stand alone as a complete sentence.
 3 text Rewrite using a strong verb and fewer words: "The boy went very fast down the hill on his sled." | boy/he/sled/hill + raced/sped/flew/zoomed/shot/hurtled/rocketed/careened/streaked/whizzed/tore/rushed/plunged/plummeted/barrelled/barreled/flashed/blasted/charged | For example: "The boy hurtled down the hill on his sled." One strong verb replaces *went very fast*.
+1 mc Which word is a verb? | Table | Green | *Jump | Happy | A verb is an action, and you can jump.
+1 mc Which word is a noun? | Run | *Kite | Quickly | Tall | A noun names a person, place or thing.
+1 tf Every complete sentence needs a verb. | T | Without a verb, we don't know what happens.
+1 word Who is this sentence about? "The cat slept all day." Type one word. | cat / the cat | Who slept? The cat.

@@ -12,6 +12,15 @@ goal: find Canada's main landform regions on a map
 goal: name the provinces, territories and their capitals
 goal: say which level of government looks after what
 
+==0 Warm-up: where in the world are we? | 3
+@viz row 🏘️ your town | 🏔️ your province or territory | 🍁 Canada | 🌍 the world
+You live in all four at once. A town is inside a province or territory, and those are inside the country of Canada.
+-- Who is in charge?
+@viz flow 🙋 people vote | 🧑‍💼 leaders are chosen | 📜 leaders make rules | 🛣️ roads, schools, parks
+A **government** is the group of people who make the rules for a place and run things everyone shares. In Canada, adult citizens choose many of their leaders by **voting**.
+-- Try one
+@viz row 🏫 | 🛣️ | 🍕 | 🏞️
+?check Which of these is NOT something a government usually looks after? | Public schools | Roads | *Your pizza toppings | Parks | Governments look after things people share. Your pizza is up to you.
 == A country that touches three oceans | 3
 @viz art canada ottawa
 Canada is the second-largest country in the world by area. It touches the Pacific, Arctic and Atlantic oceans. The capital is **Ottawa**, in Ontario.
@@ -81,3 +90,7 @@ This is the real difference between them, not size or weather. Parliament could 
 3 mc What is the real difference between a province and a territory? | Provinces are warmer | Territories are smaller | *A province's powers come from the Constitution | Territories have no government | Parliament gives territories their powers, but provinces have theirs from the Constitution.
 3 mc Which was NOT one of the four provinces in 1867? | Ontario | Nova Scotia | *British Columbia | New Brunswick | British Columbia joined in 1871. The fourth was Quebec.
 3 text Give one good reason to have provincial governments as well as a federal one. | local/different/needs/closer/big/large/far/region/province/own + choice/decid/people/know/school/hospital/rule/run/better/country/power/problem | Canada is very large, and its regions have different needs. A provincial government is closer to the people and can make choices that suit its own province.
+1 mc Which is the biggest? | A town | A province | *A country | A street | Towns are in provinces, and provinces are in the country.
+1 tf In Canada, adult citizens can vote to choose leaders. | T | Voting is how people choose who represents them.
+1 mc What does a government do? | Sells toys | *Makes rules and runs things people share | Writes all the books | Chooses your friends | It looks after shared things such as roads, schools and laws.
+1 mc Which ocean is on Canada's west coast? | Atlantic | Arctic | *Pacific | Indian | Vancouver Island is on the Pacific side. The Atlantic is in the east.

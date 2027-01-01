@@ -11,6 +11,15 @@ goal: explain what philosophy is and why it asks questions
 goal: describe the Socratic method
 goal: test a definition with a counterexample
 
+==0 Warm-up: questions worth asking | 3
+@viz row 🤥 Is it ever okay to lie? | 🎁 What makes something fair? | 🤖 Could a robot be your friend?
+Have you ever wondered about questions like these? People have been asking them for thousands of years. Thinking hard about them is called **philosophy**.
+-- Reasons matter
+@viz talk 🧒 Ana: I think lying is always wrong. | 👦 Ben: Why? | 🧒 Ana: Because then nobody could trust you.
+Ana didn't only say what she thinks. She gave a **reason**. That is the most important habit in philosophy. Look for the word *because*.
+-- Try one
+@viz big 💬 "We should share the cake equally because..."
+?check Which one finishes the sentence with a good reason? | I said so | *we all helped to bake it | cake is a food | it is Tuesday | It explains why equal shares would be fair. The others don't.
 == Lovers of wisdom | 3
 @viz parts philo = loving | sophia = wisdom | philosophy = the love of wisdom
 The word comes from Greek. A philosopher is someone who loves wisdom and goes looking for it.
@@ -82,3 +91,7 @@ Geometry has sharp edges. Maybe we haven't found the perfect definition of coura
 3 word A definition that lets in things that do not belong is too ?. | broad / wide / loose | Too broad lets in too much. Too narrow leaves things out.
 3 text Is it better to believe you know something when you don't, or to know that you don't know? Give a reason. | know/admit/aware/better/honest/humble + because/learn/question/mistake/wrong/find out/open/reason/look/improve/ask | One good answer: it is better to know that you don't know, because then you will look for the answer. Someone who wrongly thinks they know has no reason to check.
 3 mc In the courage discussion, why does Socrates mention soldiers who pretend to retreat? | To insult the general | *To show that brave people do not always stand their ground | To teach battle plans | To prove that courage isn't real | They are brave and they do move back, so the first definition is too narrow.
+1 mc What do philosophers mostly do? | Look at stars | Fix machines | *Ask big questions and give reasons | Write music | Philosophy means thinking carefully about big questions.
+1 tf In philosophy, it helps to give a reason for what you think. | T | A reason lets others understand and test your idea.
+1 mc Which word often comes before a reason? | Maybe | *Because | Yesterday | Never | "I think so *because*..." leads to a reason.
+1 tf Changing your mind after hearing a good reason is a bad thing. | F | Philosophers try to follow the best reason, even if it changes their mind.

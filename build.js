@@ -7,12 +7,12 @@ global.window=global;require('./map-canada.js');require('./viz.js');let bad=0;co
 function parse(file){
   const id=path.basename(file,'.txt'),err=m=>{bad++;console.error(id+': '+m)};
   const raw=fs.readFileSync(SRC+'/'+file,'utf8');const b=raw.match(BANNED);if(b)err('banned word "'+b[0]+'"');
-  const L=raw.split(/\r?\n/),o={id,goals:[],other:[],steps:[],questions:[]};let st=null,ul=null,nq=0;const open=(h,min,deep,first)=>{st={h,min,deep,first,b:[]};o.steps.push(st);ul=null};
+  const L=raw.split(/\r?\n/),o={id,goals:[],other:[],steps:[],questions:[]};let st=null,ul=null,nq=0;const open=(h,min,deep,first,intro)=>{st={h,min,deep,first,b:[]};if(intro)st.intro=true;o.steps.push(st);ul=null};
   L.forEach((l,i)=>{l=l.trim();const at='line '+(i+1)+': ';if(!l||l.startsWith('//'))return;let m;
     if(m=l.match(/^(subject|month|date|week|level|topic|title|more|other|goal|for|strand): *(.+)$/)){const[,k,v]=m;
       if(k==='goal')o.goals.push(v);else if(k==='other')o.other=v.split(';').map(s=>s.trim());else if(k==='week'||k==='level')o[k]=+v;else o[k]=v;return}
-    if(m=l.match(/^==(\+?) *(.+?)(?: *\| *(\d+))?$/)){open(m[2],+m[3]||0,!!m[1],true);return}
-    if(m=l.match(/^--(?: +(.+))?$/)){if(!st)err(at+'slide before the first step');else open(m[1]||st.h,0,st.deep,false);return}
+    if(m=l.match(/^==([+0]?) +(.+?)(?: *\| *(\d+))?$/)){open(m[2],+m[3]||0,m[1]==='+',true,m[1]==='0');return}
+    if(m=l.match(/^--(?: +(.+))?$/)){if(!st)err(at+'slide before the first step');else open(m[1]||st.h,0,st.deep,false,st.intro);return}
     if(m=l.match(/^([123]) (mc|tf|word|text) (.+)$/)){const p=m[3].split(' | ').map(s=>s.trim()),q={id:id+'-'+(++nq),d:+m[1],t:m[2],q:p[0]};
       if(q.t==='mc'){if(p.length<5)err(at+'mc needs a question, 3+ choices and a reason');q.why=p[p.length-1];const a=p.slice(1,-1);q.c=a.findIndex(x=>x[0]==='*');if(a.filter(x=>x[0]==='*').length!==1)err(at+'mark one right choice with *');q.a=a.map(x=>x.replace(/^\*/,''))}
       if(q.t==='tf'){if(!/^[TF]$/.test(p[1])||!p[2])err(at+'tf needs | T or F | reason');q.c=p[1]==='T';q.why=p[2]}
@@ -30,9 +30,9 @@ function parse(file){
   if(!SUBJ.includes(o.subject))err('unknown subject');
   const Q=o.questions,n=t=>Q.filter(q=>q.t===t).length,d=x=>Q.filter(q=>q.d===x).length;
   if(Q.length<16)err('needs 16+ questions, has '+Q.length);
-  if(d(1)<4||d(2)<4||d(3)<4)err('needs 4+ questions at each difficulty: '+[d(1),d(2),d(3)]);
+  if(d(1)<8||d(2)<4||d(3)<4)err('needs 8+ easy, 4+ medium and 4+ hard questions: '+[d(1),d(2),d(3)]);
   if(n('mc')<4||n('tf')<2||n('word')<3||n('text')<2)err('needs 4+ mc, 2+ tf, 3+ word, 2+ text: '+[n('mc'),n('tf'),n('word'),n('text')]);
-  const min=o.steps.filter(s=>!s.deep).reduce((s,x)=>s+x.min,0);if(min!==15)err('steps add up to '+min+' minutes, not 15');
+  const min=o.steps.filter(s=>!s.deep&&!s.intro).reduce((s,x)=>s+x.min,0);const warm=o.steps.filter(s=>s.intro).length;if(warm<2||!o.steps[0].intro)err('needs a ==0 warm-up of 2+ slides at the start');if(min!==15)err('steps add up to '+min+' minutes, not 15');
   const words=JSON.stringify(o.steps).split(/\s+/).length,pics=o.steps.filter(s=>s.b.some(x=>x.viz||x.sim)).length;
   if(pics<10)err('only '+pics+' slides with a picture or experiment; needs 10');
   o.steps.forEach((s,i)=>{const w=s.b.filter(x=>x.p||x.u).map(x=>x.p||x.u.join(' ')).join(' ').split(/\s+/).length;if(w>65)err('slide '+(i+1)+' ('+s.h+') has '+w+' words; keep it to 65');if(!s.b.length)err('slide '+(i+1)+' is empty')});

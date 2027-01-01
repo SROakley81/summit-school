@@ -55,18 +55,20 @@ function event(id,e){const ev=Object.assign({id:Date.now().toString(36)+Math.ran
 
 /* ---------- lessons ---------- */
 let INDEX=[],WRITING={},cache={};
-const load=id=>cache[id]?Promise.resolve(cache[id]):fetch('lessons/'+id+'.json').then(r=>{if(!r.ok)throw new Error('Lesson not found');return r.json()}).then(p=>{p.questions.forEach(q=>q.s=p.subject);return cache[id]=p});
+const load=id=>cache[id]?Promise.resolve(cache[id]):fetch('lessons/'+id+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Lesson not found');return r.json()}).then(p=>{p.questions.forEach(q=>q.s=p.subject);return cache[id]=p});
 const packs=(kid,sub)=>INDEX.filter(p=>p.subject===sub&&p.date<=day()&&(p.for==='both'||p.for===kid)).sort((a,b)=>a.date<b.date?-1:1);
 const level=(k,sub)=>clamp(k.grade+(k.adj[sub]||0),1,12);
 function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 const shuffled=(a,seed)=>a.map((x,i)=>[hash(seed+i+JSON.stringify(x)),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 // How many easy, medium and hard questions a child gets, from how far their level is above the lesson's.
-const mix=d=>d<0?[6,3,1]:d<.75?[5,4,1]:d<1.75?[3,4,3]:[1,4,5];
+// Medium challenge, as the parent asked: hard questions wait until a child is well ahead (1.5 grades).
+const mix=d=>d<0?[7,3,0]:d<.75?[6,4,0]:d<1.5?[5,5,0]:d<2.25?[4,4,2]:[3,4,3];
+const ahead=(k,p)=>level(k,p.subject)-p.level>=1.5;
 function choose(pool,n,m,seed){const out=[],by=x=>shuffled(pool.filter(q=>q.d===x),seed);
   [1,2,3].forEach((x,i)=>{const t=by(x),want=m[i];let kinds={};
     // spread the question kinds
     while(t.length&&out.filter(q=>q.d===x).length<want){t.sort((a,b)=>(kinds[a.t]||0)-(kinds[b.t]||0));const q=t.shift();kinds[q.t]=(kinds[q.t]||0)+1;out.push(q)}});
-  shuffled(pool.filter(q=>!out.includes(q)),seed+'x').forEach(q=>{if(out.length<n)out.push(q)});
+  shuffled(pool.filter(q=>!out.includes(q)),seed+'x').sort((a,b)=>a.d-b.d).forEach(q=>{if(out.length<n)out.push(q)});
   return shuffled(out.slice(0,n),seed+'o')}
 const quizFor=(pack,k,take)=>choose(pack.questions,10,mix(level(k,pack.subject)-pack.level),pack.id+(take||''));
 
@@ -161,7 +163,10 @@ const lessonOf=q=>q.replace(/-\d+$/,'');
 const dueNow=k=>Object.keys(k.again||{}).filter(q=>k.again[q].due<=day()&&INDEX.some(p=>p.id===lessonOf(q))).sort((a,b)=>k.again[a].due<k.again[b].due?-1:1).slice(0,5);
 const later=n=>{const d=monday();d.setDate(d.getDate()+7*n);return day(d)};
 function remember(k,id,g){k.again=k.again||{};const a=k.again[id];if(g<1)k.again[id]={due:later(1),n:0};else if(a&&a.due<=day()){k.recalled=(k.recalled||0)+1;if(a.n>=1)delete k.again[id];else k.again[id]={due:later(2),n:a.n+1}}}
-function startReview(){const k=db.kids[who],d=k.draft.review,qs=d&&d.quiz?d.quiz.qs:dueNow(k);Promise.all([...new Set(qs.map(lessonOf))].map(load)).then(ps=>{run={p:{id:'review',subject:'home',topic:'Review',title:'Warm-up review',questions:[].concat(...ps.map(p=>p.questions))},kind:'review',step:0,quiz:d&&d.quiz||{qs,at:0,ans:[]}};keep();question();scrollTo(0,0)}).catch(fail)}
+function startReview(){const k=db.kids[who],d=k.draft.review,qs=d&&d.quiz?d.quiz.qs:dueNow(k);Promise.all([...new Set(qs.map(lessonOf))].map(load)).then(ps=>{run={p:{id:'review',subject:'home',topic:'Review',title:'Warm-up review',questions:[].concat(...ps.map(p=>p.questions))},kind:'review',step:0,quiz:d&&d.quiz||null};
+  // Hard questions missed before the quizzes were eased do not come back until the child is ahead.
+  if(!run.quiz){const keepQ=qs.filter(id=>{const q=run.p.questions.find(x=>x.id===id),p=ps.find(x=>x.id===lessonOf(id));return q&&(q.d<3||ahead(k,p))});qs.forEach(id=>{if(!keepQ.includes(id))delete k.again[id]});if(!keepQ.length){run=null;save(who);return draw()}run.quiz={qs:keepQ,at:0,ans:[]}}
+  keep();question();scrollTo(0,0)}).catch(fail)}
 function write(){const k=db.kids[who],m=month(),W=WRITING[m];k.writing=k.writing||{};const w=k.writing[m]=k.writing[m]||{text:''};const words=s=>(s.trim().match(/\S+/g)||[]).length;
   shell(`<main class="wrap"><div class="lesson"><h2>${rich(W.title)}</h2><p class="q">${rich(W.prompt)}</p><div class="try"><b class="t">Before you start</b><ul style="margin:0">${W.tips.map(t=>`<li>${rich(t)}</li>`).join('')}</ul></div>
   <textarea class="in" id="essay" rows="12" maxlength="6000" aria-label="Your writing" ${w.done?'readonly':''}>${esc(w.text)}</textarea><p class="small" id="wc"></p><p class="say h" id="ask" hidden>Ready? You can't change it after you hand it in. Tap the button again to send it.</p><div class="row">${w.done?'':'<button class="btn" id="hand">Hand it in</button>'}<button class="btn alt" id="out">${w.done?'Back':'Save and stop'}</button></div></div></main>`);
@@ -174,7 +179,7 @@ function subject(){const k=db.kids[who],s=S[tab],all=packs(who,tab),open=all.fil
   const last=done[0],lv=level(k,tab);
   const waiting=last&&!cur&&k.les[last.id].choice;
   shell(`<div class="hero" style="--c:${s.c}"><div class="wrap"><h1>${s.name}</h1><p>${curs.length===1||!cur&&last?esc((cur||last).topic)+'. ':''}You are working at a grade ${Math.floor(lv*2)/2} level.</p></div></div><main class="wrap" style="--c:${s.c}">
-  ${cur?curs.map(c=>`<div class="card"><h2>${rich(c.title)}</h2><p class="small">${curs.length>1?rich(c.topic)+'. ':''}15 minutes of slides, then 10 questions${c.lab?'. Includes an experiment':''}</p><button class="btn" data-les="${c.id}">${k.les[c.id]||k.draft[c.id]?'Keep going':'Start lesson'}</button></div>`).join('')
+  ${cur?curs.map(c=>`<div class="card"><h2>${rich(c.title)}</h2><p class="small">${curs.length>1?rich(c.topic)+'. ':''}A short warm-up, 15 minutes of slides, then 10 questions${c.lab?'. Includes an experiment':''}</p><button class="btn" data-les="${c.id}">${k.les[c.id]||k.draft[c.id]?'Keep going':'Start lesson'}</button></div>`).join('')
   :last?`<div class="card"><h2>Lesson finished</h2>${waiting?`<p>You asked for <b>${k.les[last.id].choice==='more'?'more about '+esc(last.topic):'a new topic'}</b>. Your next lesson arrives with the new week.</p>`:''}${choiceHTML(last,k.les[last.id].choice)}</div>`:'<div class="card"><p>The first lesson is on its way.</p></div>'}
   ${older.length||done.length?`<div class="card"><h3>Other lessons</h3><ul class="list">${older.concat(done).map(p=>`<li><span><b>${rich(p.title)}</b><br><span class="small">${k.les[p.id]&&k.les[p.id].done?'Quiz '+k.les[p.id].best+' out of 10':'Not finished'}</span></span><button class="btn alt" data-les="${p.id}">${k.les[p.id]&&k.les[p.id].done?'Review':'Open'}</button></li>`).join('')}</ul></div>`:''}</main>`);
   bindChoice();app.querySelectorAll('[data-les]').forEach(b=>b.onclick=()=>startLesson(b.dataset.les))}
@@ -183,17 +188,20 @@ function bindChoice(after){app.querySelectorAll('[data-pick]').forEach(b=>b.oncl
 const fail=e=>{app.querySelector('main').innerHTML=`<p class="say b">This lesson did not load. Check the internet connection and try again.</p>`};
 
 function startLesson(id){load(id).then(p=>{const k=db.kids[who],l=k.les[id];if(!l)k.les[id]={sub:p.subject,start:Date.now(),chk:{},sim:{}};const d=k.draft[id];
+  // Lessons saved before warm-ups were added: keep the child's place, and ease the questions not answered yet.
+  if(d&&d.v!==2){if(d.step)d.step+=p.steps.filter(s=>s.intro).length;const z=d.quiz;
+    if(z){const kept=z.qs.slice(0,z.ans.length);z.qs=kept.concat(quizFor(p,k,z.take||'').map(q=>q.id).filter(q=>!kept.includes(q))).slice(0,10);z.typed=null}d.v=2}
   run={p,step:d&&d.step||0,quiz:d&&d.quiz||null};if(l&&l.done&&!d)run.step=0;run.step=Math.min(run.step,p.steps.length-1);save(who);run.quiz?question():step();scrollTo(0,0)}).catch(fail)}
-function keep(){const k=db.kids[who];k.draft[run.p.id]={step:run.step,quiz:run.quiz};store()}
-function step(){const{p}=run,k=db.kids[who],l=k.les[p.id],st=p.steps[run.step],hard=level(k,p.subject)-p.level>=.75;
-  const body=st.b.map((x,i)=>{const cid=run.step+'-'+i;
+function keep(){const k=db.kids[who];k.draft[run.p.id]={v:2,step:run.step,quiz:run.quiz};store()}
+function step(){const{p}=run,k=db.kids[who],l=k.les[p.id],st=p.steps[run.step],hard=ahead(k,p),warm=p.steps.filter(s=>s.intro).length,nth=st.intro?'w'+run.step:run.step-warm;
+  const body=st.b.map((x,i)=>{const cid=nth+'-'+i;
     if(x.viz)return VIZ(x.viz,x.args);if(x.p)return `<p class="say1">${rich(x.p)}</p>`;if(x.u)return `<ul>${x.u.map(u=>`<li>${rich(u)}</li>`).join('')}</ul>`;
     if(x.try)return `<div class="try"><b class="t">In your notebook</b>${rich(x.try)}</div>`;if(x.sim)return `<div class="sim" data-sim="${esc(x.sim)}"></div>`;
     if(x.check)return `<div class="card" data-chk="${cid}"><b>${rich(x.check)}</b><div class="opts">${x.a.map((a,j)=>`<button data-j="${j}">${rich(a)}</button>`).join('')}</div><div class="out"></div></div>`}).join('');
   shell(`<main class="wrap" style="--c:${S[p.subject].c}"><div class="lesson"><div class="dots">${p.steps.map((_,i)=>`<i class="${i<run.step?'on':i===run.step?'now':''}"></i>`).join('')}</div>
   <p class="small">${st.b.some(x=>x.viz)?'<button class="again" id="again">Play again</button>':''}${rich(p.title)}. Slide ${run.step+1} of ${p.steps.length}</p>${run.step===0&&p.goals.length?`<div class="deep"><b>By the end you will be able to</b><ul style="margin:6px 0 0">${p.goals.map(g=>`<li>${rich(g)}</li>`).join('')}</ul></div>`:''}
   <h2>${rich(st.h)}</h2>${st.deep&&st.first?`<p class="say h">${hard?'This part is for your level. It will be on your quiz.':'Extra climb: harder, and worth bonus points. You can skip it.'}</p>`:''}<div class="slide">${body}</div>
-  <div class="row" style="margin-top:24px">${run.step?'<button class="btn alt" id="back">Back</button>':''}<button class="btn" id="next">${run.step<p.steps.length-1?'Next':'Start the quiz'}</button>${st.deep&&!hard?'<button class="btn alt" id="skip">Skip to the quiz</button>':''}</div></div></main>`);
+  <div class="row" style="margin-top:24px">${run.step?'<button class="btn alt" id="back">Back</button>':''}<button class="btn" id="next">${run.step<p.steps.length-1?'Next':'Start the quiz'}</button>${st.deep&&!hard?'<button class="btn alt" id="skip">Skip to the quiz</button>':''}${st.intro?'<button class="btn alt" id="warm">Skip the warm-up</button>':''}</div></div></main>`);
   app.querySelectorAll('[data-chk]').forEach(c=>{const id=c.dataset.chk,x=st.b[+id.split('-')[1]];const show=j=>{c.querySelectorAll('.opts button').forEach((b,i)=>{b.disabled=true;if(i===x.c)b.className='right';else if(i===j)b.className='wrong'});$('.out',c).innerHTML=`<div class="say ${j===x.c?'g':'b'}"><b>${j===x.c?'Yes.':'Not quite.'}</b> ${rich(x.why)}</div>`};
     if(l.chk[id]!=null)show(l.chk[id]);else c.querySelectorAll('.opts button').forEach((b,i)=>b.onclick=()=>{l.chk[id]=i;if(i===x.c)plus(k,3);store();show(i)})});
   app.querySelectorAll('[data-sim]').forEach(el=>{const n=el.dataset.sim;l.sim=l.sim||{};const had=l.sim[n]=l.sim[n]||[];
@@ -201,7 +209,7 @@ function step(){const{p}=run,k=db.kids[who],l=k.les[p.id],st=p.steps[run.step],h
   const go=n=>{run.step=n;keep();step();scrollTo(0,0)};
   if($('#back'))$('#back').onclick=()=>go(run.step-1);
   const nx=()=>{if(run.step<p.steps.length-1)go(run.step+1);else startQuiz()};
-  $('#next').onclick=()=>{const key='r'+run.step;if(!l.chk[key]){l.chk[key]=1;plus(k,st.deep&&!hard?4:1)}nx()};if($('#skip'))$('#skip').onclick=startQuiz;
+  $('#next').onclick=()=>{const key='r'+nth;if(!l.chk[key]){l.chk[key]=1;plus(k,st.deep&&!hard?4:1)}nx()};if($('#skip'))$('#skip').onclick=startQuiz;if($('#warm'))$('#warm').onclick=()=>go(warm);
   app.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-expanded',on)});
   if($('#again'))$('#again').onclick=()=>app.querySelectorAll('.viz').forEach((e,i)=>{const x=st.b.filter(y=>y.viz)[i],d=document.createElement('div');d.innerHTML=VIZ(x.viz,x.args);e.replaceWith(d.firstChild);app.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>b.classList.toggle('on'))})}
 function startQuiz(){const k=db.kids[who],l=k.les[run.p.id],take=l.takes||0;run.quiz={kind:'lesson',qs:quizFor(run.p,k,take||'').map(q=>q.id),at:0,ans:[],take};keep();question();scrollTo(0,0)}
@@ -212,7 +220,7 @@ function startTest(m){const k=db.kids[who],id='all-'+m,old=k.tests[id],d=k.draft
     if(have)run.quiz=d.quiz;
     else{const seen=new Set();ids.forEach(i=>(k.les[i].qs||[]).forEach(q=>seen.add(q)));
       // one question from each subject in turn, new ones first, harder ones first where the child is ahead
-      const by={};ps.forEach(p=>{const hard=level(k,p.subject)-p.level>=.75;shuffled(p.questions,id).sort((a,b)=>(seen.has(a.id)-seen.has(b.id))||(hard?b.d-a.d:a.d-b.d)).forEach((q,i)=>(by[p.subject]=by[p.subject]||[]).push([i,q.id]))});
+      const by={};ps.forEach(p=>{const hard=ahead(k,p);shuffled(p.questions,id).sort((a,b)=>(seen.has(a.id)-seen.has(b.id))||(hard?b.d-a.d:(a.d===3)-(b.d===3))).forEach((q,i)=>(by[p.subject]=by[p.subject]||[]).push([i,q.id]))});
       const piles=shuffled(Object.keys(by),id).map(s=>by[s].sort((a,b)=>a[0]-b[0])),out=[];
       while(out.length<15&&piles.some(x=>x.length))piles.forEach(x=>{if(x.length&&out.length<15)out.push(x.shift()[1])});
       run.quiz={qs:out,at:0,ans:[]}}
@@ -241,7 +249,7 @@ function results(again){const{p,quiz:z}=run,k=db.kids[who],n=z.qs.length,score=z
   else if(!again){z.qs.forEach((id,i)=>{if(run.test||!z.take||z.ans[i].g<1)remember(k,id,z.ans[i].g)});const test=!!run.test,l=test?(k.tests[p.id]=k.tests[p.id]||{sub:p.subject,month:p.month}):k.les[p.id],first=l.first==null;
     if(first&&test){l.first=score;l.done=Date.now();l.qs=z.qs;plus(k,Math.round(score*10)+40)}
     else if(first){l.first=score;l.done=Date.now();l.qs=z.qs;const pct=score/n,old=level(k,p.subject);
-      moved=pct>=.9?.25:pct>=.75?.1:pct<.5?-.25:0;k.adj[p.subject]=clamp((k.adj[p.subject]||0)+moved,-2,12-k.grade);if(pct<.5&&old<=k.grade-2)moved=0;plus(k,Math.round(score*5)+20)}
+      moved=pct>=.9?.15:pct>=.8?.05:pct<.6?-.25:0;k.adj[p.subject]=clamp((k.adj[p.subject]||0)+moved,-2,12-k.grade);if(pct<.6&&old<=k.grade-2)moved=0;plus(k,Math.round(score*5)+20)}
     else if(score>l.best)plus(k,10);
     l.best=Math.max(l.best||0,score);l.takes=(l.takes||0)+1;if(test)l.ans=z.ans;
     log(test?'test':'quiz',{score,outOf:n,first,level:test?null:level(k,p.subject),minutes:!test&&l.start&&first?Math.round((Date.now()-l.start)/60000):null});
@@ -249,7 +257,7 @@ function results(again){const{p,quiz:z}=run,k=db.kids[who],n=z.qs.length,score=z
   function log(type,o){event(who,Object.assign({type,subject:p.subject==='home'?p.title:p.subject,lesson:p.id,topic:p.topic,title:p.title,answers:z.qs.map((id,i)=>{const q=p.questions.find(x=>x.id===id),a=z.ans[i];return{q:(p.subject==='home'?S[q.s].name+': ':'')+q.q,t:q.t,said:String(said(q,a.v)),right:q.t==='text'?q.why:q.t==='word'?q.a[0]:String(said(q,q.c)),got:a.g,sec:Math.round(a.ms/1000),flag:a.f}})},o))}
   msg=score/n>=.9?'Outstanding work.':score/n>=.75?'Strong climb.':score/n>=.5?'Good effort. Read the reasons below and try again.':'This was a steep one. Go back over the lesson, then have another go.';
   const e=k.les[p.id],by={};z.qs.forEach((id,i)=>{const q=p.questions.find(x=>x.id===id),b=by[q.s]=by[q.s]||[0,0];b[0]+=z.ans[i].g;b[1]++});
-  shell(`<main class="wrap" style="--c:${S[p.subject].c}"><div class="lesson"><div class="card"><p class="small">${rich(p.title)}</p><div class="score">${score} / ${n}</div><p style="margin-top:12px">${msg}${moved>0?' Your next questions in '+S[p.subject].name+' will be a little harder.':moved<0?' Your next questions will give you more practice at this level.':''}</p></div>
+  shell(`<main class="wrap" style="--c:${S[p.subject].c}"><div class="lesson"><div class="card"><p class="small">${rich(p.title)}</p><div class="score">${score} / ${n}</div><p style="margin-top:12px">${msg}${moved>0?' Your level in '+S[p.subject].name+' went up a little.':moved<0?' Your next questions will give you more practice at this level.':''}</p></div>
   ${run.test?`<div class="card"><h3>By subject</h3><ul class="list">${Object.keys(by).map(s=>`<li><span>${S[s].name}</span><b>${by[s][0]} of ${by[s][1]}</b></li>`).join('')}</ul></div>`:run.kind==='review'?'<div class="card"><p style="margin:0">Questions you got right come back once more in two weeks. Any you missed come back next week.</p></div>':`<div class="card">${choiceHTML(p,e&&e.choice)}</div>`}
   <div class="card"><h3>Your answers</h3><ul class="list">${z.qs.map((id,i)=>{const q=p.questions.find(x=>x.id===id),a=z.ans[i];if(!q||!a)return'';return `<li style="display:block"><b>${rich(q.q)}</b><br><span style="color:${a.g===1?'var(--good)':a.g?'#8a5a00':'var(--bad)'}">You said: ${esc(said(q,a.v))}</span>${a.g<1?`<br><span class="small">${q.t==='text'?'':'Answer: '+rich(q.t==='word'?q.a[0]:said(q,q.c))+'. '}${rich(q.why)}</span>`:''}</li>`}).join('')}</ul></div>
   <div class="row">${run.test||run.kind==='review'?'':'<button class="btn" id="redo">Try another quiz</button>'}<button class="btn alt" id="out">Back to ${S[p.subject].name}</button></div></div></main>`);

@@ -11,6 +11,15 @@ goal: state the three main ideas of cell theory
 goal: name the parts of a cell and their jobs
 goal: explain why water moves in and out of cells
 
+==0 Warm-up: living things are made of tiny parts | 3
+@viz row 🧱 a wall is made of bricks | 🌳 a tree is made of cells | 🐕 a dog is made of cells
+Look closely at a brick wall and you see bricks. Look very closely at a living thing and you see **cells**. They are far too small to see with your eyes alone.
+-- How small?
+@viz versus 👁️ Your eyes: see a grain of sand | 🔬 A microscope: sees a single cell
+A **microscope** makes tiny things look big. Before it was invented, nobody knew that cells existed.
+-- Try one
+@viz row 🪨 | 🌻 | 🥄 | 🪑
+?check Which of these is made of living cells? | A rock | *A sunflower | A spoon | A plastic chair | A sunflower is alive, and every living thing is made of cells.
 == A new world under the lens | 3
 @viz scene room | 🔬 250,290,150 | "1665" 480,110,48 | 🧑‍🔬 490,280,120
 Robert Hooke put a thin slice of cork under his microscope. He saw rows of tiny empty boxes, like the small rooms where monks lived. He called them **cells**. They were the walls of dead plant cells.
@@ -76,3 +85,7 @@ A large cell would starve in the middle. So it splits. This is the **surface are
 3 tf An elephant is bigger than a mouse mainly because its cells are much bigger. | F | Its cells are about the same size. It has many more of them.
 3 text Explain why drinking sea water makes a thirsty person worse off. | salt + water leave/out of/pull/draw/lose/osmosis/dehydrat/thirst/remove | Sea water is saltier than the body's cells. By osmosis, water moves out of the cells toward the salt, so the body loses water.
 3 mc A hospital drip is 0.9% salt and not plain water. Why? | Salt kills germs | It tastes better | *It matches the blood, so cells neither swell nor shrink | Plain water is too cold | Plain water would move into the blood cells and could burst them.
+1 mc What tool do we use to see cells? | A telescope | *A microscope | A ruler | A thermometer | A microscope makes very small things look bigger.
+1 tf You can see most cells with your eyes alone. | F | Most cells are far too small, so we need a microscope.
+1 mc Which of these is NOT made of cells? | A cat | A carrot | *A rock | A mushroom | A rock was never alive. Living things are made of cells.
+1 mc Which cell part works like a front door, letting things in and out? | The nucleus | *The cell membrane | The cytoplasm | The ribosome | The membrane surrounds the cell and controls what goes through.

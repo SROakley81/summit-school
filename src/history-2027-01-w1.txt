@@ -11,6 +11,15 @@ goal: put the early stages of Roman history in order
 goal: explain how the Roman Republic shared out power
 goal: tell a legend from historical evidence
 
+==0 Warm-up: a trip back in time | 3
+@viz time 2700 years ago: 🛖 a small village | 2500 years ago: 🏛️ a growing city | Today: 🍕 the capital of Italy
+**Rome** is a city in Italy. Long ago it began as a few huts on a hill. In time it ruled a huge part of the world.
+-- Counting backward
+@viz time 753 BC: 🐺 Rome begins | 509 BC: 👑 last king | AD 1: 📅 counting turns around | 2027: 🧒 you
+Years before AD 1 are marked **BC**, and they count *down*. So 753 BC came before 509 BC. Think of numbers below zero.
+-- Try one
+@viz versus 🏺 500 BC | ⚔️ 100 BC
+?check Which came first? | 100 BC | *500 BC | They are the same | You cannot tell | BC years count down, so the bigger number is longer ago.
 == Two brothers and a wolf | 3
 @viz scene night | 🐺 300,290,130 | 👶 430,300,60 | 👶 500,300,60
 The Romans told of twin boys, **Romulus and Remus**, left beside the River Tiber to die. A she-wolf fed them, and a shepherd raised them.
@@ -84,3 +93,7 @@ Livy is **secondary** for early Rome. But if you ask what Romans *of his own tim
 3 tf The same book can be a primary source for one question and a secondary source for another. | T | Livy is secondary for early Rome, but primary for what Romans of his own day admired.
 3 text What did the Romans admire about Cincinnatus? Explain with a detail from the story. | power/dictator/gave up/give up/duty/humble/serve + farm/plough/plow/field/home/returned/went back/six months/two weeks | They admired that he served when he was needed and then gave up power. He defeated the enemy and went straight back to his farm when he could have stayed on as dictator.
 3 mc Which is the best evidence that people lived in Rome in the 700s BC? | The story of the wolf | A statue made in 500 BC | *Post holes from huts on the Palatine Hill | The name "Rome" | Archaeologists can date the remains of the huts. Legends can't be dated that way.
+1 mc In which country is the city of Rome today? | Greece | *Italy | Egypt | France | Rome is the capital of Italy.
+1 tf 300 BC came before 100 BC. | T | BC years count down, so 300 BC is longer ago.
+1 mc What is a legend? | A new law | A kind of map | *An old story that may be partly true | A Roman soldier | Romulus and Remus is a legend.
+1 mc What animal looked after Romulus and Remus in the story? | A bear | *A wolf | A horse | An eagle | In the legend, a she-wolf fed the twins.

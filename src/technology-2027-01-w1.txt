@@ -11,6 +11,15 @@ goal: say what voltage, current and resistance each mean
 goal: explain why a circuit must be a complete loop
 goal: use Ohm's law to work out a current
 
+==0 Warm-up: what does a battery do? | 3
+@viz row 🔦 flashlight | 🎮 game controller | 🚗 toy car
+All of these need electricity. A **battery** gives it a push, and **wires** give it a path to follow.
+-- Like a bike chain
+@viz flow 🔋 battery pushes | 〰️ wire carries | 💡 bulb lights | 🔁 back to the battery
+Electricity must go all the way around and come back. The path is a loop. Break the loop anywhere and everything stops.
+-- Try one
+@viz row 🔋 battery | ✂️ the wire is cut | 💡 bulb
+?check Someone cuts the wire. Will the bulb light? | Yes, but dimly | *No, the loop is broken | Yes, as usual | Only at night | Electricity needs a complete loop with no gaps.
 == Tiny charges in a big loop | 3
 @viz art circuit battery,wire,bulb
 In metals such as copper, tiny charged particles called **electrons** are free to drift. When many drift the same way, we have an **electric current**.
@@ -29,13 +38,13 @@ Think of water in a hose. More push gives more flow. A narrower spot gives less 
 @viz flip Voltage = measured in **volts**, V. An AA battery gives 1.5 V | Current = measured in **amps**, A. 1000 milliamps (mA) = 1 A | Resistance = measured in **ohms**, written Ω
 A **resistor** is a part that adds a chosen amount of resistance. Engineers use resistors to protect delicate parts.
 == Ohm's law | 3
-@viz build current = voltage ÷ resistance | 6 V ÷ 30 Ω | = 0.2 A, or 200 mA
+@viz build current = voltage ÷ resistance | 6 V ÷ 3 Ω | = 2 A
 Georg Ohm, a German teacher, found this rule in the 1820s after measuring circuits with great patience.
 -- Double it and see
-@viz bars 🔋 6 V, 30 Ω = 200 mA | 🔋 12 V, 30 Ω = 400 mA | 🔋 6 V, 60 Ω = 100 mA
+@viz bars 🔋 6 V, 3 Ω = 2 A | 🔋 12 V, 3 Ω = 4 A | 🔋 6 V, 6 Ω = 1 A
 Double the voltage and the current doubles. Double the resistance and the current is cut in half.
 -- Your turn
-?check A 9 V battery pushes current through 90 Ω. What is the current? | 10 A | 1 A | *0.1 A | 810 A | 9 ÷ 90 = 0.1 A, or 100 mA.
+?check A 9 V battery pushes current through 3 Ω. What is the current? | 27 A | 12 A | *3 A | 6 A | 9 ÷ 3 = 3 A. Divide the volts by the ohms.
 == Experiment: the circuit bench | 4
 Yellow dots show charge moving around the loop. Real electrons drift slower than a snail. The bulb lights at once because electrons all around the loop start moving at nearly the same moment.
 @sim circuit
@@ -67,7 +76,7 @@ Shops sell set sizes. An engineer picks 360 Ω or 390 Ω. Slightly more resistan
 1 word Which tiny charged particles move through a copper wire? | electrons / electron | Free electrons drift through the metal when a battery pushes them.
 2 word A 12 V battery is connected to 6 Ω. What is the current in amps? | 2 / 2 amps / two / 2 a | 12 ÷ 6 = 2 A.
 2 mc You double the resistance but keep the same battery. What happens to the current? | It doubles | It stays the same | *It is cut in half | It stops | Current = voltage ÷ resistance, so twice the resistance gives half the current.
-2 tf 250 milliamps is the same as 0.25 amps. | T | 1000 mA is 1 A, so 250 mA is 0.25 A.
+3 tf 250 milliamps is the same as 0.25 amps. | T | 1000 mA is 1 A, so 250 mA is 0.25 A.
 2 text Explain why wires are made of copper inside and plastic outside. | copper/metal/conduct/inside + plastic/insulat/outside/shock/safe/block | Copper is a conductor, so current flows through it easily. Plastic is an insulator, so it keeps the current in and protects people from shocks.
 2 mc Two bulbs are in one loop instead of one. Why are they dimmer? | The battery is smaller | *There is more resistance, so less current flows | The electrons get tired | The second bulb steals the light | Adding a bulb adds resistance, and that lowers the current everywhere in the loop.
 2 mc What does a circuit breaker do? | Makes more voltage | Stores electricity | *Opens the circuit when the current is too high | Turns lights on at night | It breaks the loop before the wires can overheat.
@@ -76,3 +85,7 @@ Shops sell set sizes. An engineer picks 360 Ω or 390 Ω. Slightly more resistan
 3 tf A light turns on quickly because electrons race from the switch to the bulb at high speed. | F | Electrons drift slowly. The light is quick because electrons all around the loop start moving at almost the same moment.
 3 text Why does an LED need a resistor when it is connected to a 9 V battery? | current/amps + burn/too much/damage/protect/limit/reduce/less/break/destroy | The LED has so little resistance of its own that too much current would flow and burn it out. The resistor limits the current to a safe amount.
 3 mc An LED needs 2 V and 0.02 A. The battery is 5 V. Which resistor suits it? | 100 Ω | *150 Ω | 250 Ω | 15 Ω | The resistor uses 5 − 2 = 3 V, and 3 ÷ 0.02 = 150 Ω.
+1 mc What does a battery do in a flashlight? | Makes the light colder | *Pushes electricity around the loop | Stops the electricity | Holds the bulb up | The battery gives the push that makes electricity flow.
+1 tf A bulb lights up even when there is a gap in the wire. | F | The loop must be complete. A gap stops the electricity.
+1 mc Which material lets electricity flow through it easily? | Rubber | Wood | *Copper | Plastic | Copper is a metal, and it is a good conductor.
+1 word What do we call the part you flip to turn a light on and off? | switch / a switch / light switch | A switch opens and closes the loop.
